@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115 學年度數位邏輯練習題庫（80 題互動刷題系統）</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ef;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warn: #ea580c;
+    --warn-soft: #ffedd5;
+    --crazy: #be123c;
+    --crazy-soft: #ffe4e6;
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 1.45rem;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .row-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn-group:last-child { margin-bottom: 0; }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.16s ease;
+  }
+  button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  button.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  button.crazy-btn {
+    border-color: #fda4af;
+    color: var(--crazy);
+    background: #fff1f2;
+  }
+  button.crazy-btn:hover, button.crazy-btn.active {
+    background: var(--crazy);
+    color: #fff;
+    border-color: var(--crazy);
+  }
+  button.danger-btn {
+    border-color: #fecaca;
+    color: var(--danger);
+    background: #fef2f2;
+  }
+  button.danger-btn:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+  button.success-btn {
+    border-color: #bbf7d0;
+    color: var(--success);
+    background: #f0fdf4;
+  }
+  button.success-btn:hover {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .toggle-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-item input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+  .stat-box .lbl {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    transition: width 0.25s ease;
+  }
+  .progress-fill.crazy {
+    background: linear-gradient(90deg, #be123c, #f97316);
+  }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .badge-unit { background: var(--primary-soft); color: var(--primary); }
+  .badge-num { background: #f1f5f9; color: #334155; }
+  .badge-wrong { background: var(--danger-soft); color: var(--danger); }
+  .badge-crazy { background: var(--crazy-soft); color: var(--crazy); }
+  .q-stem {
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+  .overbar {
+    text-decoration: overline;
+    text-decoration-thickness: 1.8px;
+  }
+  sub { font-size: 0.75em; }
+  .figure-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    text-align: center;
+    cursor: zoom-in;
+    transition: box-shadow 0.2s;
+  }
+  .figure-box:hover {
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+  }
+  .figure-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .figure-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .options-list.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    width: 100%;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--text);
+  }
+  .option-btn.correct {
+    border-color: var(--success) !important;
+    background: var(--success-soft) !important;
+    color: #14532d !important;
+  }
+  .option-btn.wrong {
+    border-color: var(--danger) !important;
+    background: var(--danger-soft) !important;
+    color: #7f1d1d !important;
+  }
+  .opt-tag {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .option-btn.correct .opt-tag { background: var(--success); color: #fff; }
+  .option-btn.wrong .opt-tag { background: var(--danger); color: #fff; }
+  .opt-content { flex: 1; min-width: 0; }
+  .opt-content svg { max-width: 100%; height: auto; display: block; }
+  .tt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: center;
+    background: #fff;
+  }
+  .tt-table th, .tt-table td {
+    border: 1px solid #cbd5e1;
+    padding: 2px 6px;
+  }
+  .tt-table th {
+    background: #f1f5f9;
+    font-weight: 700;
+  }
+  .tt-table td.y-col {
+    font-weight: 800;
+    color: #1d4ed8;
+    background: #eff6ff;
+  }
+  .feedback-banner {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback-banner.show { display: block; }
+  .feedback-banner.ok { background: var(--success-soft); color: #166534; border: 1px solid #86efac; }
+  .feedback-banner.err { background: var(--danger-soft); color: #991b1b; border: 1px solid #fca5a5; }
+  .feedback-banner.crazy-wait { background: var(--warn-soft); color: #9a3412; border: 1px solid #fdba74; }
+  .q-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .nav-cell {
+    position: relative;
+    padding: 6px 0;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: #fff;
+  }
+  .nav-cell.current { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .nav-cell.answered-ok { background: var(--success-soft); border-color: #86efac; color: #166534; }
+  .nav-cell.answered-err { background: var(--danger-soft); border-color: #fca5a5; color: #991b1b; }
+  .nav-cell.in-wrong::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--danger);
+  }
+  .overview-search {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .overview-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-box.lightbox {
+    max-width: 860px;
+    text-align: center;
+  }
+  .modal-box.lightbox svg {
+    width: 100%;
+    max-height: 72vh;
+    height: auto;
+  }
+  .modal-box h2 { margin-top: 0; color: var(--crazy); }
+  .modal-box ul { padding-left: 20px; }
+  .modal-box li { margin-bottom: 8px; }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+  .shortcut-tip {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>115 學年度數位邏輯練習題庫（共 80 題）</h1>
+    <p>支援分單元練習、刷題／瘋狂刷題／背題模式、手動管理錯題本、打亂題目與答案、電路圖點擊放大</p>
+  </header>
+
+  <div class="panel">
+    <div class="row-label">選擇刷題範圍（單元／錯題本）</div>
+    <div class="btn-group" id="unitButtons"></div>
+
+    <div class="row-label">選擇練習模式</div>
+    <div class="btn-group" id="modeButtons">
+      <button data-mode="quiz" class="active">📝 刷題模式</button>
+      <button data-mode="crazy" class="crazy-btn">🔥 瘋狂刷題模式</button>
+      <button data-mode="study">📖 背題模式（單題）</button>
+      <button data-mode="overview">📚 背題總覽（展開＋搜尋）</button>
+    </div>
+
+    <div class="controls-bar">
+      <div class="toggles">
+        <label class="toggle-item"><input type="checkbox" id="shuffleQ"> 打亂題目順序</label>
+        <label class="toggle-item"><input type="checkbox" id="shuffleOpt"> 打亂答案順序</label>
+      </div>
+      <div class="btn-group" style="margin:0;">
+        <button id="restartRoundBtn">🔄 重複刷題（重開本輪）</button>
+        <button id="clearWrongBtn" class="danger-btn">🗑️ 清空錯題本</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="statsPanel" class="panel">
+    <div class="stats-bar">
+      <div class="stat-box"><div class="num" id="statProgress">0 / 0</div><div class="lbl">目前進度</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--success)" id="statCorrect">0</div><div class="lbl">本輪答對</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--danger)" id="statWrong">0</div><div class="lbl">本輪答錯</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--primary)" id="statAcc">0%</div><div class="lbl">正確率</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--crazy)" id="statWrongBook">0</div><div class="lbl">錯題本總數</div></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="mainStage"></div>
+
+  <div id="navPanel" class="panel">
+    <div class="row-label">題號快速跳轉（右上角紅點代表已收錄於錯題本）</div>
+    <div class="nav-grid" id="navGrid"></div>
+    <div class="shortcut-tip">鍵盤快捷鍵：數字鍵 1～4（第 62 題支援 5）作答 ｜ ← → 切換題目 ｜ Esc 關閉視窗</div>
+  </div>
+</div>
+
+<!-- 瘋狂刷題模式介紹彈窗 -->
+<div class="modal-backdrop" id="crazyModal">
+  <div class="modal-box">
+    <h2>🔥 瘋狂刷題模式規則說明</h2>
+    <ul>
+      <li><strong>答對自動跳下一題：</strong>作答正確後短暫回饋，自動推進下一題，節奏不中斷。</li>
+      <li><strong>答錯顯示正解＋倒數 3 秒重作：</strong>答錯會立刻顯示正解並加入錯題本，鎖定選項倒數 <code>3 → 2 → 1</code> 秒後自動重置本題，<strong>必須答對才會繼續前進</strong>。</li>
+      <li><strong>每錯一次累計 +3 次、3 題後再出：</strong>只要該題答錯（不論首次、倒數重作或複習再錯），皆累加 <strong>+3 次</strong>額外加強複習次數；答對過關後若仍有剩餘次數，會在 <strong>3 題之後</strong>再次出現，直到加強次數全數消完！</li>
+      <li><strong>完整支援既有設定：</strong>可自由搭配單元範圍、錯題本、順序／打亂題目與答案、以及隨時重新開始本輪。</li>
+    </ul>
+    <div class="modal-actions">
+      <button id="crazyCancelBtn">取消</button>
+      <button id="crazyStartBtn" class="crazy-btn active">🚀 開始瘋狂刷題</button>
+    </div>
+  </div>
+</div>
+
+<!-- 電路圖放大燈箱 -->
+<div class="modal-backdrop" id="lightboxModal">
+  <div class="modal-box lightbox">
+    <div id="lightboxContent"></div>
+    <div class="modal-actions" style="justify-content:center;">
+      <button id="lightboxCloseBtn">關閉放大視窗 (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== 向量 SVG 圖庫與真值表 ==========
+const SVGS = {
+  q11: `<svg viewBox="0 0 380 155" width="360">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <text x="14" y="34" font-size="16" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="14" y="62" font-size="16" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <line x1="34" y1="28" x2="115" y2="28"/>
+      <line x1="34" y1="56" x2="115" y2="56"/>
+      <circle cx="72" cy="28" r="3" fill="#1e293b"/>
+      <polyline points="72,28 72,102 120,102"/>
+      <circle cx="52" cy="56" r="3" fill="#1e293b"/>
+      <polyline points="52,56 52,128 120,128"/>
+      <path d="M115,16 L150,16 A26,26 0 0,1 150,68 L115,68 Z" fill="#fff"/>
+      <circle cx="182" cy="42" r="5" fill="#fff"/>
+      <path d="M113,90 Q128,115 113,140 L146,140 Q173,140 184,115 Q173,90 146,90 Z" fill="#fff"/>
+      <polyline points="187,42 218,42 218,65 245,65"/>
+      <polyline points="184,115 218,115 218,91 245,91"/>
+      <path d="M245,52 L278,52 A26,26 0 0,1 278,104 L245,104 Z" fill="#fff"/>
+      <line x1="304" y1="78" x2="345" y2="78"/>
+      <text x="352" y="84" font-size="16" font-weight="bold" fill="#1e293b" stroke="none">Y</text>
+    </g>
+  </svg>`,
+
+  q15: `<svg viewBox="0 0 320 190" width="300">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <text x="206" y="20" font-size="15" font-weight="bold" fill="#dc2626" stroke="none">+5V</text>
+      <line x1="204" y1="28" x2="236" y2="28" stroke="#dc2626"/>
+      <line x1="220" y1="28" x2="220" y2="46"/>
+      <polyline points="220,46 212,51 228,59 212,67 228,75 212,83 220,88"/>
+      <text x="236" y="72" font-size="13" font-weight="bold" fill="#1e293b" stroke="none">220Ω</text>
+      <line x1="220" y1="88" x2="220" y2="104"/>
+      <polygon points="208,104 232,104 220,124" fill="#fde047"/>
+      <line x1="208" y1="124" x2="232" y2="124"/>
+      <line x1="234" y1="108" x2="246" y2="102" stroke="#ea580c"/>
+      <line x1="236" y1="118" x2="248" y2="112" stroke="#ea580c"/>
+      <text x="252" y="118" font-size="13" font-weight="bold" fill="#ea580c" stroke="none">LED</text>
+      <polyline points="220,124 220,152 172,152"/>
+      <text x="24" y="143" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="24" y="170" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <line x1="42" y1="138" x2="94" y2="138"/>
+      <line x1="42" y1="166" x2="94" y2="166"/>
+      <path d="M94,126 L130,126 A26,26 0 0,1 130,178 L94,178 Z" fill="#fff"/>
+      <circle cx="162" cy="152" r="5" fill="#fff"/>
+    </g>
+  </svg>`,
+
+  q16_stem: `<svg viewBox="0 0 430 190" width="420">
+    <g font-family="sans-serif" font-size="14" font-weight="bold">
+      <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+        <line x1="50" y1="12" x2="50" y2="178"/>
+        <line x1="90" y1="12" x2="90" y2="178"/>
+        <line x1="130" y1="12" x2="130" y2="178"/>
+        <line x1="170" y1="12" x2="170" y2="178"/>
+        <line x1="210" y1="12" x2="210" y2="178"/>
+        <line x1="250" y1="12" x2="250" y2="178"/>
+        <line x1="290" y1="12" x2="290" y2="178"/>
+        <line x1="330" y1="12" x2="330" y2="178"/>
+        <line x1="370" y1="12" x2="370" y2="178"/>
+        <line x1="410" y1="12" x2="410" y2="178"/>
+      </g>
+      <text x="16" y="34" fill="#1e293b">A</text>
+      <text x="16" y="76" fill="#1e293b">B</text>
+      <text x="16" y="118" fill="#1e293b">C</text>
+      <text x="16" y="164" fill="#dc2626">X</text>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="40,40 75,40 75,18 170,18 170,40 250,40 250,18 330,18 330,40 410,40"/>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="40,82 110,82 110,60 190,60 190,82 270,82 270,60 350,60 350,82 410,82"/>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="40,124 85,124 85,102 105,102 105,124 135,124 135,102 155,102 155,124 205,124 205,102 225,102 225,124 285,124 285,102 305,102 305,124 365,124 365,102 385,102 385,124 410,124"/>
+      <polyline fill="none" stroke="#dc2626" stroke-width="2.6"
+        points="40,146 75,146 75,170 190,170 190,146 205,146 205,170 225,170 225,146 250,146 250,170 350,170 350,146 365,146 365,170 385,170 385,146 410,146"/>
+    </g>
+  </svg>`,
+
+  gate3_nor: `<svg viewBox="0 0 180 76" width="155">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none">
+      <text x="6" y="21" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="6" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <text x="6" y="63" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <line x1="20" y1="17" x2="54" y2="17"/>
+      <line x1="20" y1="38" x2="58" y2="38"/>
+      <line x1="20" y1="59" x2="54" y2="59"/>
+      <path d="M46,10 Q64,38 46,66 L86,66 Q116,66 130,38 Q116,10 86,10 Z" fill="#fff"/>
+      <circle cx="136" cy="38" r="5" fill="#fff"/>
+      <line x1="141" y1="38" x2="162" y2="38"/>
+      <text x="166" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">X</text>
+    </g>
+  </svg>`,
+
+  gate3_nand: `<svg viewBox="0 0 180 76" width="155">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none">
+      <text x="6" y="21" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="6" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <text x="6" y="63" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <line x1="20" y1="17" x2="52" y2="17"/>
+      <line x1="20" y1="38" x2="52" y2="38"/>
+      <line x1="20" y1="59" x2="52" y2="59"/>
+      <path d="M52,10 L92,10 A28,28 0 0,1 92,66 L52,66 Z" fill="#fff"/>
+      <circle cx="126" cy="38" r="5" fill="#fff"/>
+      <line x1="131" y1="38" x2="162" y2="38"/>
+      <text x="166" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">X</text>
+    </g>
+  </svg>`,
+
+  gate3_or: `<svg viewBox="0 0 180 76" width="155">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none">
+      <text x="6" y="21" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="6" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <text x="6" y="63" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <line x1="20" y1="17" x2="54" y2="17"/>
+      <line x1="20" y1="38" x2="58" y2="38"/>
+      <line x1="20" y1="59" x2="54" y2="59"/>
+      <path d="M46,10 Q64,38 46,66 L86,66 Q116,66 130,38 Q116,10 86,10 Z" fill="#fff"/>
+      <line x1="130" y1="38" x2="162" y2="38"/>
+      <text x="166" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">X</text>
+    </g>
+  </svg>`,
+
+  gate3_and: `<svg viewBox="0 0 180 76" width="155">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none">
+      <text x="6" y="21" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <text x="6" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <text x="6" y="63" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <line x1="20" y1="17" x2="52" y2="17"/>
+      <line x1="20" y1="38" x2="52" y2="38"/>
+      <line x1="20" y1="59" x2="52" y2="59"/>
+      <path d="M52,10 L92,10 A28,28 0 0,1 92,66 L52,66 Z" fill="#fff"/>
+      <line x1="120" y1="38" x2="162" y2="38"/>
+      <text x="166" y="42" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">X</text>
+    </g>
+  </svg>`,
+
+  q18_stem: `<svg viewBox="0 0 320 110" width="300">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none">
+      <line x1="20" y1="22" x2="65" y2="22"/>
+      <line x1="20" y1="52" x2="65" y2="52"/>
+      <path d="M65,12 L100,12 A25,25 0 0,1 100,62 L65,62 Z" fill="#fff"/>
+      <polyline points="125,37 155,37 155,55 182,55"/>
+      <line x1="20" y1="84" x2="182" y2="84"/>
+      <path d="M182,44 L217,44 A25,25 0 0,1 217,94 L182,94 Z" fill="#fff"/>
+      <line x1="242" y1="69" x2="290" y2="69"/>
+    </g>
+  </svg>`,
+
+  q18_a: `<svg viewBox="0 0 165 70" width="145"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="16" x2="48" y2="16"/><line x1="12" y1="35" x2="48" y2="35"/><line x1="12" y1="54" x2="48" y2="54"/>
+    <path d="M48,10 L86,10 A25,25 0 0,1 86,60 L48,60 Z" fill="#fff"/>
+    <line x1="111" y1="35" x2="150" y2="35"/></g></svg>`,
+  q18_b: `<svg viewBox="0 0 165 70" width="145"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="16" x2="48" y2="16"/><line x1="12" y1="35" x2="48" y2="35"/><line x1="12" y1="54" x2="48" y2="54"/>
+    <path d="M48,10 L86,10 A25,25 0 0,1 86,60 L48,60 Z" fill="#fff"/>
+    <circle cx="117" cy="35" r="5" fill="#fff"/><line x1="122" y1="35" x2="150" y2="35"/></g></svg>`,
+  q18_c: `<svg viewBox="0 0 165 70" width="145"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="16" x2="50" y2="16"/><line x1="12" y1="35" x2="54" y2="35"/><line x1="12" y1="54" x2="50" y2="54"/>
+    <path d="M42,10 Q58,35 42,60 L82,60 Q108,60 120,35 Q108,10 82,10 Z" fill="#fff"/>
+    <line x1="120" y1="35" x2="150" y2="35"/></g></svg>`,
+  q18_d: `<svg viewBox="0 0 165 70" width="145"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="16" x2="50" y2="16"/><line x1="12" y1="35" x2="54" y2="35"/><line x1="12" y1="54" x2="50" y2="54"/>
+    <path d="M42,10 Q58,35 42,60 L82,60 Q108,60 120,35 Q108,10 82,10 Z" fill="#fff"/>
+    <circle cx="126" cy="35" r="5" fill="#fff"/><line x1="131" y1="35" x2="150" y2="35"/></g></svg>`,
+
+  q55_a: `<svg viewBox="0 0 180 78" width="160"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="42" x2="36" y2="42"/><polyline points="36,28 36,56"/><circle cx="36" cy="42" r="2.8" fill="#1e293b"/>
+    <line x1="36" y1="28" x2="62" y2="28"/><line x1="36" y1="56" x2="62" y2="56"/>
+    <path d="M62,18 L98,18 A24,24 0 0,1 98,66 L62,66 Z" fill="#fff"/>
+    <circle cx="128" cy="42" r="5" fill="#fff"/><line x1="133" y1="42" x2="165" y2="42"/>
+  </g></svg>`,
+
+  q55_b: `<svg viewBox="0 0 180 78" width="160"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <text x="16" y="16" font-size="12" font-weight="bold" fill="#dc2626" stroke="none">+5V</text>
+    <polyline points="32,20 32,28 62,28" stroke="#dc2626"/>
+    <line x1="12" y1="56" x2="62" y2="56"/>
+    <path d="M62,18 L98,18 A24,24 0 0,1 98,66 L62,66 Z" fill="#fff"/>
+    <circle cx="128" cy="42" r="5" fill="#fff"/><line x1="133" y1="42" x2="165" y2="42"/>
+  </g></svg>`,
+
+  q55_c: `<svg viewBox="0 0 180 78" width="160"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <line x1="12" y1="42" x2="36" y2="42"/><polyline points="36,28 36,56"/><circle cx="36" cy="42" r="2.8" fill="#1e293b"/>
+    <line x1="36" y1="28" x2="65" y2="28"/><line x1="36" y1="56" x2="65" y2="56"/>
+    <path d="M56,18 Q72,42 56,66 L94,66 Q118,66 128,42 Q118,18 94,18 Z" fill="#fff"/>
+    <circle cx="134" cy="42" r="5" fill="#fff"/><line x1="139" y1="42" x2="165" y2="42"/>
+  </g></svg>`,
+
+  q55_d: `<svg viewBox="0 0 180 78" width="160"><g stroke="#1e293b" stroke-width="2.2" fill="none">
+    <text x="16" y="16" font-size="12" font-weight="bold" fill="#dc2626" stroke="none">+5V</text>
+    <polyline points="32,20 32,28 65,28" stroke="#dc2626"/>
+    <line x1="12" y1="56" x2="65" y2="56"/>
+    <path d="M56,18 Q72,42 56,66 L94,66 Q118,66 128,42 Q118,18 94,18 Z" fill="#fff"/>
+    <circle cx="134" cy="42" r="5" fill="#fff"/><line x1="139" y1="42" x2="165" y2="42"/>
+  </g></svg>`,
+
+  q56: `<svg viewBox="0 0 420 175" width="400">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none" font-family="sans-serif">
+      <text x="16" y="34" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">1</text>
+      <text x="16" y="62" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">1</text>
+      <line x1="34" y1="30" x2="76" y2="30"/><line x1="34" y1="58" x2="76" y2="58"/>
+      <path d="M76,18 L112,18 A26,26 0 0,1 112,70 L76,70 Z" fill="#fff"/>
+      <circle cx="143" cy="44" r="5" fill="#fff"/>
+      <text x="98" y="49" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <line x1="148" y1="44" x2="215" y2="44"/>
+      <text x="172" y="37" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">0</text>
+      <text x="176" y="76" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">1</text>
+      <line x1="192" y1="72" x2="218" y2="72"/>
+      <path d="M208,32 Q224,58 208,84 L246,84 Q272,84 282,58 Q272,32 246,32 Z" fill="#fff"/>
+      <circle cx="288" cy="58" r="5" fill="#fff"/>
+      <text x="238" y="63" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <polyline points="293,58 318,58 318,118 332,118"/>
+      <text x="303" y="51" font-size="14" font-weight="bold" fill="#dc2626" stroke="none">1</text>
+
+      <text x="16" y="122" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">1</text>
+      <text x="16" y="150" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">0</text>
+      <line x1="34" y1="118" x2="80" y2="118"/><line x1="34" y1="146" x2="80" y2="146"/>
+      <path d="M72,106 Q88,132 72,158 L110,158 Q136,158 146,132 Q136,106 110,106 Z" fill="#fff"/>
+      <text x="98" y="137" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <polyline points="146,132 225,132 225,146 332,146"/>
+      <text x="180" y="126" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">1</text>
+
+      <path d="M332,106 L362,106 A26,26 0 0,1 362,158 L332,158 Z" fill="#fff"/>
+      <circle cx="393" cy="132" r="5" fill="#fff"/>
+      <text x="352" y="137" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">D</text>
+      <line x1="398" y1="132" x2="412" y2="132"/>
+      <text x="403" y="124" font-size="14" font-weight="bold" fill="#2563eb" stroke="none">0</text>
+    </g>
+  </svg>`,
+
+  q57: `<svg viewBox="0 0 470 185" width="460">
+    <g stroke="#1e293b" stroke-width="2" fill="none" font-family="sans-serif">
+      <text x="32" y="18" font-size="12" font-weight="bold" fill="#dc2626" stroke="none">+5V</text>
+      <line x1="28" y1="24" x2="108" y2="24" stroke="#dc2626"/>
+      <line x1="44" y1="24" x2="44" y2="42"/><rect x="38" y="42" width="12" height="26" fill="#fff"/>
+      <text x="12" y="60" font-size="10" fill="#1e293b" stroke="none">10kΩ</text>
+      <line x1="44" y1="68" x2="44" y2="112"/>
+      <line x1="92" y1="24" x2="92" y2="42"/><rect x="86" y="42" width="12" height="26" fill="#fff"/>
+      <text x="101" y="60" font-size="10" fill="#1e293b" stroke="none">10kΩ</text>
+      <line x1="92" y1="68" x2="92" y2="112"/>
+      <circle cx="44" cy="112" r="2.5" fill="#1e293b"/><line x1="44" y1="112" x2="34" y2="134"/>
+      <line x1="44" y1="138" x2="44" y2="156"/><text x="15" y="136" font-size="11" font-weight="bold" fill="#1e293b" stroke="none">S1</text>
+      <circle cx="92" cy="112" r="2.5" fill="#1e293b"/><line x1="92" y1="112" x2="82" y2="134"/>
+      <line x1="92" y1="138" x2="92" y2="156"/><text x="64" y="136" font-size="11" font-weight="bold" fill="#1e293b" stroke="none">S2</text>
+      <line x1="34" y1="156" x2="54" y2="156"/><line x1="38" y1="161" x2="50" y2="161"/>
+      <line x1="82" y1="156" x2="102" y2="156"/><line x1="86" y1="161" x2="98" y2="161"/>
+      <circle cx="44" cy="84" r="3" fill="#1e293b"/><line x1="44" y1="84" x2="132" y2="84"/>
+      <circle cx="92" cy="102" r="3" fill="#1e293b"/><line x1="92" y1="102" x2="132" y2="102"/>
+      <rect x="132" y="74" width="44" height="38" rx="4" fill="#eff6ff"/>
+      <text x="142" y="98" font-size="14" font-weight="bold" fill="#1d4ed8" stroke="none">LG</text>
+      <text x="195" y="18" font-size="12" font-weight="bold" fill="#dc2626" stroke="none">+5V</text>
+      <line x1="194" y1="24" x2="222" y2="24" stroke="#dc2626"/>
+      <line x1="208" y1="24" x2="208" y2="38"/><rect x="202" y="38" width="12" height="24" fill="#fff"/>
+      <text x="217" y="54" font-size="10" fill="#1e293b" stroke="none">330Ω</text>
+      <line x1="208" y1="62" x2="208" y2="72"/>
+      <polygon points="199,72 217,72 208,86" fill="#fde047"/><line x1="199" y1="86" x2="217" y2="86"/>
+      <polyline points="176,93 208,93 208,86"/>
+      <text x="220" y="84" font-size="10" font-weight="bold" fill="#ea580c" stroke="none">LED</text>
+
+      <rect x="268" y="18" width="190" height="148" fill="#fff" stroke="#94a3b8"/>
+      <rect x="268" y="18" width="190" height="32" fill="#e2e8f0" stroke="#94a3b8"/>
+      <line x1="332" y1="18" x2="332" y2="166" stroke="#94a3b8"/>
+      <line x1="396" y1="18" x2="396" y2="166" stroke="#94a3b8"/>
+      <line x1="268" y1="79" x2="458" y2="79" stroke="#cbd5e1"/>
+      <line x1="268" y1="108" x2="458" y2="108" stroke="#cbd5e1"/>
+      <line x1="268" y1="137" x2="458" y2="137" stroke="#cbd5e1"/>
+      <g font-size="12" fill="#1e293b" stroke="none" text-anchor="middle">
+        <text x="300" y="39" font-weight="bold">開關 S1</text>
+        <text x="364" y="39" font-weight="bold">開關 S2</text>
+        <text x="427" y="39" font-weight="bold">LED</text>
+        <text x="300" y="69">OFF</text><text x="364" y="69">OFF</text><text x="427" y="69" fill="#ea580c" font-weight="bold">亮</text>
+        <text x="300" y="98">ON</text><text x="364" y="98">OFF</text><text x="427" y="98">暗</text>
+        <text x="300" y="127">OFF</text><text x="364" y="127">ON</text><text x="427" y="127">暗</text>
+        <text x="300" y="156">ON</text><text x="364" y="156">ON</text><text x="427" y="156">暗</text>
+      </g>
+    </g>
+  </svg>`,
+
+  q58: `<svg viewBox="0 0 430 140" width="420">
+    <g stroke="#1e293b" stroke-width="2.2" fill="none" font-family="sans-serif">
+      <text x="46" y="24" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">TTL</text>
+      <text x="34" y="40" font-size="11" fill="#475569" stroke="none">Vcc = 5V</text>
+      <line x1="16" y1="68" x2="46" y2="68"/><line x1="16" y1="96" x2="46" y2="96"/>
+      <path d="M38,58 Q54,82 38,106 L74,106 Q98,106 108,82 Q98,58 74,58 Z" fill="#fff"/>
+      <circle cx="114" cy="82" r="5" fill="#fff"/>
+      <line x1="119" y1="82" x2="156" y2="82"/>
+      <polygon points="156,58 156,106 202,82" fill="#eff6ff"/>
+      <text x="166" y="87" font-size="14" font-weight="bold" fill="#1d4ed8" stroke="none">X</text>
+      <line x1="202" y1="82" x2="294" y2="82"/>
+      <text x="218" y="16" font-size="12" font-weight="bold" fill="#dc2626" stroke="none">VDD = 12V</text>
+      <line x1="248" y1="22" x2="248" y2="34" stroke="#dc2626"/>
+      <polyline points="248,34 242,38 254,44 242,50 254,56 242,62 248,66"/>
+      <text x="259" y="54" font-size="13" font-weight="bold" fill="#1e293b" stroke="none">R</text>
+      <line x1="248" y1="66" x2="248" y2="82"/><circle cx="248" cy="82" r="3.2" fill="#1e293b"/>
+      <text x="310" y="24" font-size="12" font-weight="bold" fill="#1e293b" stroke="none">CMOS</text>
+      <text x="302" y="40" font-size="11" fill="#475569" stroke="none">VDD = 12V</text>
+      <line x1="294" y1="70" x2="316" y2="70"/><line x1="294" y1="94" x2="316" y2="94"/>
+      <line x1="294" y1="70" x2="294" y2="94"/><circle cx="294" cy="82" r="3" fill="#1e293b"/>
+      <path d="M316,58 L350,58 A24,24 0 0,1 350,106 L316,106 Z" fill="#fff"/>
+      <circle cx="380" cy="82" r="5" fill="#fff"/>
+      <line x1="385" y1="82" x2="414" y2="82"/>
+    </g>
+  </svg>`,
+
+  q61_stem: `<svg viewBox="0 0 420 185" width="410">
+    <g font-family="sans-serif" font-size="13" font-weight="bold">
+      <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+        <line x1="50" y1="15" x2="50" y2="172"/>
+        <line x1="90" y1="15" x2="90" y2="172"/>
+        <line x1="130" y1="15" x2="130" y2="172"/>
+        <line x1="170" y1="15" x2="170" y2="172"/>
+        <line x1="210" y1="15" x2="210" y2="172"/>
+        <line x1="250" y1="15" x2="250" y2="172"/>
+        <line x1="290" y1="15" x2="290" y2="172"/>
+        <line x1="330" y1="15" x2="330" y2="172"/>
+        <line x1="370" y1="15" x2="370" y2="172"/>
+      </g>
+      <text x="20" y="38" fill="#1e293b">A</text>
+      <text x="20" y="78" fill="#1e293b">B</text>
+      <text x="20" y="118" fill="#1e293b">C</text>
+      <text x="20" y="160" fill="#dc2626">Y</text>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="50,42 90,42 90,22 130,22 130,42 170,42 170,22 210,22 210,42 250,42 250,22 290,22 290,42 330,42 330,22 370,22"/>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="50,82 130,82 130,62 210,62 210,82 290,82 290,62 370,62"/>
+      <polyline fill="none" stroke="#1e293b" stroke-width="2.4"
+        points="50,122 210,122 210,102 370,102"/>
+      <polyline fill="none" stroke="#dc2626" stroke-width="2.6"
+        points="50,164 90,164 90,144 170,144 170,164 210,164 210,144 250,144 250,164 330,164 330,144 370,144"/>
+    </g>
+  </svg>`,
+
+  q63: `<svg viewBox="0 0 320 215" width="300">
+    <g stroke="#1e293b" stroke-width="2.1" fill="none" font-family="sans-serif">
+      <text x="196" y="18" font-size="13" font-weight="bold" fill="#dc2626" stroke="none">Vcc</text>
+      <line x1="208" y1="24" x2="208" y2="34" stroke="#dc2626"/>
+      <polyline points="208,34 202,38 214,44 202,50 214,56 202,62 208,66"/>
+      <line x1="208" y1="66" x2="208" y2="176"/>
+      <circle cx="208" cy="110" r="3.2" fill="#1e293b"/>
+      <line x1="208" y1="110" x2="255" y2="110"/>
+      <text x="262" y="115" font-size="16" font-weight="bold" fill="#1e293b" stroke="none">Y</text>
+
+      <text x="16" y="69" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">A</text>
+      <line x1="34" y1="64" x2="54" y2="64"/><line x1="54" y1="52" x2="54" y2="76"/>
+      <line x1="54" y1="52" x2="76" y2="52"/><line x1="54" y1="76" x2="76" y2="76"/>
+      <path d="M76,44 L112,44 A20,20 0 0,1 112,84 L76,84 Z" fill="#fff"/>
+      <text x="86" y="69" font-size="12" font-weight="bold" fill="#1d4ed8" stroke="none">OC</text>
+      <circle cx="137" cy="64" r="4.5" fill="#fff"/><line x1="142" y1="64" x2="208" y2="64"/>
+
+      <text x="16" y="125" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">B</text>
+      <line x1="34" y1="120" x2="54" y2="120"/><line x1="54" y1="108" x2="54" y2="132"/>
+      <line x1="54" y1="108" x2="76" y2="108"/><line x1="54" y1="132" x2="76" y2="132"/>
+      <path d="M76,100 L112,100 A20,20 0 0,1 112,140 L76,140 Z" fill="#fff"/>
+      <text x="86" y="125" font-size="12" font-weight="bold" fill="#1d4ed8" stroke="none">OC</text>
+      <circle cx="137" cy="120" r="4.5" fill="#fff"/><line x1="142" y1="120" x2="208" y2="120"/>
+
+      <text x="16" y="181" font-size="15" font-weight="bold" fill="#1e293b" stroke="none">C</text>
+      <line x1="34" y1="176" x2="54" y2="176"/><line x1="54" y1="164" x2="54" y2="188"/>
+      <line x1="54" y1="164" x2="76" y2="164"/><line x1="54" y1="188" x2="76" y2="188"/>
+      <path d="M76,156 L112,156 A20,20 0 0,1 112,196 L76,196 Z" fill="#fff"/>
+      <text x="86" y="181" font-size="12" font-weight="bold" fill="#1d4ed8" stroke="none">OC</text>
+      <circle cx="137" cy="176" r="4.5" fill="#fff"/><line x1="142" y1="176" x2="208" y2="176"/>
+    </g>
+  </svg>`
+};
+
+function makeTruthTable(yVals) {
+  const rows = [
+    [0,0,0],[0,0,1],[0,1,0],[0,1,1],[1,0,0],[1,0,1],[1,1,0],[1,1,1]
+  ];
+  let html = `<table class="tt-table"><thead><tr><th>C</th><th>B</th><th>A</th><th>Y</th></tr></thead><tbody>`;
+  rows.forEach((r, i) => {
+    html += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="y-col">${yVals[i]}</td></tr>`;
+  });
+  return html + `</tbody></table>`;
+}
+
+// ========== 單元定義與 80 題完整題庫 ==========
+const UNITS = [
+  { id: "all", name: "全部題庫" },
+  { id: "u1", name: "單元一：數位系統與基本邏輯閘 (1-18)" },
+  { id: "u2", name: "單元二：數字系統與補數編碼 (19-41)" },
+  { id: "u3", name: "單元三：邏輯族與進階邏輯電路 (42-63)" },
+  { id: "u4", name: "單元四：進制運算綜合練習 (64-80)" },
+  { id: "wrong", name: "⭐ 錯題本練習" }
+];
+
+const QUESTIONS = [
+  // ===== 單元一 (1-18) =====
+  { id: 1, unit: "u1", stem: "大自然亮度的變化是屬於（　）信號。", options: ["數位", "類比", "正弦波", "方波"], ans: 1 },
+  { id: 2, unit: "u1", stem: "下列分類中，邏輯閘數目最少的積體電路為？", options: ["LSI", "MSI", "SSI", "VLSI"], ans: 2 },
+  { id: 3, unit: "u1", stem: "某一週期性正向脈波，其頻率為 100Hz，脈波寬度（高電位時間）為 5ms，則下列敘述何者正確？", options: ["此脈波的工作週期為 5%", "此脈波的週期為 100ms", "此脈波為方波", "此脈波的上升時間為 10ms"], ans: 2 },
+  { id: 4, unit: "u1", stem: "二進制數值 1001.01 等於下列哪一個十進制數值？", options: ["9.25", "9.75", "13.25", "13.75"], ans: 0 },
+  { id: 5, unit: "u1", stem: "有一脈波的頻率為 25kHz，脈波寬度為 0.025ms，脈波週期時間及工作週期各為多少？", options: ["0.04ms 及 75%", "0.04ms 及 62.5%", "0.05ms 及 50%", "0.05ms 及 37.5%"], ans: 1 },
+  { id: 6, unit: "u1", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
+  { id: 7, unit: "u1", stem: "小宇同學在做邏輯電路實習時，取得了如下電氣規格的邏輯 IC，V<sub>OH(min)</sub> = 5V，V<sub>OL(max)</sub> = 0V，V<sub>IH(min)</sub> = 3.5V，V<sub>IL(max)</sub> = 1.5V，請問小宇同學在做實習時，要留意其訊號的雜訊最大不可超過多少 V，否則邏輯實驗將有可能產生錯誤的邏輯結果？", options: ["1V", "1.5V", "2V", "3.5V"], ans: 1 },
+  { id: 8, unit: "u1", stem: "以示波器觀測某一週期性脈波，當時基開關（TIME/DIV）置於 5μs 時，其波形低態時間佔用水平 2 格，高態時間佔用水平 3 格，則此波形", options: ["工作週期（duty cycle）為 75%", "為窄幅波", "週期為 20μs", "頻率為 40kHz"], ans: 3 },
+  { id: 9, unit: "u1", stem: "或（OR）閘的輸出要得到 0，其輸入必須", options: ["全部為 0", "全部為 1", "其中一個為 0", "其中一個為 1"], ans: 0 },
+  { id: 10, unit: "u1", stem: "三輸入的或閘若只用到二輸入時，不用的輸入腳要", options: ["接 1", "接 0", "剪掉", "接至輸出"], ans: 1 },
+  { id: 11, unit: "u1", stem: "如圖所示之邏輯電路，其輸出 Y 可用（　）表示。", fig: SVGS.q11, options: ["A + B", "A ⊕ B", 'A<span class="overbar">B</span>', '<span class="overbar">A</span>B'], ans: 1 },
+  { id: 12, unit: "u1", stem: "要設計一偶同位元產生器應使用下列何種元件最適合？", options: ["7486", "7432", "7420", "74138"], ans: 0 },
+  { id: 13, unit: "u1", stem: "若在互斥或閘（XOR）兩輸入端分別加上二列 4 bit 信號 0100 與 1010，則輸出信號為", options: ["0000", "0011", "1110", "1111"], ans: 2 },
+  { id: 14, unit: "u1", stem: "一個具有三個輸入及一個輸出的 XOR 閘，可以令輸出為 1 的輸入組合有幾種？", options: ["2", "4", "6", "8"], ans: 1 },
+  { id: 15, unit: "u1", stem: "如圖所示電路，若要使 LED 發亮，則 A、B 之輸入值為何？", fig: SVGS.q15, options: ["A=0、B=0", "A=0、B=1", "A=1、B=0", "A=1、B=1"], ans: 3 },
+  { id: 16, unit: "u1", stem: "在圖之時序圖中 ABC 為輸入邏輯信號，X 為經一邏輯閘運算後的輸出，則該邏輯閘應為下列何者？", fig: SVGS.q16_stem, gridOpts: true, options: [SVGS.gate3_nor, SVGS.gate3_nand, SVGS.gate3_or, SVGS.gate3_and], ans: 0 },
+  { id: 17, unit: "u1", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
+  { id: 18, unit: "u1", stem: "如圖的邏輯電路，其等效電路為", fig: SVGS.q18_stem, gridOpts: true, options: [SVGS.q18_a, SVGS.q18_b, SVGS.q18_c, SVGS.q18_d], ans: 0 },
+
+  // ===== 單元二 (19-41) =====
+  { id: 19, unit: "u2", stem: "2 的補數表示法 11101010 代表的十進制數量大小為", options: ["+20", "+21", "-21", "-22"], ans: 3 },
+  { id: 20, unit: "u2", stem: "又稱為最小變化碼的為", options: ["BCD 碼", "格雷碼", "加三碼", "二進碼"], ans: 1 },
+  { id: 21, unit: "u2", stem: "十進位數值 -113 轉換為 8 bit 的 2 的補數表示法為", options: ["01110001<sub>(2)</sub>", "01110010<sub>(2)</sub>", "10001111<sub>(2)</sub>", "10001110<sub>(2)</sub>"], ans: 2 },
+  { id: 22, unit: "u2", stem: "十進位 218.4125<sub>(10)</sub> 換算為八進位近似值是", options: ["332.323<sub>(8)</sub>", "233.323<sub>(8)</sub>", "233.232<sub>(8)</sub>", "233.332<sub>(8)</sub>"], ans: 0 },
+  { id: 23, unit: "u2", stem: "4 bit 二進位數 0011<sub>(2)</sub> - 0101<sub>(2)</sub> 用 2 的補數減法所得結果為", options: ["0010<sub>(2)</sub>", "1110<sub>(2)</sub>", "1101<sub>(2)</sub>", "10010<sub>(2)</sub>"], ans: 1 },
+  { id: 24, unit: "u2", stem: "下列何者為非加權碼？", options: ["5043210 雙五碼", "BCD 碼", "格雷碼", "8421 碼"], ans: 2 },
+  { id: 25, unit: "u2", stem: "將超三碼 10110110<sub>(excess-3)</sub> 換算成十進位為", options: ["90<sub>(10)</sub>", "232<sub>(10)</sub>", "67<sub>(10)</sub>", "83<sub>(10)</sub>"], ans: 3 },
+  { id: 26, unit: "u2", stem: "有正負號的 2 的補數 11111111<sub>(2)</sub> 是代表十進位的", options: ["0", "-1", "+1", "-127"], ans: 1 },
+  { id: 27, unit: "u2", stem: "試求十進位數 49 的格雷碼為何？", options: ["100101", "101001", "110001", "100011"], ans: 1 },
+  { id: 28, unit: "u2", stem: "八進制 356<sub>(8)</sub> 與 147<sub>(8)</sub> 相加結果為", options: ["525<sub>(8)</sub>", "505<sub>(8)</sub>", "503<sub>(8)</sub>", "515<sub>(8)</sub>"], ans: 0 },
+  { id: 29, unit: "u2", stem: "兩個二進位正數 00101101<sub>(2)</sub> 與 10010100<sub>(2)</sub> 相加，其十六進制值為", options: ["C1<sub>(16)</sub>", "A1<sub>(16)</sub>", "3D<sub>(16)</sub>", "95<sub>(16)</sub>"], ans: 0 },
+  { id: 30, unit: "u2", stem: "二進制資料 \"01001100\" 若採奇同位偵測器，則其同位元為", options: ["1", "0", "4CH", "76<sub>(10)</sub>"], ans: 1 },
+  { id: 31, unit: "u2", stem: "把十進制數 99 換算為十六進制應為", options: ["36H", "39H", "63H", "96H"], ans: 2 },
+  { id: 32, unit: "u2", stem: "試求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
+  { id: 33, unit: "u2", stem: "與二進位碼 00010010<sub>(2)</sub> 相對應的 BCD 碼為何？", options: ["00011000<sub>(BCD)</sub>", "01001000<sub>(BCD)</sub>", "01010110<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>"], ans: 0 },
+  { id: 34, unit: "u2", stem: "有關不同進制之間的轉換運算，下列何者正確？", options: ["ABC<sub>(16)</sub> = 5274<sub>(8)</sub>", "200<sub>(10)</sub> = 400<sub>(5)</sub>", "3C7<sub>(16)</sub> = 977<sub>(10)</sub>", "229<sub>(10)</sub> = E7<sub>(16)</sub>"], ans: 0 },
+  { id: 35, unit: "u2", stem: "十進位數 46 之格雷碼（Gray Code）為何？", options: ["100011<sub>(Gray)</sub>", "101110<sub>(Gray)</sub>", "111001<sub>(Gray)</sub>", "111110<sub>(Gray)</sub>"], ans: 2 },
+  { id: 36, unit: "u2", stem: "下列何者為二進制數值 10101010 的格雷碼（Gray Code）？", options: ["10101010", "01010101", "01111111", "11111111"], ans: 3 },
+  { id: 37, unit: "u2", stem: "十進位數 -55 以 2'S 補數可表示為：", options: ["10110111<sub>(2)</sub>", "11010110<sub>(2)</sub>", "11001001<sub>(2)</sub>", "11001011<sub>(2)</sub>"], ans: 2 },
+  { id: 38, unit: "u2", stem: "十進制數字 254 轉換為二進制數字，下列何者正確？", options: ["11111110", "10000001", "01111111", "01111110"], ans: 0 },
+  { id: 39, unit: "u2", stem: "一個 8 位元二進制數字系統採用 2 的補數來表示負數，若將 16 - 32 十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
+  { id: 40, unit: "u2", stem: "有關格雷碼（Gray Code），下列敘述何者正確？", options: ["二進制碼轉換為格雷碼是由最低位元開始轉換", "格雷碼是由最右邊的位元開始轉換二進制碼", "格雷碼轉換二進制碼是由中間位元開始轉換", "不是加權碼"], ans: 3 },
+  { id: 41, unit: "u2", stem: "以 2 的補數所代表的二進位數字 00011001 加 01100111 的結果，進位和溢位分別為", options: ["無進位、無溢位", "無進位、有溢位", "有進位、無溢位", "有進位、有溢位"], ans: 1 },
+
+  // ===== 單元三 (42-63) =====
+  { id: 42, unit: "u3", stem: "若脈波的正負半週寬度相同，則其工作週期為", options: ["0", "50%", "100%", "無限大"], ans: 1 },
+  { id: 43, unit: "u3", stem: "邏輯族中編號 74HCXX 系列的邏輯閘表示", options: ["標準 TTL", "高速 TTL", "高速 CMOS 且接腳與 TTL 相容", "高速 CMOS 且邏輯準位與 TTL 相容"], ans: 2 },
+  { id: 44, unit: "u3", stem: "一個 TTL 的 NAND 閘，當所有的輸入端都不加任何信號時，其輸出為", options: ["Lo 電位", "Hi 電位", "高阻抗", "無法確定"], ans: 0 },
+  { id: 45, unit: "u3", stem: "TTL 邏輯電路中，高位準信號的雜訊免疫大小電壓為", options: ["0.4 Volt", "0.8 Volt", "2.0 Volt", "2.4 Volt"], ans: 0 },
+  { id: 46, unit: "u3", stem: "下列有關邏輯閘的敘述，何者錯誤？", options: ["TTL 邏輯族中，54XXX 為軍用產品，其工作溫度與電源供應的範圍，較 74XXX 工業用產品廣泛", "雜訊邊限是指輸出端所能容忍的最大雜訊電壓", "扇出數（Fan Out）是指邏輯閘所能推動的同型邏輯閘輸入端點數目", "TTL 邏輯閘對於多餘的輸入接腳可空接，且當作高電位的輸入"], ans: 1 },
+  { id: 47, unit: "u3", stem: "下列有關理想 CMOS IC 之敘述，何者正確？", options: ["工作電源電壓限制 5V±5%", "雜訊免疫力約電源電壓的 3%", "靜態下，幾乎不消耗功率", "扇出能力低於 10"], ans: 2 },
+  { id: 48, unit: "u3", stem: "下列有關數位積體電路的敘述，何者正確？", options: ["SSI 內含邏輯閘的數量比 VLSI 多", "使用電晶體-電晶體邏輯元件製作的 IC 簡稱為 CMOS IC", "標準 TTL IC 的工作電壓範圍較 CMOS IC 廣", "CMOS IC 的功率消耗比標準 TTL IC 較低"], ans: 3 },
+  { id: 49, unit: "u3", stem: "數位信號脈波上升緣中，從振幅的 10% 到振幅的 90% 時間，稱為", options: ["脈波寬度", "脈波週期", "設定時間", "上升時間"], ans: 3 },
+  { id: 50, unit: "u3", stem: "邏輯電路實驗有多顆 TTL IC 共同完成一些邏輯功能，若工作頻率及輸入信號有一定的要求下，通常會在每顆 IC 的 V<sub>CC</sub> 與 GND 之間連接一個 0.1μF 的電容，則它的作用下列何者錯誤？", options: ["穩定 V<sub>CC</sub> 的電壓", "降低電源雜訊", "反交連以減少電源雜訊", "提供電壓整流"], ans: 3 },
+  { id: 51, unit: "u3", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
+  { id: 52, unit: "u3", stem: "將數位信號轉換成類比信號的電路，稱為何者？", options: ["ADC", "DAC", "PID", "CTC"], ans: 1 },
+  { id: 53, unit: "u3", stem: "下列何者敘述正確？", options: ["PROM 的 AND-OR 陣列中，可規劃的是 AND 陣列", "PLA 的 AND-OR 陣列中，AND 及 OR 陣列皆可規劃", "PAL 的 AND-OR 陣列中，可規劃的是 OR 陣列", "PLA 的 AND-OR 陣列中，可規劃的是 AND 陣列"], ans: 1 },
+  { id: 54, unit: "u3", stem: "以二輸入端的 NOR 閘完成二輸入端之 XOR 閘功能，至少須使用幾個 NOR 閘？", options: ["2 個", "3 個", "4 個", "5 個"], ans: 3 },
+  { id: 55, unit: "u3", stem: "欲用 NAND 或 NOR 閘組成反相器（NOT Gate），下列何種接法錯誤？", gridOpts: true, options: [SVGS.q55_a, SVGS.q55_b, SVGS.q55_c, SVGS.q55_d], ans: 3 },
+  { id: 56, unit: "u3", stem: "有一 ABCD 四邏輯閘線路如圖所示，各個輸入邏輯狀態及量測所得的邏輯狀態分別標示於圖中，請問哪一個邏輯閘的功能不正確？", fig: SVGS.q56, options: ["A", "B", "C", "D"], ans: 2 },
+  { id: 57, unit: "u3", stem: "如圖所示之電路，LG 應為何種邏輯閘，方可得到如表之實驗結果？", fig: SVGS.q57, options: ["NAND", "NOR", "AND", "XOR"], ans: 0 },
+  { id: 58, unit: "u3", stem: "如圖之電路中 5V 電壓之 TTL NOR 閘欲推動 12V 電壓 CMOS NAND 閘，在電路中電阻 R 已適當選用下，此時兩邏輯閘之間的緩衝器 X 最合適採用哪一種類型？", fig: SVGS.q58, options: ["開基極緩衝器", "開集極緩衝器", "開源極緩衝器", "開閘極緩衝器"], ans: 1 },
+  { id: 59, unit: "u3", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
+  { id: 60, unit: "u3", stem: "下列邏輯閘何者不具結合性？", options: ["或（OR）閘", "及（AND）閘", "反或（NOR）閘", "互斥或（XOR）閘"], ans: 2 },
+  { id: 61, unit: "u3", stem: "小南有一顆 3 輸入 1 輸出的 IC，小南利用它的輸入腳 (A,B,C) 依序輸入測試波形，並得到輸出腳 Y 的波形如圖所示。則代表此 IC 內邏輯電路的真值表為下列哪一個？", fig: SVGS.q61_stem, gridOpts: true, options: [
+    makeTruthTable([0,1,1,1,0,1,1,1]),
+    makeTruthTable([0,1,1,0,1,0,0,1]),
+    makeTruthTable([0,0,1,1,0,1,0,1]),
+    makeTruthTable([1,0,0,1,0,1,1,0])
+  ], ans: 1 },
+  { id: 62, unit: "u3", stem: "四輸入 NOR 閘輸出為 Hi 的情況有幾種？", options: ["1", "2", "4", "8", "15"], ans: 0 },
+  { id: 63, unit: "u3", stem: "將三個開路集 NAND 邏輯閘如圖連接，輸出函數 Y 為", fig: SVGS.q63, options: ["Y = 0", "Y = 1", 'Y = <span class="overbar">A + B + C</span>', 'Y = <span class="overbar">A</span> + <span class="overbar">B</span> + <span class="overbar">C</span>'], ans: 2 },
+
+  // ===== 單元四 (64-80) =====
+  { id: 64, unit: "u4", stem: "十進位的 31 在 8-4-2-1 的 BCD 碼中為", options: ["00010011", "00110001", "00011111", "00100011"], ans: 1 },
+  { id: 65, unit: "u4", stem: "若 8 位元之 2 的補數值為 10111001，則其十進制值為", options: ["-57", "-70", "-71", "-72"], ans: 2 },
+  { id: 66, unit: "u4", stem: "BCD 碼中的 110010010 代表十進位的", options: ["12", "25", "192", "402"], ans: 2 },
+  { id: 67, unit: "u4", stem: "(377)<sub>8</sub> - (F0)<sub>16</sub> =", options: ["(1101)<sub>2</sub>", "(10)<sub>16</sub>", "(12)<sub>16</sub>", "(17)<sub>8</sub>"], ans: 3 },
+  { id: 68, unit: "u4", stem: "有一運算式如下：(765)<sub>8</sub> - (654)<sub>8</sub> 在運算完之後的答案以 BCD 碼輸出表示應為下列何者？", options: ["000100010001", "01001001", "01110011", "0111"], ans: 2 },
+  { id: 69, unit: "u4", stem: "用二進數代表十進數時，下列哪一個十進數會有誤差？", options: ["13.75", "12.65", "11.5", "10.25"], ans: 1 },
+  { id: 70, unit: "u4", stem: "與二進位碼 00010010 相對應的 BCD 碼為何？", options: ["00010001<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>", "00010111<sub>(BCD)</sub>", "00011000<sub>(BCD)</sub>"], ans: 3 },
+  { id: 71, unit: "u4", stem: "不同進位制之間的計算：52<sub>(16)</sub> × 52<sub>(8)</sub> = ?", options: ["3444<sub>(12)</sub>", "3434<sub>(10)</sub>", "3444<sub>(8)</sub>", "311310<sub>(4)</sub>"], ans: 3 },
+  { id: 72, unit: "u4", stem: "以 10 位元 2's 補數表示法來表示二進制數值時，其所能表示的數字範圍為何？", options: ["-512～+511", "-512～+512", "-511～+512", "-511～+511"], ans: 0 },
+  { id: 73, unit: "u4", stem: "8 位元二進制數字系統採用 2 的補數表示負數，若將 16 - 32 的十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
+  { id: 74, unit: "u4", stem: "在 8 位元系統中，若最左邊位元為 MSB，最右邊位元為 LSB，以 2 補數（2's Complement）表示法做減法運算，下列何者為 11101011<sub>(2)</sub> - 10001001<sub>(2)</sub> 運算後之結果？", options: ["01100010<sub>(2)</sub>", "11100010<sub>(2)</sub>", "01110010<sub>(2)</sub>", "11100011<sub>(2)</sub>"], ans: 0 },
+  { id: 75, unit: "u4", stem: "十進制 38.5625 轉換為二進制為", options: ["100110.1001", "101111.0001", "100101.1101", "111001.1101"], ans: 0 },
+  { id: 76, unit: "u4", stem: "求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
+  { id: 77, unit: "u4", stem: "十進位數 231<sub>(10)</sub> 轉為五進位數，應為", options: ["1011<sub>(5)</sub>", "1111<sub>(5)</sub>", "1311<sub>(5)</sub>", "1411<sub>(5)</sub>"], ans: 3 },
+  { id: 78, unit: "u4", stem: "將十進制數字 679<sub>(10)</sub> 轉成 BCD 碼為", options: ["011001111001<sub>(BCD)</sub>", "001010100111<sub>(BCD)</sub>", "100110101100<sub>(BCD)</sub>", "001101111001<sub>(BCD)</sub>"], ans: 0 },
+  { id: 79, unit: "u4", stem: "下列敘述對格雷碼（Gray Code）而言，何者不為真？", options: ["適合用於算術運算", "適合用於 A/D 轉換", "適合用於輸入裝置", "適合用於輸出裝置"], ans: 0 },
+  { id: 80, unit: "u4", stem: "若以 ASCII 碼作為比較大小，下列何者正確？", options: ["A > b > 3", "N < d < 4", "5 < g < M", "a > Q > 8"], ans: 3 }
+];
+
+// ========== 狀態管理 ==========
+const STORAGE_KEY = "dl_115_wrong_set_v1";
+let wrongSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let currentUnit = "all";
+let currentMode = "quiz"; // quiz | crazy | study | overview
+let shuffleQ = false;
+let shuffleOpt = false;
+
+let queue = [];
+let currentIdx = 0;
+let answersState = {};
+let roundCorrect = 0;
+let roundWrong = 0;
+let crazyRemainMap = {};
+let crazyLocked = false;
+let activeTimer = null;
+let activeInterval = null;
+
+const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const LABELS = ["A", "B", "C", "D", "E"];
+
+function saveWrongSet() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet]));
+  renderUnitButtons();
+  updateStats();
+}
+
+function clearTimers() {
+  if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+  if (activeInterval) { clearInterval(activeInterval); activeInterval = null; }
+  crazyLocked = false;
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getUnitQuestions(unitId) {
+  if (unitId === "all") return QUESTIONS;
+  if (unitId === "wrong") return QUESTIONS.filter(q => wrongSet.has(q.id));
+  return QUESTIONS.filter(q => q.unit === unitId);
+}
+
+function makeQueueItem(q, isReview = false) {
+  const baseOrder = q.options.map((_, i) => i);
+  return {
+    qid: q.id,
+    optOrder: shuffleOpt ? shuffleArray(baseOrder) : baseOrder,
+    isReview
+  };
+}
+
+function initRound() {
+  clearTimers();
+  let list = getUnitQuestions(currentUnit);
+  if (shuffleQ) list = shuffleArray(list);
+  queue = list.map(q => makeQueueItem(q, false));
+  currentIdx = 0;
+  answersState = {};
+  roundCorrect = 0;
+  roundWrong = 0;
+  crazyRemainMap = {};
+  renderAll();
+}
+
+// ========== UI 渲染 ==========
+function renderUnitButtons() {
+  const wrap = document.getElementById("unitButtons");
+  wrap.innerHTML = "";
+  UNITS.forEach(u => {
+    const cnt = getUnitQuestions(u.id).length;
+    const btn = document.createElement("button");
+    btn.textContent = `${u.name}（${cnt}）`;
+    if (u.id === currentUnit) btn.classList.add("active");
+    btn.onclick = () => {
+      currentUnit = u.id;
+      renderUnitButtons();
+      initRound();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderModeButtons() {
+  document.querySelectorAll("#modeButtons button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === currentMode);
+  });
+}
+
+function updateStats() {
+  const total = queue.length;
+  const pos = total === 0 ? 0 : Math.min(currentIdx + 1, total);
+  document.getElementById("statProgress").textContent = `${pos} / ${total}`;
+  document.getElementById("statCorrect").textContent = roundCorrect;
+  document.getElementById("statWrong").textContent = roundWrong;
+  const answeredTotal = roundCorrect + roundWrong;
+  const acc = answeredTotal === 0 ? 0 : Math.round((roundCorrect / answeredTotal) * 100);
+  document.getElementById("statAcc").textContent = `${acc}%`;
+  document.getElementById("statWrongBook").textContent = wrongSet.size;
+
+  const fill = document.getElementById("progressFill");
+  fill.style.width = total === 0 ? "0%" : `${Math.round((pos / total) * 100)}%`;
+  fill.classList.toggle("crazy", currentMode === "crazy");
+}
+
+function renderNavGrid() {
+  const navPanel = document.getElementById("navPanel");
+  const grid = document.getElementById("navGrid");
+  if (currentMode === "overview" || queue.length === 0) {
+    navPanel.style.display = "none";
+    return;
+  }
+  navPanel.style.display = "block";
+  grid.innerHTML = "";
+  queue.forEach((item, idx) => {
+    const cell = document.createElement("button");
+    cell.className = "nav-cell";
+    cell.textContent = item.isReview ? `🔥${item.qid}` : item.qid;
+    if (idx === currentIdx) cell.classList.add("current");
+    else if (answersState[idx]) {
+      cell.classList.add(answersState[idx].correct ? "answered-ok" : "answered-err");
+    }
+    if (wrongSet.has(item.qid)) cell.classList.add("in-wrong");
+    cell.onclick = () => {
+      clearTimers();
+      currentIdx = idx;
+      renderStage();
+      renderNavGrid();
+      updateStats();
+    };
+    grid.appendChild(cell);
+  });
+}
+
+function openLightbox(svgHtml) {
+  document.getElementById("lightboxContent").innerHTML = svgHtml;
+  document.getElementById("lightboxModal").classList.add("open");
+}
+
+function renderStage() {
+  const stage = document.getElementById("mainStage");
+  const statsPanel = document.getElementById("statsPanel");
+
+  if (currentMode === "overview") {
+    statsPanel.style.display = "none";
+    renderOverview(stage);
+    return;
+  }
+  statsPanel.style.display = "block";
+
+  if (queue.length === 0) {
+    stage.innerHTML = `<div class="quiz-card empty-state">
+      <h3>目前範圍沒有題目</h3>
+      <p>${currentUnit === "wrong" ? "你的錯題本目前是空的！作答答錯或手動加入題目後即可在此反覆練習。" : "請選擇其他單元。"}</p>
+    </div>`;
+    return;
+  }
+
+  if (currentIdx >= queue.length) {
+    stage.innerHTML = `<div class="quiz-card empty-state">
+      <h2>🎉 本輪練習完成！</h2>
+      <p>答對 <strong>${roundCorrect}</strong> 題｜答錯 <strong>${roundWrong}</strong> 題｜錯題本目前共 <strong>${wrongSet.size}</strong> 題</p>
+      <div style="margin-top:16px;">
+        <button class="active" onclick="initRound()">🔄 再刷一次（重開本輪）</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const item = queue[currentIdx];
+  const q = qById[item.qid];
+  const unitName = (UNITS.find(u => u.id === q.unit) || {}).name || "";
+  const inWrong = wrongSet.has(q.id);
+  const state = answersState[currentIdx];
+  const remainReview = crazyRemainMap[q.id] || 0;
+
+  let badgesHtml = `<span class="badge badge-num">第 ${q.id} 題</span>
+    <span class="badge badge-unit">${unitName}</span>`;
+  if (inWrong) badgesHtml += `<span class="badge badge-wrong">📌 錯題本</span>`;
+  if (currentMode === "crazy" && (item.isReview || remainReview > 0)) {
+    badgesHtml += `<span class="badge badge-crazy">🔥 加強複習｜剩餘 ${remainReview} 次</span>`;
+  }
+
+  const wrongToggleBtn = inWrong
+    ? `<button class="danger-btn" id="manualWrongBtn">✖ 手動移出錯題本</button>`
+    : `<button id="manualWrongBtn">＋ 加入錯題本</button>`;
+
+  let figHtml = "";
+  if (q.fig) {
+    figHtml = `<div class="figure-box" id="stemFigure">${q.fig}<div class="figure-hint">🔍 點擊圖片可放大檢視</div></div>`;
+  }
+
+  let optsHtml = `<div class="options-list ${q.gridOpts ? "grid-2" : ""}">`;
+  item.optOrder.forEach((origIdx, dispIdx) => {
+    let cls = "option-btn";
+    const isCorrectOpt = origIdx === q.ans;
+    if (currentMode === "study") {
+      if (isCorrectOpt) cls += " correct";
+    } else if (state) {
+      if (isCorrectOpt) cls += " correct";
+      else if (state.selected === dispIdx) cls += " wrong";
+    }
+    const disabled = (currentMode === "study") || (state && currentMode === "quiz") || crazyLocked ? "disabled" : "";
+    optsHtml += `<button class="${cls}" data-disp="${dispIdx}" ${disabled}>
+      <span class="opt-tag">${LABELS[dispIdx]}</span>
+      <span class="opt-content">${q.options[origIdx]}</span>
+    </button>`;
+  });
+  optsHtml += `</div>`;
+
+  let fbClass = "feedback-banner";
+  let fbText = "";
+  if (currentMode === "study") {
+    const corrDisp = item.optOrder.indexOf(q.ans);
+    fbClass += " show ok";
+    fbText = `📖 背題模式：正確答案為 (${LABELS[corrDisp]})`;
+  } else if (state) {
+    const corrDisp = item.optOrder.indexOf(q.ans);
+    if (state.correct) {
+      fbClass += " show ok";
+      fbText = currentMode === "crazy" ? `✅ 答對了！自動跳下一題...` : `✅ 答對了！正確答案為 (${LABELS[corrDisp]})`;
+    } else {
+      fbClass += currentMode === "crazy" ? " show crazy-wait" : " show err";
+      fbText = `❌ 答錯了！正確答案為 (${LABELS[corrDisp]})，已加入錯題本。`;
+    }
+  }
+
+  stage.innerHTML = `<div class="quiz-card">
+    <div class="q-header">
+      <div class="badges">${badgesHtml}</div>
+      <div>${wrongToggleBtn}</div>
+    </div>
+    <div class="q-stem">${q.id}. ${q.stem}</div>
+    ${figHtml}
+    ${optsHtml}
+    <div class="${fbClass}" id="feedbackBanner">${fbText}</div>
+    <div class="q-footer">
+      <div class="btn-group" style="margin:0;">
+        <button id="prevBtn" ${currentIdx === 0 ? "disabled" : ""}>← 上一題</button>
+        <button id="nextBtn">${currentIdx === queue.length - 1 ? "完成本輪 ✓" : "下一題 →"}</button>
+      </div>
+      <div class="btn-group" style="margin:0;">
+        ${currentMode === "quiz" ? `<button id="retryOneBtn">🔁 單題重作</button>` : ""}
+      </div>
+    </div>
+  </div>`;
+
+  if (q.fig) {
+    document.getElementById("stemFigure").onclick = () => openLightbox(q.fig);
+  }
+
+  document.getElementById("manualWrongBtn").onclick = () => {
+    if (wrongSet.has(q.id)) {
+      wrongSet.delete(q.id);
+      saveWrongSet();
+      if (currentUnit === "wrong") {
+        queue = queue.filter(it => it.qid !== q.id);
+        if (currentIdx >= queue.length) currentIdx = Math.max(0, queue.length - 1);
+      }
+    } else {
+      wrongSet.add(q.id);
+      saveWrongSet();
+    }
+    renderStage();
+    renderNavGrid();
+    updateStats();
+  };
+
+  document.getElementById("prevBtn").onclick = () => {
+    if (currentIdx > 0) {
+      clearTimers();
+      currentIdx--;
+      renderStage();
+      renderNavGrid();
+      updateStats();
+    }
+  };
+  document.getElementById("nextBtn").onclick = () => {
+    clearTimers();
+    currentIdx++;
+    renderStage();
+    renderNavGrid();
+    updateStats();
+  };
+
+  const retryOneBtn = document.getElementById("retryOneBtn");
+  if (retryOneBtn) {
+    retryOneBtn.onclick = () => {
+      delete answersState[currentIdx];
+      renderStage();
+      renderNavGrid();
+    };
+  }
+
+  stage.querySelectorAll(".option-btn").forEach(btn => {
+    btn.onclick = () => handleAnswer(Number(btn.dataset.disp));
+  });
+}
+
+function handleAnswer(dispIdx) {
+  if (currentMode === "study" || crazyLocked) return;
+  if (currentMode === "quiz" && answersState[currentIdx]) return;
+
+  const item = queue[currentIdx];
+  const q = qById[item.qid];
+  const origIdx = item.optOrder[dispIdx];
+  const isCorrect = origIdx === q.ans;
+
+  if (isCorrect) {
+    roundCorrect++;
+    answersState[currentIdx] = { selected: dispIdx, correct: true };
+
+    if (currentMode === "crazy") {
+      if (item.isReview && (crazyRemainMap[q.id] || 0) > 0) {
+        crazyRemainMap[q.id]--;
+      }
+      if ((crazyRemainMap[q.id] || 0) > 0) {
+        const insertPos = Math.min(queue.length, currentIdx + 4);
+        queue.splice(insertPos, 0, makeQueueItem(q, true));
+      }
+      crazyLocked = true;
+      renderStage();
+      renderNavGrid();
+      updateStats();
+      activeTimer = setTimeout(() => {
+        crazyLocked = false;
+        currentIdx++;
+        renderStage();
+        renderNavGrid();
+        updateStats();
+      }, 650);
+    } else {
+      renderStage();
+      renderNavGrid();
+      updateStats();
+    }
+  } else {
+    roundWrong++;
+    wrongSet.add(q.id);
+    saveWrongSet();
+    answersState[currentIdx] = { selected: dispIdx, correct: false };
+
+    if (currentMode === "crazy") {
+      crazyRemainMap[q.id] = (crazyRemainMap[q.id] || 0) + 3;
+      crazyLocked = true;
+      renderStage();
+      renderNavGrid();
+      updateStats();
+
+      let sec = 3;
+      const corrDisp = item.optOrder.indexOf(q.ans);
+      const fb = document.getElementById("feedbackBanner");
+      const updateMsg = () => {
+        if (fb) {
+          fb.className = "feedback-banner show crazy-wait";
+          fb.innerHTML = `❌ 答錯了！正確答案為 <strong>(${LABELS[corrDisp]})</strong>（加強複習次數 +3，目前剩餘 <strong>${crazyRemainMap[q.id]}</strong> 次）<br>⏳ <strong>${sec}</strong> 秒後自動重置本題，請立即重新作答...`;
+        }
+      };
+      updateMsg();
+      activeInterval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          updateMsg();
+        } else {
+          clearTimers();
+          delete answersState[currentIdx];
+          renderStage();
+          renderNavGrid();
+          updateStats();
+        }
+      }, 1000);
+    } else {
+      renderStage();
+      renderNavGrid();
+      updateStats();
+    }
+  }
+}
+
+function renderOverview(stage) {
+  const list = getUnitQuestions(currentUnit);
+  stage.innerHTML = `<div class="panel">
+    <input type="text" id="overviewSearch" class="overview-search" placeholder="🔎 輸入題號或關鍵字快速搜尋（例如：CMOS、格雷碼、補數、NOR）...">
+    <div id="overviewList"></div>
+  </div>`;
+
+  const renderList = (kw = "") => {
+    const k = kw.trim().toLowerCase();
+    const filtered = list.filter(q => {
+      if (!k) return true;
+      const rawText = `${q.id} ${q.stem} ${q.options.join(" ")}`.replace(/<[^>]+>/g, "").toLowerCase();
+      return rawText.includes(k);
+    });
+    const box = document.getElementById("overviewList");
+    if (filtered.length === 0) {
+      box.innerHTML = `<div class="empty-state">找不到符合「${kw}」的題目。</div>`;
+      return;
+    }
+    box.innerHTML = filtered.map(q => {
+      const inWrong = wrongSet.has(q.id);
+      const opts = q.options.map((opt, idx) => {
+        const isAns = idx === q.ans;
+        return `<div class="option-btn ${isAns ? "correct" : ""}" style="cursor:default;margin-bottom:6px;">
+          <span class="opt-tag">${LABELS[idx]}</span>
+          <span class="opt-content">${opt}</span>
+        </div>`;
+      }).join("");
+      return `<div class="overview-item">
+        <div class="q-header">
+          <div class="badges">
+            <span class="badge badge-num">第 ${q.id} 題</span>
+            ${inWrong ? `<span class="badge badge-wrong">📌 錯題本</span>` : ""}
+          </div>
+          <button class="${inWrong ? "danger-btn" : ""}" onclick="toggleWrongOverview(${q.id})">
+            ${inWrong ? "✖ 手動移出錯題本" : "＋ 加入錯題本"}
+          </button>
+        </div>
+        <div class="q-stem">${q.id}. ${q.stem}</div>
+        ${q.fig ? `<div class="figure-box" onclick="openLightbox(qById[${q.id}].fig)">${q.fig}<div class="figure-hint">🔍 點擊放大</div></div>` : ""}
+        <div class="options-list ${q.gridOpts ? "grid-2" : ""}">${opts}</div>
+      </div>`;
+    }).join("");
+  };
+
+  renderList("");
+  document.getElementById("overviewSearch").oninput = e => renderList(e.target.value);
+}
+
+window.toggleWrongOverview = function(qid) {
+  if (wrongSet.has(qid)) wrongSet.delete(qid);
+  else wrongSet.add(qid);
+  saveWrongSet();
+  const kw = document.getElementById("overviewSearch")?.value || "";
+  renderOverview(document.getElementById("mainStage"));
+  const input = document.getElementById("overviewSearch");
+  if (input) { input.value = kw; input.dispatchEvent(new Event("input")); }
+};
+
+function renderAll() {
+  renderUnitButtons();
+  renderModeButtons();
+  renderStage();
+  renderNavGrid();
+  updateStats();
+}
+
+// ========== 控制事件綁定 ==========
+document.querySelectorAll("#modeButtons button").forEach(btn => {
+  btn.onclick = () => {
+    const targetMode = btn.dataset.mode;
+    if (targetMode === "crazy") {
+      document.getElementById("crazyModal").classList.add("open");
+      return;
+    }
+    clearTimers();
+    currentMode = targetMode;
+    renderModeButtons();
+    initRound();
+  };
+});
+
+document.getElementById("crazyCancelBtn").onclick = () => {
+  document.getElementById("crazyModal").classList.remove("open");
+};
+document.getElementById("crazyStartBtn").onclick = () => {
+  document.getElementById("crazyModal").classList.remove("open");
+  clearTimers();
+  currentMode = "crazy";
+  renderModeButtons();
+  initRound();
+};
+
+document.getElementById("lightboxCloseBtn").onclick = () => {
+  document.getElementById("lightboxModal").classList.remove("open");
+};
+document.getElementById("lightboxModal").onclick = e => {
+  if (e.target.id === "lightboxModal") e.target.classList.remove("open");
+};
+
+document.getElementById("shuffleQ").onchange = e => {
+  shuffleQ = e.target.checked;
+  initRound();
+};
+document.getElementById("shuffleOpt").onchange = e => {
+  shuffleOpt = e.target.checked;
+  initRound();
+};
+document.getElementById("restartRoundBtn").onclick = () => initRound();
+document.getElementById("clearWrongBtn").onclick = () => {
+  if (wrongSet.size === 0) return;
+  if (confirm(`確定要手動清空錯題本中的全部 ${wrongSet.size} 題嗎？`)) {
+    wrongSet.clear();
+    saveWrongSet();
+    if (currentUnit === "wrong") initRound();
+    else renderAll();
+  }
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "Escape") {
+    document.getElementById("lightboxModal").classList.remove("open");
+    document.getElementById("crazyModal").classList.remove("open");
+    return;
+  }
+  if (currentMode === "overview" || queue.length === 0 || currentIdx >= queue.length) return;
+  if (["1", "2", "3", "4", "5"].includes(e.key)) {
+    const idx = Number(e.key) - 1;
+    const item = queue[currentIdx];
+    if (idx < item.optOrder.length) handleAnswer(idx);
+  } else if (e.key === "ArrowLeft" && currentIdx > 0) {
+    clearTimers();
+    currentIdx--;
+    renderStage();
+    renderNavGrid();
+    updateStats();
+  } else if (e.key === "ArrowRight") {
+    clearTimers();
+    currentIdx++;
+    renderStage();
+    renderNavGrid();
+    updateStats();
+  }
+});
+
+initRound();
+</script>
+</body>
+</html>
