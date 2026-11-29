@@ -1167,35 +1167,6 @@ const SVGS = {
     <line x1="225" y1="104" x2="225" y2="119" stroke="#1e293b" stroke-width="1.3"/>
     <text x="145" y="128" font-weight="bold">週期 T = 20μs</text>
   </g>
-</svg>`,
-
-  c1_fig_actual: `<svg viewBox="0 0 430 185" width="420">
-  <g font-family="sans-serif" font-size="11" fill="#1e293b">
-    <line x1="50" y1="18" x2="50" y2="145" stroke="#1e293b" stroke-width="1.6"/>
-    <line x1="50" y1="140" x2="395" y2="140" stroke="#1e293b" stroke-width="1.6"/>
-    <text x="402" y="144" font-style="italic" font-weight="bold">t (ns)</text>
-    <!-- 0%=140, 10%=130, 50%=90, 90%=50, 100%=40 -->
-    <polyline fill="none" stroke="#2563eb" stroke-width="2.8"
-      points="55,140 85,140 145,40 275,40 335,140 385,140"/>
-    <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3">
-      <line x1="50" y1="50" x2="325" y2="50"/>
-      <line x1="50" y1="90" x2="325" y2="90"/>
-      <line x1="50" y1="130" x2="355" y2="130"/>
-      <line x1="91" y1="130" x2="91" y2="146"/>
-      <line x1="115" y1="90" x2="115" y2="146"/>
-      <line x1="139" y1="50" x2="139" y2="146"/>
-      <line x1="281" y1="50" x2="281" y2="146"/>
-      <line x1="305" y1="90" x2="305" y2="146"/>
-    </g>
-    <text x="20" y="54" font-weight="bold">90%</text>
-    <text x="20" y="94" font-weight="bold">50%</text>
-    <text x="20" y="134" font-weight="bold">10%</text>
-    <text x="91" y="160" text-anchor="middle" font-weight="bold" fill="#dc2626">2</text>
-    <text x="115" y="160" text-anchor="middle" font-weight="bold" fill="#16a34a">5</text>
-    <text x="139" y="160" text-anchor="middle" font-weight="bold" fill="#dc2626">8</text>
-    <text x="281" y="160" text-anchor="middle" font-weight="bold">22</text>
-    <text x="305" y="160" text-anchor="middle" font-weight="bold" fill="#16a34a">25</text>
-  </g>
 </svg>`
 };
 
@@ -1375,7 +1346,7 @@ const QUESTIONS = [
   { id: 126, cat: "c1", unit: "c1_3", stem: "觀察實際非理想脈波波形圖（如圖 1-7），「脈波寬度（t<sub>w</sub>）」是在脈波振幅的多少百分比處測量前緣與後緣兩點間的時間差？", fig: SVGS.c1_fig1_7, options: ["10% 處", "50% 處", "90% 處", "100% 處"], ans: 1 },
   { id: 127, cat: "c1", unit: "c1_3", stem: "如圖粗線所示之實際脈波波形，下列何者表示「脈波上升時間（t<sub>r</sub>）」？", fig: SVGS.c1_fig_p1_1, options: ["Ta", "Tb", "Tc", "Td"], ans: 1 },
   { id: 128, cat: "c1", unit: "c1_3", stem: "【104 統測資電類題型】如圖粗線所示之實際脈波波形，下列何者表示「正向脈波寬度（t<sub>w</sub>）」？", fig: SVGS.c1_fig_p1_1, options: ["Ta", "Tb", "Tc", "Td"], ans: 3 },
-  { id: 129, cat: "c1", unit: "c1_3", stem: "早在十七世紀時，便曾提出「二進位數字系統」概念的德國數學家是誰？", options: ["萊布尼茲（Leibnitz）", "摩爾（Moore）", "笛摩根（De Morgan）", "布林（Boole）"], ans: 0 },
+  { id: 129, cat: "c1", unit: "c1_3", stem: "二進位（binary）數字系統是由哪兩個數字所組合，且逢幾進位？", options: ["由 0 與 1 組合，逢 2 進位", "由 1 與 2 組合，逢 2 進位", "由 0 與 1 組合，逢 10 進位", "由 0 到 9 組合，逢 2 進位"], ans: 0 },
   { id: 130, cat: "c1", unit: "c1_3", stem: "電腦之所以廣泛應用「二進位」的概念來設計與運算，最主要的硬體原因是什麼？", options: ["因為人類習慣用兩隻手數數", "因為電腦內部的電子元件只工作在導通（ON）與截止（OFF）兩種狀態，如同 1 與 0", "因為二進位可以完全無誤差表示所有十進位小數", "因為二進位的底數最大，書寫最短"], ans: 1 },
   { id: 131, cat: "c1", unit: "c1_3", stem: "二進位數字系統中，「位元（bit）」一詞是哪兩個英文單字的縮寫？且其底數（radix）為何？", options: ["binary integer，底數為 10", "basic item，底數為 2", "binary digit，底數為 2", "byte unit，底數為 8"], ans: 2 },
   { id: 132, cat: "c1", unit: "c1_3", stem: "在二進位數目中，關於「最高有效位元（MSB）」與「最低有效位元（LSB）」的敘述，何者正確？", options: ["MSB 位在最右邊、權值最低；LSB 位在最左邊、權值最高", "MSB 的權值永遠固定為 2<sup>0</sup> = 1", "只有純整數才具有 MSB，有小數點後才會有 LSB", "MSB 位在最左邊、權值最高；LSB 位在最右邊、權值最低"], ans: 3 },
@@ -1384,7 +1355,7 @@ const QUESTIONS = [
   { id: 135, cat: "c1", unit: "c1_3", stem: "將純小數二進位數 0.101<sub>(2)</sub> 轉換為十進位數，結果應為多少？", options: ["0.375<sub>(10)</sub>", "0.525<sub>(10)</sub>", "0.625<sub>(10)</sub>", "0.75<sub>(10)</sub>"], ans: 2 },
   { id: 136, cat: "c1", unit: "c1_3", stem: "將含有小數的二進位數 1101.011<sub>(2)</sub> 轉換為十進位數，結果應為多少？", options: ["13.25<sub>(10)</sub>", "11.375<sub>(10)</sub>", "13.625<sub>(10)</sub>", "13.375<sub>(10)</sub>"], ans: 3 },
   // --- c1_4 ---
-  { id: 137, cat: "c1", unit: "c1_4", stem: "電子元件製造技術隨科技不斷改良，其主要的發展演進順序為何？", options: ["真空管 → 電晶體 → 微電子積體電路（IC）", "積體電路（IC）→ 真空管 → 電晶體", "電晶體 → 真空管 → 積體電路（IC）", "真空管 → 積體電路（IC）→ 電晶體"], ans: 0 },
+  { id: 137, cat: "c1", unit: "c1_4", stem: "一般積體電路（IC）依功能與應用領域區分，大致可分為哪三大類？", options: ["類比 IC、數位 IC 及混合 IC", "正邏輯 IC、負邏輯 IC 及脈波 IC", "二進位 IC、八進位 IC 及十進位 IC", "TTL IC、BJT IC 及真空管 IC"], ans: 0 },
   { id: 138, cat: "c1", unit: "c1_4", stem: "所謂的積體電路（IC，Integrated Circuit），主要是在很小的哪一種晶片上製造出電晶體、二極體、電阻及電容等元件並加以連接？", options: ["銅（Cu）晶片", "矽（Si）晶片", "鋁（Al）晶片", "碳（C）晶片"], ans: 1 },
   { id: 139, cat: "c1", unit: "c1_4", stem: "相較於傳統分立電子元件所組成的電路，下列何者「不屬於」積體電路（IC）的優點？", options: ["體積小、耗電量低", "電路性能可靠，故障率低", "單顆微電子晶片即可直接輸出數千伏特超高壓與極大功率", "可高速工作且外部連接線少、應用電路簡單化"], ans: 2 },
   { id: 140, cat: "c1", unit: "c1_4", stem: "積體電路（IC）大致可分為類比 IC、數位 IC 及混合 IC，其中以運算放大器（OPA）為代表、主要執行放大、濾波、解調變等工作的屬於哪一種？", options: ["數位 IC", "可程式邏輯裝置（PLD）", "混合 IC", "類比 IC"], ans: 3 },
@@ -1396,39 +1367,39 @@ const QUESTIONS = [
   { id: 146, cat: "c1", unit: "c1_4", stem: "每片晶片內含元件數介於 1000 至 10000 個之間、或邏輯閘數介於 100 至 1000 個之間，通常為早期小容量記憶體 IC 及簡單型微處理器 IC 的是哪一類？", options: ["SSI", "LSI", "MSI", "VLSI"], ans: 1 },
   { id: 147, cat: "c1", unit: "c1_4", stem: "目前常用的電腦主記憶體（DRAM、SRAM）及現代微處理器，因每片晶片元件數大於 10000 個以上、邏輯閘數大於 1000 個以上，主要是屬於哪一類數位 IC？", options: ["SSI（小型積體電路）", "MSI（中型積體電路）", "VLSI（超大型積體電路）", "LSI（大型積體電路）"], ans: 2 },
   { id: 148, cat: "c1", unit: "c1_4", stem: "關於「特大型積體電路（ULSI）」的定義與習慣稱呼，下列敘述何者正確？", options: ["內含元件數介於 1000 至 10000 個之間", "邏輯閘數少於 12 個，主要用於單顆反相器", "因消耗功率過大，目前已全面由 TTL 取代", "內含元件數大於 1,000,000 個以上（邏輯閘數大於 100,000 個以上），因與 VLSI 分界不明確，甚多學者仍以 VLSI 稱之"], ans: 3 },
-  { id: 149, cat: "c1", unit: "c1_4", stem: "常用的數位 IC 若依電晶體種類分類，TTL（電晶體電晶體邏輯）是由何種電晶體所組成？又是由哪家公司於 1964 年發展出來？", options: ["雙極性接面電晶體（BJT）；美國德州儀器公司（TI）", "單極性 MOSFET；RCA 公司", "單極性 JFET；Xilinx 公司", "真空管與二極體；Lattice 公司"], ans: 0 },
-  { id: 150, cat: "c1", unit: "c1_4", stem: "CMOS（互補金屬氧化物半導體）數位 IC 是由單極性的哪種電晶體組成？又由美國無線電公司（RCA）於 1967 年發表何系列而廣泛應用？", options: ["BJT 電晶體；7400 系列", "MOSFET（金氧半場效電晶體）；CD 40 系列", "BJT 電晶體；5400 軍用系列", "MOSFET；PROM 80 系列"], ans: 1 },
-  { id: 151, cat: "c1", unit: "c1_4", stem: "關於半導體元件「雙極性（bipolar）」與「單極性（unipolar）」的差別，下列敘述何者正確？", options: ["TTL 屬於單極性元件；CMOS 屬於雙極性元件", "雙極性元件只用正電壓；單極性元件只用負電壓", "雙極性元件電流同時有電子與電洞兩種；單極性元件電流只有電子或電洞其中一種", "雙極性元件的靜態消耗功率遠低於單極性元件"], ans: 2 },
+  { id: 149, cat: "c1", unit: "c1_4", stem: "目前常用的數位積體電路（數位 IC）若依「電晶體種類」來分類，主要可分為哪兩種？", options: ["TTL 與 CMOS", "SSI 與 MSI", "SPLD 與 FPGA", "ADC 與 DAC"], ans: 0 },
+  { id: 150, cat: "c1", unit: "c1_4", stem: "比較 TTL 與 CMOS 兩種數位積體電路的組成元件，下列配對何者正確？", options: ["TTL 由 MOSFET 組成；CMOS 由 BJT 組成", "TTL 由 BJT（雙極性接面電晶體）組成；CMOS 由 MOSFET（金氧半場效電晶體）組成", "TTL 與 CMOS 皆由真空管組成", "TTL 與 CMOS 皆只由二極體與電阻組成"], ans: 1 },
+  { id: 151, cat: "c1", unit: "c1_4", stem: "早期應用廣泛的 TTL IC 之所以逐漸被 CMOS IC 取代，最主要的原因為何？", options: ["CMOS IC 消耗功率比 TTL 高出許多", "TTL IC 無法處理 0 與 1 的數位邏輯訊號", "CMOS IC 具備超低的消耗功率，更適合高密度積體化", "TTL IC 只能用來製作混合式類比晶片"], ans: 2 },
   { id: 152, cat: "c1", unit: "c1_4", stem: "在製作超大型積體電路（VLSI）甚至特大型積體電路（ULSI）時，幾乎已唯一選擇使用 CMOS IC 的最主要原因為何？", options: ["CMOS 發展時間早於 TTL，包裝最早期", "CMOS 是由雙極性 BJT 組成，價格較低", "CMOS 只能承受固定 5V 電壓，設計單純", "CMOS 具有超低的消耗功率"], ans: 3 },
   { id: 153, cat: "c1", unit: "c1_4", stem: "下列關於 CMOS 邏輯 IC 功率消耗特性的敘述，何者最符合課本說明？", options: ["在靜態（輸出處於穩定狀態）時幾乎不消耗功率（以 nW 為單位），在動態轉換狀態時才會消耗功率", "在靜態（輸出處於穩定狀態）時消耗功率極大，動態時反而幾乎不耗功", "不論靜態或動態，消耗功率皆大於標準 TTL IC", "只在電源電壓為 0V 時才消耗功率"], ans: 0 },
   { id: 154, cat: "c1", unit: "c1_4", stem: "可程式邏輯裝置（PLD，Programmable Logic Device）之所以廣受數位系統設計者歡迎，其最核心的功能特性為何？", options: ["內部邏輯在出廠時即永久固定，完全無法進行任何規劃", "可讓使用者自由設計其邏輯功能的數位積體電路，猶如白紙或積木一般", "僅能執行類比信號放大與濾波功能", "必須使用真空管才能推動工作"], ans: 1 },
   { id: 155, cat: "c1", unit: "c1_4", stem: "電路使用可程式邏輯裝置（PLD）可獲得多項優點，只要將元件內部的「保密保險絲（security fuse）」燒斷，即可達成何種優點？", options: ["縮短產品問世時間（time to market）", "降低印刷電路板面積（cost down）", "保密性，防止電路內容被他人拷貝模仿", "提高外部導線的分布電感"], ans: 2 },
   { id: 156, cat: "c1", unit: "c1_4", stem: "電路採用 PLD 後，產品問世時間得以縮短（time to market），且因使用 IC 數變少使得印刷電路板（PCB）面積變小，分別對應 PLD 的哪兩項優點？", options: ["保密性與高耗電性", "不可重複驗證與不可修改性", "工作速度降低與佈線變長", "時效性與降低成本（cost down）"], ans: 3 },
   { id: 157, cat: "c1", unit: "c1_4", stem: "採用可程式邏輯裝置（PLD）設計數位系統時，為何能同時「提高工作速度」並「增加整體可靠度」？", options: ["因為電路密集度高、雜散電容少，且 PCB 面積變小使佈線變少變短，分布電容與電感干擾減少", "因為元件面積變大、外部連接線大幅增加", "因為會自動將系統轉換成低速的類比訊號", "因為捨棄了所有矽晶片元件改用繼電器"], ans: 0 },
-  { id: 158, cat: "c1", unit: "c1_4", stem: "關於「線上系統規劃（ISP，In-System Programming）」的敘述，下列何者正確？", options: ["必須把晶片從電路板拆下放入專用燒錄器才能修改", "PLD 元件不須抽離原印刷電路板即可直接在電路上修正更新設計；1992 年由 Lattice 率先發表業界第一顆具 ISP 功能的 PLD", "由 Xilinx 公司於 1964 年最早提出並命名為 TTL", "僅簡單型 SPLD 具備此功能，CPLD 與 FPGA 皆不支援"], ans: 1 },
+  { id: 158, cat: "c1", unit: "c1_4", stem: "在可程式邏輯裝置（PLD）中，「線上系統規劃（ISP，In-System Programming）」的主要功能為何？", options: ["必須把晶片從電路板拆下放入專用燒錄器才能修改", "元件不須抽離原電路板，即可直接在電路上進行即時修改與重新規劃設計", "將外部類比感測器訊號直接放大輸出", "用來防止晶片內部程式被他人複製的保險絲"], ans: 1 },
   { id: 159, cat: "c1", unit: "c1_4", stem: "在 PLD 依內部結構分類的三大家族中，哪一類容量最小、問世最早且「不支援 ISP 功能」，若要重新規劃必須將 IC 取出並使用專用燒錄器燒錄？", options: ["現場可程式閘陣列（FPGA）", "複雜型 PLD（CPLD）", "簡單型 PLD（SPLD）", "超大型積體電路（VLSI）"], ans: 2 },
-  { id: 160, cat: "c1", unit: "c1_4", stem: "關於「複雜型 PLD（CPLD）」與「FPGA」的敘述，下列何者正確？", options: ["CPLD 與 FPGA 皆不支援線上系統規劃（ISP）功能", "CPLD 容量最高且最複雜；FPGA 內部只有一個邏輯閘", "FPGA 的發明者為德州儀器（TI）公司", "CPLD 由多個獨立邏輯區塊（logic block）組成；FPGA 容量最高且最複雜，發明者為 Xilinx 公司"], ans: 3 },
+  { id: 160, cat: "c1", unit: "c1_4", stem: "關於「複雜型 PLD（CPLD）」與「FPGA」的敘述，下列何者正確？", options: ["CPLD 與 FPGA 皆須從電路板拆下後才能重新規劃", "CPLD 容量最高且最複雜；FPGA 內部只有一個邏輯閘", "FPGA 問世最早，完全不支援線上系統規劃（ISP）功能", "CPLD 由多個獨立邏輯區塊組成；FPGA 在 PLD 中容量最高且最複雜，兩者皆支援 ISP"], ans: 3 },
   { id: 161, cat: "c1", unit: "c1_4", stem: "就 SPLD、CPLD、FPGA 三種可程式邏輯元件的內部容量多寡，由「大至小」排列的正確順序為何？", options: ["FPGA ＞ CPLD ＞ SPLD", "CPLD ＞ FPGA ＞ SPLD", "SPLD ＞ CPLD ＞ FPGA", "FPGA ＞ SPLD ＞ CPLD"], ans: 0 },
   { id: 162, cat: "c1", unit: "c1_4", stem: "【104 統測資電類】下列對於可程式邏輯元件（PLD）內部陣列結構的敘述，何者正確？", options: ["PROM 與 PAL 都可重複規劃，PLA 只能規劃一次", "PROM 中的 AND 陣列與 OR 陣列均為可規劃的結構", "PLA 中的 AND 閘陣列為不可規劃的結構，OR 閘陣列為可規劃的結構", "PAL 中的 AND 閘陣列為可規劃的結構，OR 閘陣列為不可規劃的結構"], ans: 3 },
   { id: 163, cat: "c1", unit: "c1_4", stem: "目前國際上由電機電子工程師協會（IEEE）認可的兩種主流硬體描述語言（HDL）為何？", options: ["C++ 與 Python", "HTML 與 JavaScript", "VHDL 與 Verilog HDL", "BASIC 與 Pascal"], ans: 2 },
-  { id: 164, cat: "c1", unit: "c1_4", stem: "關於晶片設計中的「IP（Intellectual Properties，智慧財產）」與「ROM／PROM」名詞說明，下列何者正確？", options: ["使用 IP 會大幅增加設計者的負擔並拉長產品上市時間", "IP 指實體的印刷電路板外殼；ROM 可以隨時無限次即時抹除重寫", "PROM 在晶片出廠時已永久燒死，使用者連一次規劃都不行", "IP 指將常用複雜功能模組（如 FIR 濾波器、SDRAM 控制器）設計成可修改參數之模組以縮短設計時間；PROM 僅能規劃內部資料一次"], ans: 3 },
+  { id: 164, cat: "c1", unit: "c1_4", stem: "關於 ROM（唯讀記憶體）與 PROM（可規劃唯讀記憶體）的敘述，下列何者正確？", options: ["ROM 是專門用來將類比信號轉為數位信號的轉換器", "ROM 與 PROM 皆可於系統上無限次自由抹除與重複寫入", "PROM 在晶片出廠時已永久固定，使用者連一次規劃都不行", "ROM 資料於製造晶片時置入且只能讀出；PROM 使用者僅能規劃內部資料一次"], ans: 3 },
   // --- c1_5 ---
-  { id: 165, cat: "c1", unit: "c1_5", stem: "觀察課本 VHDL 程式片段：<code>entity NOR_2 is port (A, B : in std_logic; Y : out std_logic); end NOR_2; architecture Arch of NOR_2 is begin Y &lt;= not(A or B); end Arch;</code>，此程式描述的是哪種邏輯閘？", options: ["兩輸入反或閘（NOR）", "兩輸入或閘（OR）", "兩輸入及閘（AND）", "兩輸入互斥或閘（XOR）"], ans: 0 },
-  { id: 166, cat: "c1", unit: "c1_5", stem: "觀察課本 Verilog HDL 程式片段：<code>module NOR_2 (A, B, Y); input A, B; output Y; assign Y = ~(A | B); endmodule</code>，其主要功能與課本所列出的數位設計趨勢為何？", options: ["實現兩輸入 NAND 閘；傳統手工電路圖才是未來唯一趨勢", "實現兩輸入 NOR 閘；唯有硬體描述語言（HDL）才是應付日漸複雜電路的未來趨勢", "實現兩輸入 XOR 閘；HDL 僅適合用於類比濾波器設計", "實現三輸入 AND 閘；Verilog 尚未被 IEEE 認可"], ans: 1 },
+  { id: 165, cat: "c1", unit: "c1_5", stem: "【課本隨堂練習】將二進位數 11010<sub>(2)</sub> 轉換為十進位數，其結果應為多少？", options: ["26<sub>(10)</sub>", "24<sub>(10)</sub>", "22<sub>(10)</sub>", "28<sub>(10)</sub>"], ans: 0 },
+  { id: 166, cat: "c1", unit: "c1_5", stem: "在 CPLD／FPGA 的數位邏輯設計中，雖然電路圖方式較適合初學者，但為了應付日漸複雜且需短時間完成的電路，課本指出何者才是未來的設計趨勢？", options: ["傳統手工焊接分立元件", "硬體描述語言（HDL）", "僅能使用人工繪製電路圖", "改用類比系統取代數位系統"], ans: 1 },
   { id: 167, cat: "c1", unit: "c1_5", stem: "積體電路中，依邏輯閘數目之多寡分類，且由「多到少」排序，下列哪一個選項的順序正確？", options: ["SSI ＞ MSI ＞ LSI ＞ VLSI", "VLSI ＞ ULSI ＞ LSI ＞ MSI", "ULSI ＞ LSI ＞ MSI ＞ SSI", "ULSI ＞ VLSI ＞ MSI ＞ LSI"], ans: 2 },
   { id: 168, cat: "c1", unit: "c1_5", stem: "下列各可程式邏輯裝置（PLD）的組合中，哪一組元件皆具備支援「線上系統規劃（ISP）」的功能？", options: ["SPLD、FPGA", "CPLD、SPLD", "僅有傳統 PROM", "FPGA、CPLD"], ans: 3 },
-  { id: 169, cat: "c1", unit: "c1_5", stem: "在課本介紹三種可程式邏輯元件設計方式（電路圖、VHDL、Verilog HDL）時，最常用於現代複雜數位邏輯開發且涵蓋支援標準 HDL 開發的主流高容量 PLD 為？", options: ["FPGA、CPLD", "SPLD、PROM", "TTL、ECL", "ADC、DAC"], ans: 0 },
+  { id: 169, cat: "c1", unit: "c1_5", stem: "【習作精選題】可使用硬體描述語言（VHDL 或 Verilog HDL）來設計數位邏輯電路的主流可程式邏輯裝置為？", options: ["FPGA、CPLD", "SPLD、PROM", "TTL、ECL", "ADC、DAC"], ans: 0 },
   { id: 170, cat: "c1", unit: "c1_5", stem: "【習作精華題】將二進位數 101110<sub>(2)</sub> 轉換為十進位數，其值應為多少？", options: ["44<sub>(10)</sub>", "46<sub>(10)</sub>", "47<sub>(10)</sub>", "54<sub>(10)</sub>"], ans: 1 },
   { id: 171, cat: "c1", unit: "c1_5", stem: "【習作精選題】二進位的 1110.11<sub>(2)</sub> 等於十進位的多少？", options: ["10.75", "13.25", "14.75", "13.75"], ans: 2 },
   { id: 172, cat: "c1", unit: "c1_5", stem: "十進位數 10.25<sub>(10)</sub> 轉換為二進位表示法，下列何者正確？", options: ["1001.11<sub>(2)</sub>", "1010.10<sub>(2)</sub>", "1100.01<sub>(2)</sub>", "1010.01<sub>(2)</sub>"], ans: 3 },
   { id: 173, cat: "c1", unit: "c1_5", stem: "將二進位數 10101.101<sub>(2)</sub> 轉換成十進位數，其結果為何？", options: ["21.625<sub>(10)</sub>", "21.375<sub>(10)</sub>", "22.625<sub>(10)</sub>", "23.125<sub>(10)</sub>"], ans: 0 },
   { id: 174, cat: "c1", unit: "c1_5", stem: "如圖所示之週期性脈波波形，測得其週期 T = 20μs、高電位脈波寬度 t<sub>w</sub> = 5μs，則此脈波的頻率 f 與工作週期 D% 各為多少？", fig: SVGS.c1_fig_wave_duty, options: ["f = 50kHz，D% = 20%", "f = 50kHz，D% = 25%", "f = 40kHz，D% = 25%", "f = 25kHz，D% = 50%"], ans: 1 },
   { id: 175, cat: "c1", unit: "c1_5", stem: "已知某一週期性正向脈波之頻率為 40kHz，工作週期為 30%，則該脈波的週期（T）與高電位脈波寬度（t<sub>w</sub>）各為多少？", options: ["T = 20μs，t<sub>w</sub> = 6μs", "T = 25μs，t<sub>w</sub> = 12.5μs", "T = 25μs，t<sub>w</sub> = 7.5μs", "T = 40μs，t<sub>w</sub> = 12μs"], ans: 2 },
-  { id: 176, cat: "c1", unit: "c1_5", stem: "測得某實際脈波波形與時間刻度如圖所示（上升緣 10%、50%、90% 分別落於 2ns、5ns、8ns；下降緣 90%、50% 分別落於 22ns、25ns），則此脈波的「上升時間 t<sub>r</sub>」與「脈波寬度 t<sub>w</sub>」分別為多少？", fig: SVGS.c1_fig_actual, options: ["t<sub>r</sub> = 3ns，t<sub>w</sub> = 14ns", "t<sub>r</sub> = 6ns，t<sub>w</sub> = 17ns", "t<sub>r</sub> = 8ns，t<sub>w</sub> = 25ns", "t<sub>r</sub> = 6ns，t<sub>w</sub> = 20ns"], ans: 3 },
-  { id: 177, cat: "c1", unit: "c1_5", stem: "設某一線性對稱梯形脈波（上升緣與下降緣斜率相等），其上升時間 t<sub>r</sub>（10% 至 90%）為 4ns，90% 振幅平頂寬度為 12ns，則在振幅 50% 處所測得的脈波寬度 t<sub>w</sub> 應為多少？", options: ["16ns", "14ns", "18ns", "20ns"], ans: 0 },
+  { id: 176, cat: "c1", unit: "c1_5", stem: "將十進位數 25<sub>(10)</sub> 轉換為二進位數，結果應為多少？", options: ["10110<sub>(2)</sub>", "11010<sub>(2)</sub>", "10011<sub>(2)</sub>", "11001<sub>(2)</sub>"], ans: 3 },
+  { id: 177, cat: "c1", unit: "c1_5", stem: "已知某一週期性脈波的週期 T 為 2ms，則此脈波的頻率 f 為多少？", options: ["500Hz", "200Hz", "1kHz", "2kHz"], ans: 0 },
   { id: 178, cat: "c1", unit: "c1_5", stem: "下列關於數位系統、轉換器與邏輯準位的綜合敘述，何者正確？", options: ["自然界直接測得的原始信號大多為數位信號", "在正邏輯系統中，以較高電壓準位代表邏輯 1、較低電壓準位代表邏輯 0", "ADC 是用來將數位信號轉換回類比信號的裝置", "負邏輯在數位電路上的使用比正邏輯更為普遍"], ans: 1 },
-  { id: 179, cat: "c1", unit: "c1_5", stem: "下列關於 TTL 與 CMOS 數位積體電路的比較敘述，何者「錯誤」？", options: ["TTL 是由雙極性接面電晶體（BJT）所組成", "CMOS 是由單極性的金氧半場效電晶體（MOSFET）所組成", "CMOS IC 是由美國德州儀器公司（TI）於 1964 年最早發表", "CMOS IC 在靜態（輸出處於穩定狀態）時幾乎不消耗功率"], ans: 2 },
-  { id: 180, cat: "c1", unit: "c1_5", stem: "下列關於可程式邏輯裝置（PLD）縮寫與特性的配對敘述，何者「錯誤」？", options: ["SPLD：簡單型 PLD，容量最小且不支援 ISP 功能", "CPLD：複雜型 PLD，由多個獨立邏輯區塊組成並支援 ISP", "FPGA：現場可程式閘陣列，由 Xilinx 發明，容量最高且最複雜", "HDL：高密度邏輯閘，僅能以手繪電路圖進行模擬且無法以文字描述"], ans: 3 }
+  { id: 179, cat: "c1", unit: "c1_5", stem: "下列關於 TTL 與 CMOS 數位積體電路的比較敘述，何者「錯誤」？", options: ["TTL 是由雙極性接面電晶體（BJT）所組成", "CMOS 是由單極性的金氧半場效電晶體（MOSFET）所組成", "在設計超大型積體電路（VLSI）時通常優先選用 TTL 而非 CMOS", "CMOS IC 在靜態（輸出處於穩定狀態）時幾乎不消耗功率"], ans: 2 },
+  { id: 180, cat: "c1", unit: "c1_5", stem: "下列關於可程式邏輯裝置（PLD）縮寫與特性的配對敘述，何者「錯誤」？", options: ["SPLD：簡單型 PLD，容量最小且不支援 ISP 功能", "CPLD：複雜型 PLD，由多個獨立邏輯區塊組成並支援 ISP", "FPGA：現場可程式閘陣列，容量最高且最複雜", "HDL：高密度邏輯閘，僅能以手繪電路圖進行模擬且無法以文字描述"], ans: 3 }
 ];
 
 // ========== 狀態管理 ==========
