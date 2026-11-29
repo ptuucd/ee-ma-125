@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>115 學年度數位邏輯練習題庫（80 題互動刷題系統）</title>
+<title>115 學年度數位邏輯練習題庫（180 題：基礎 80 題 ＋ C1 附加 100 題）</title>
 <style>
   :root {
     --bg: #f3f6fb;
@@ -14,6 +14,8 @@
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
     --primary-soft: #eff6ff;
+    --c1-accent: #0f766e;
+    --c1-soft: #ccfbf1;
     --success: #16a34a;
     --success-soft: #dcfce7;
     --danger: #dc2626;
@@ -48,13 +50,13 @@
   }
   header h1 {
     margin: 0 0 6px;
-    font-size: 1.45rem;
+    font-size: 1.42rem;
     letter-spacing: 0.5px;
   }
   header p {
     margin: 0;
     font-size: 0.9rem;
-    opacity: 0.9;
+    opacity: 0.92;
   }
   .panel {
     background: var(--card);
@@ -69,8 +71,17 @@
     font-weight: 700;
     color: var(--muted);
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .scope-summary {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
   }
   .btn-group {
     display: flex;
@@ -79,6 +90,19 @@
     margin-bottom: 12px;
   }
   .btn-group:last-child { margin-bottom: 0; }
+  .sub-unit-wrap {
+    display: none;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .sub-unit-wrap.show {
+    display: flex;
+  }
   button {
     font-family: inherit;
     cursor: pointer;
@@ -105,12 +129,28 @@
     color: #fff;
     border-color: var(--primary);
   }
+  button.sub-btn {
+    padding: 6px 11px;
+    font-size: 0.84rem;
+    border-radius: 8px;
+  }
+  button.c1-cat-btn {
+    border-color: #99f6e4;
+    color: var(--c1-accent);
+    background: #f0fdfa;
+  }
+  button.c1-cat-btn:hover:not(:disabled),
+  button.c1-cat-btn.active {
+    background: var(--c1-accent);
+    color: #fff;
+    border-color: var(--c1-accent);
+  }
   button.crazy-btn {
     border-color: #fda4af;
     color: var(--crazy);
     background: #fff1f2;
   }
-  button.crazy-btn:hover, button.crazy-btn.active {
+  button.crazy-btn:hover:not(:disabled), button.crazy-btn.active {
     background: var(--crazy);
     color: #fff;
     border-color: var(--crazy);
@@ -120,20 +160,10 @@
     color: var(--danger);
     background: #fef2f2;
   }
-  button.danger-btn:hover {
+  button.danger-btn:hover:not(:disabled) {
     background: var(--danger);
     color: #fff;
     border-color: var(--danger);
-  }
-  button.success-btn {
-    border-color: #bbf7d0;
-    color: var(--success);
-    background: #f0fdf4;
-  }
-  button.success-btn:hover {
-    background: var(--success);
-    color: #fff;
-    border-color: var(--success);
   }
   .controls-bar {
     display: flex;
@@ -167,7 +197,7 @@
   }
   .stats-bar {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
     gap: 10px;
     margin-bottom: 12px;
   }
@@ -233,8 +263,10 @@
     font-size: 0.8rem;
     font-weight: 700;
   }
-  .badge-unit { background: var(--primary-soft); color: var(--primary); }
   .badge-num { background: #f1f5f9; color: #334155; }
+  .badge-cat { background: #e0e7ff; color: #3730a3; }
+  .badge-cat.c1 { background: var(--c1-soft); color: var(--c1-accent); }
+  .badge-unit { background: var(--primary-soft); color: var(--primary); }
   .badge-wrong { background: var(--danger-soft); color: var(--danger); }
   .badge-crazy { background: var(--crazy-soft); color: var(--crazy); }
   .q-stem {
@@ -243,11 +275,19 @@
     margin-bottom: 14px;
     word-break: break-word;
   }
+  .q-stem code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.92em;
+    font-weight: 600;
+  }
   .overbar {
     text-decoration: overline;
     text-decoration-thickness: 1.8px;
   }
-  sub { font-size: 0.75em; }
+  sub, sup { font-size: 0.75em; }
   .figure-box {
     background: #fff;
     border: 1px solid var(--border);
@@ -368,9 +408,12 @@
   }
   .nav-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
     gap: 6px;
     margin-top: 10px;
+    max-height: 290px;
+    overflow-y: auto;
+    padding: 2px;
   }
   .nav-cell {
     position: relative;
@@ -395,13 +438,25 @@
     border-radius: 50%;
     background: var(--danger);
   }
+  .overview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
   .overview-search {
-    width: 100%;
+    flex: 1;
+    min-width: 220px;
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid var(--border);
     font-size: 0.95rem;
-    margin-bottom: 14px;
+  }
+  .overview-count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
   }
   .overview-item {
     border: 1px solid var(--border);
@@ -465,13 +520,17 @@
 <body>
 <div class="container">
   <header>
-    <h1>115 學年度數位邏輯練習題庫（共 80 題）</h1>
-    <p>支援分單元練習、刷題／瘋狂刷題／背題模式、手動管理錯題本、打亂題目與答案、電路圖點擊放大</p>
+    <h1>115 學年度數位邏輯練習題庫（共 180 題）</h1>
+    <p>原基礎題庫（80 題）＋ 數位邏輯 C1 附加題目類別（100 題）｜支援刷題／瘋狂刷題／背題模式、手動錯題本、打亂題目與答案、圖表點擊放大</p>
   </header>
 
   <div class="panel">
-    <div class="row-label">選擇刷題範圍（單元／錯題本）</div>
-    <div class="btn-group" id="unitButtons"></div>
+    <div class="row-label">
+      <span>選擇題目類別與練習範圍（大類別 ／ 細分單元 ／ 錯題本）</span>
+      <span class="scope-summary" id="scopeSummary"></span>
+    </div>
+    <div class="btn-group" id="catButtons"></div>
+    <div class="sub-unit-wrap" id="subUnitButtons"></div>
 
     <div class="row-label">選擇練習模式</div>
     <div class="btn-group" id="modeButtons">
@@ -500,6 +559,7 @@
       <div class="stat-box"><div class="num" style="color:var(--danger)" id="statWrong">0</div><div class="lbl">本輪答錯</div></div>
       <div class="stat-box"><div class="num" style="color:var(--primary)" id="statAcc">0%</div><div class="lbl">正確率</div></div>
       <div class="stat-box"><div class="num" style="color:var(--crazy)" id="statWrongBook">0</div><div class="lbl">錯題本總數</div></div>
+      <div class="stat-box" id="statCrazyBox" style="display:none;"><div class="num" style="color:var(--warn)" id="statCrazyRemain">0</div><div class="lbl">待加強次數</div></div>
     </div>
     <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
   </div>
@@ -507,7 +567,10 @@
   <div id="mainStage"></div>
 
   <div id="navPanel" class="panel">
-    <div class="row-label">題號快速跳轉（右上角紅點代表已收錄於錯題本）</div>
+    <div class="row-label">
+      <span>題號快速跳轉（右上角紅點代表已收錄於錯題本）</span>
+      <span id="navQueueInfo" style="font-size:0.8rem;color:var(--muted);"></span>
+    </div>
     <div class="nav-grid" id="navGrid"></div>
     <div class="shortcut-tip">鍵盤快捷鍵：數字鍵 1～4（第 62 題支援 5）作答 ｜ ← → 切換題目 ｜ Esc 關閉視窗</div>
   </div>
@@ -521,7 +584,7 @@
       <li><strong>答對自動跳下一題：</strong>作答正確後短暫回饋，自動推進下一題，節奏不中斷。</li>
       <li><strong>答錯顯示正解＋倒數 3 秒重作：</strong>答錯會立刻顯示正解並加入錯題本，鎖定選項倒數 <code>3 → 2 → 1</code> 秒後自動重置本題，<strong>必須答對才會繼續前進</strong>。</li>
       <li><strong>每錯一次累計 +3 次、3 題後再出：</strong>只要該題答錯（不論首次、倒數重作或複習再錯），皆累加 <strong>+3 次</strong>額外加強複習次數；答對過關後若仍有剩餘次數，會在 <strong>3 題之後</strong>再次出現，直到加強次數全數消完！</li>
-      <li><strong>完整支援既有設定：</strong>可自由搭配單元範圍、錯題本、順序／打亂題目與答案、以及隨時重新開始本輪。</li>
+      <li><strong>完整支援既有設定：</strong>可自由搭配題目類別、細分單元、錯題本、順序／打亂題目與答案、以及隨時重新開始本輪。</li>
     </ul>
     <div class="modal-actions">
       <button id="crazyCancelBtn">取消</button>
@@ -900,7 +963,240 @@ const SVGS = {
       <text x="86" y="181" font-size="12" font-weight="bold" fill="#1d4ed8" stroke="none">OC</text>
       <circle cx="137" cy="176" r="4.5" fill="#fff"/><line x1="142" y1="176" x2="208" y2="176"/>
     </g>
-  </svg>`
+  </svg>`,
+
+  c1_fig1_3: `<svg viewBox="0 0 480 185" width="460">
+  <g font-family="sans-serif" font-size="12" fill="#1e293b">
+    <!-- (a) Analog signal -->
+    <text x="115" y="168" text-anchor="middle" font-weight="bold" font-size="13">波形 (一)</text>
+    <text x="18" y="28" font-size="11">V</text>
+    <text x="14" y="46" font-size="10">10</text>
+    <text x="17" y="92" font-size="10">0</text>
+    <text x="8" y="142" font-size="10">-10</text>
+    <line x1="30" y1="22" x2="30" y2="145" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="30" y1="88" x2="215" y2="88" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="200" y="102" font-size="10" font-style="italic">t (ms)</text>
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.1"
+      points="32,88 38,44 45,112 53,58 60,126 70,32 82,135 95,62 104,104 114,72 122,98 134,82 146,118 158,48 168,124 178,76 190,94"/>
+
+    <!-- (b) Digital signal -->
+    <text x="360" y="168" text-anchor="middle" font-weight="bold" font-size="13">波形 (二)</text>
+    <text x="260" y="28" font-size="11">V</text>
+    <text x="256" y="64" font-size="10">5</text>
+    <text x="256" y="104" font-size="10">0</text>
+    <line x1="270" y1="22" x2="270" y2="132" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="270" y1="100" x2="455" y2="100" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="440" y="114" font-size="10" font-style="italic">t (ms)</text>
+    <text x="306" y="114" font-size="10">1</text>
+    <text x="346" y="114" font-size="10">2</text>
+    <text x="386" y="114" font-size="10">3</text>
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.6"
+      points="270,100 310,100 310,60 390,60 390,100 442,100"/>
+  </g>
+</svg>`,
+
+  c1_fig1_4: `<svg viewBox="0 0 650 175" width="620">
+  <g font-family="sans-serif" font-size="12" text-anchor="middle">
+    <text x="24" y="72" font-weight="bold" fill="#1e293b">輸入</text>
+    <polygon points="40,78 52,78 52,72 62,82 52,92 52,86 40,86" fill="#2563eb"/>
+    <rect x="65" y="54" width="84" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="107" y="79" font-weight="bold" fill="#92400e">測量轉換裝置</text>
+    <text x="107" y="97" font-size="10" fill="#b45309">(溫度感測器)</text>
+
+    <line x1="149" y1="82" x2="180" y2="82" stroke="#dc2626" stroke-width="2.2"/>
+    <polygon points="178,77 187,82 178,87" fill="#dc2626"/>
+    <text x="167" y="45" font-size="10" fill="#dc2626" font-weight="bold">類比信號</text>
+
+    <rect x="188" y="54" width="76" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="226" y="87" font-weight="bold" font-size="15" fill="#1e40af">[甲]</text>
+
+    <line x1="264" y1="82" x2="294" y2="82" stroke="#2563eb" stroke-width="2.2"/>
+    <polygon points="292,77 301,82 292,87" fill="#2563eb"/>
+    <text x="281" y="45" font-size="10" fill="#2563eb" font-weight="bold">數位信號</text>
+
+    <rect x="302" y="54" width="82" height="56" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="343" y="79" font-weight="bold" fill="#166534">控制處理</text>
+    <text x="343" y="96" font-weight="bold" fill="#166534">單元</text>
+
+    <line x1="384" y1="82" x2="414" y2="82" stroke="#2563eb" stroke-width="2.2"/>
+    <polygon points="412,77 421,82 412,87" fill="#2563eb"/>
+    <text x="401" y="45" font-size="10" fill="#2563eb" font-weight="bold">數位信號</text>
+
+    <rect x="422" y="54" width="76" height="56" rx="8" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+    <text x="460" y="87" font-weight="bold" font-size="15" fill="#9f1239">[乙]</text>
+
+    <line x1="498" y1="82" x2="528" y2="82" stroke="#dc2626" stroke-width="2.2"/>
+    <polygon points="526,77 535,82 526,87" fill="#dc2626"/>
+    <text x="515" y="45" font-size="10" fill="#dc2626" font-weight="bold">類比信號</text>
+
+    <rect x="536" y="54" width="84" height="56" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="578" y="79" font-weight="bold" fill="#92400e">控制機構</text>
+    <text x="578" y="97" font-size="10" fill="#b45309">(冷氣壓縮機)</text>
+    <text x="636" y="72" font-weight="bold" fill="#1e293b">輸出</text>
+    <polygon points="622,78 634,78 634,72 644,82 634,92 634,86 622,86" fill="#2563eb"/>
+
+    <rect x="225" y="130" width="200" height="32" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="325" y="150" font-size="11" fill="#334155">冷氣室溫自動控制系統流程簡圖</text>
+  </g>
+</svg>`,
+
+  c1_fig1_5: `<svg viewBox="0 0 430 185" width="420">
+  <g font-family="sans-serif" font-size="12" text-anchor="middle">
+    <!-- (a) Periodic -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.4"
+      points="35,65 80,65 80,30 100,30 100,65 160,65 160,30 180,30 180,65 240,65 240,30 260,30 260,65 320,65 320,30 340,30 340,65 390,65"/>
+    <line x1="80" y1="20" x2="100" y2="20" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="90" y="15" font-size="11" font-style="italic" font-weight="bold" fill="#2563eb">t<tspan dy="2" font-size="9">w</tspan></text>
+    <line x1="80" y1="78" x2="160" y2="78" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="80" y1="71" x2="80" y2="84" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="160" y1="71" x2="160" y2="84" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="120" y="92" font-size="12" font-style="italic" font-weight="bold" fill="#1e293b">T</text>
+    <line x1="160" y1="78" x2="240" y2="78" stroke="#1e293b" stroke-width="1.4"/>
+    <line x1="240" y1="71" x2="240" y2="84" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="200" y="92" font-size="12" font-style="italic" font-weight="bold" fill="#1e293b">T</text>
+    <text x="215" y="108" font-size="12" font-weight="bold" fill="#1e293b">(a) 波形甲</text>
+
+    <!-- (b) Non-periodic -->
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.4"
+      points="35,152 60,152 60,122 105,122 105,152 145,152 145,122 162,122 162,152 248,152 248,122 280,122 280,152 330,152 330,122 365,122 365,152 390,152"/>
+    <text x="215" y="172" font-size="12" font-weight="bold" fill="#1e293b">(b) 波形乙</text>
+  </g>
+</svg>`,
+
+  c1_fig1_6: `<svg viewBox="0 0 360 155" width="350">
+  <g font-family="sans-serif" font-size="12" fill="#1e293b">
+    <line x1="40" y1="15" x2="40" y2="128" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="40" y1="120" x2="330" y2="120" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="28" y="22" font-style="italic" font-weight="bold">V</text>
+    <text x="336" y="124" font-style="italic" font-weight="bold">t</text>
+    <polyline fill="none" stroke="#dc2626" stroke-width="2.6"
+      points="40,120 100,120 100,45 165,45 165,120 225,120 225,45 290,45 290,120 325,120"/>
+    <line x1="100" y1="45" x2="100" y2="120" stroke="#2563eb" stroke-width="3.2"/>
+    <line x1="165" y1="45" x2="165" y2="120" stroke="#16a34a" stroke-width="3.2"/>
+    <text x="64" y="84" font-weight="bold" fill="#2563eb">[甲]</text>
+    <line x1="84" y1="80" x2="98" y2="80" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="182" y="84" font-weight="bold" fill="#16a34a">[乙]</text>
+    <line x1="167" y1="80" x2="180" y2="80" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="185" y="146" text-anchor="middle" font-weight="bold">理想脈波波形</text>
+  </g>
+</svg>`,
+
+  c1_fig1_7: `<svg viewBox="0 0 430 190" width="420">
+  <g font-family="sans-serif" font-size="11" fill="#1e293b">
+    <line x1="55" y1="18" x2="55" y2="145" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="55" y1="140" x2="390" y2="140" stroke="#1e293b" stroke-width="1.5"/>
+    <polyline fill="none" stroke="#be123c" stroke-width="2.8"
+      points="65,140 100,140 150,40 280,40 330,140 375,140"/>
+    <!-- dashed levels: 0%=140, 10%=130, 50%=90, 90%=50, 100%=40 -->
+    <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3">
+      <line x1="55" y1="40" x2="290" y2="40"/>
+      <line x1="55" y1="50" x2="310" y2="50"/>
+      <line x1="55" y1="90" x2="320" y2="90"/>
+      <line x1="55" y1="130" x2="345" y2="130"/>
+      <line x1="105" y1="130" x2="105" y2="164"/>
+      <line x1="145" y1="50" x2="145" y2="164"/>
+      <line x1="125" y1="90" x2="125" y2="112"/>
+      <line x1="305" y1="90" x2="305" y2="112"/>
+      <line x1="285" y1="50" x2="285" y2="164"/>
+      <line x1="325" y1="130" x2="325" y2="164"/>
+    </g>
+    <text x="64" y="54" font-weight="bold">90%</text>
+    <text x="64" y="94" font-weight="bold">50%</text>
+    <text x="64" y="134" font-weight="bold">10%</text>
+    <line x1="105" y1="158" x2="145" y2="158" stroke="#2563eb" stroke-width="2"/>
+    <text x="125" y="174" text-anchor="middle" font-weight="bold" fill="#2563eb" font-style="italic">t<tspan dy="2" font-size="9">r</tspan></text>
+    <line x1="125" y1="106" x2="305" y2="106" stroke="#16a34a" stroke-width="2"/>
+    <text x="215" y="102" text-anchor="middle" font-weight="bold" fill="#16a34a" font-style="italic">t<tspan dy="2" font-size="9">w</tspan></text>
+    <line x1="285" y1="158" x2="325" y2="158" stroke="#ea580c" stroke-width="2"/>
+    <text x="305" y="174" text-anchor="middle" font-weight="bold" fill="#ea580c" font-style="italic">t<tspan dy="2" font-size="9">f</tspan></text>
+  </g>
+</svg>`,
+
+  c1_fig_p1_1: `<svg viewBox="0 0 430 215" width="420">
+  <g font-family="sans-serif" font-size="11" fill="#1e293b">
+    <line x1="65" y1="16" x2="65" y2="136" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="65" y1="130" x2="395" y2="130" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="400" y="134" font-style="italic" font-weight="bold">t</text>
+    <!-- 0%=130, 10%=120, 50%=80, 90%=40, 100%=30 -->
+    <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="65" y1="30" x2="340" y2="30"/>
+      <line x1="65" y1="40" x2="340" y2="40"/>
+      <line x1="65" y1="80" x2="340" y2="80"/>
+      <line x1="65" y1="120" x2="340" y2="120"/>
+      <line x1="120" y1="130" x2="120" y2="202"/>
+      <line x1="128" y1="120" x2="128" y2="165"/>
+      <line x1="160" y1="80" x2="160" y2="184"/>
+      <line x1="192" y1="40" x2="192" y2="165"/>
+      <line x1="248" y1="40" x2="248" y2="165"/>
+      <line x1="280" y1="80" x2="280" y2="184"/>
+      <line x1="320" y1="130" x2="320" y2="202"/>
+    </g>
+    <text x="30" y="34" font-weight="bold">100%</text>
+    <text x="35" y="44" font-weight="bold">90%</text>
+    <text x="35" y="84" font-weight="bold">50%</text>
+    <text x="35" y="124" font-weight="bold">10%</text>
+    <text x="40" y="134" font-weight="bold">0%</text>
+
+    <polyline fill="none" stroke="#991b1b" stroke-width="3"
+      points="95,130 120,130 200,30 240,30 320,130 362,130"/>
+
+    <!-- Tb: 10% (x=128) to 90% (x=192) rising -->
+    <line x1="128" y1="158" x2="192" y2="158" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="160" y="153" text-anchor="middle" font-style="italic" font-weight="bold" fill="#2563eb">Tb</text>
+    <!-- Ta: 90% (x=192) to 90% (x=248) -->
+    <line x1="192" y1="158" x2="248" y2="158" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="220" y="153" text-anchor="middle" font-style="italic" font-weight="bold" fill="#16a34a">Ta</text>
+    <!-- Td: 50% (x=160) to 50% (x=280) -->
+    <line x1="160" y1="178" x2="280" y2="178" stroke="#be123c" stroke-width="1.8"/>
+    <text x="220" y="174" text-anchor="middle" font-style="italic" font-weight="bold" fill="#be123c">Td</text>
+    <!-- Tc: 0% (x=120) to 0% (x=320) -->
+    <line x1="120" y1="198" x2="320" y2="198" stroke="#475569" stroke-width="1.8"/>
+    <text x="220" y="194" text-anchor="middle" font-style="italic" font-weight="bold" fill="#475569">Tc</text>
+  </g>
+</svg>`,
+
+  c1_fig_wave_duty: `<svg viewBox="0 0 400 135" width="380">
+  <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1e293b">
+    <line x1="25" y1="95" x2="375" y2="95" stroke="#94a3b8" stroke-width="1.3"/>
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.6"
+      points="35,95 65,95 65,35 105,35 105,95 225,95 225,35 265,35 265,95 365,95"/>
+    <line x1="65" y1="22" x2="105" y2="22" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="85" y="16" font-weight="bold" fill="#dc2626">t<tspan dy="2" font-size="9">w</tspan><tspan dy="-2"> = 5μs</tspan></text>
+    <line x1="65" y1="112" x2="225" y2="112" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="65" y1="104" x2="65" y2="119" stroke="#1e293b" stroke-width="1.3"/>
+    <line x1="225" y1="104" x2="225" y2="119" stroke="#1e293b" stroke-width="1.3"/>
+    <text x="145" y="128" font-weight="bold">週期 T = 20μs</text>
+  </g>
+</svg>`,
+
+  c1_fig_actual: `<svg viewBox="0 0 430 185" width="420">
+  <g font-family="sans-serif" font-size="11" fill="#1e293b">
+    <line x1="50" y1="18" x2="50" y2="145" stroke="#1e293b" stroke-width="1.6"/>
+    <line x1="50" y1="140" x2="395" y2="140" stroke="#1e293b" stroke-width="1.6"/>
+    <text x="402" y="144" font-style="italic" font-weight="bold">t (ns)</text>
+    <!-- 0%=140, 10%=130, 50%=90, 90%=50, 100%=40 -->
+    <polyline fill="none" stroke="#2563eb" stroke-width="2.8"
+      points="55,140 85,140 145,40 275,40 335,140 385,140"/>
+    <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="50" y1="50" x2="325" y2="50"/>
+      <line x1="50" y1="90" x2="325" y2="90"/>
+      <line x1="50" y1="130" x2="355" y2="130"/>
+      <line x1="91" y1="130" x2="91" y2="146"/>
+      <line x1="115" y1="90" x2="115" y2="146"/>
+      <line x1="139" y1="50" x2="139" y2="146"/>
+      <line x1="281" y1="50" x2="281" y2="146"/>
+      <line x1="305" y1="90" x2="305" y2="146"/>
+    </g>
+    <text x="20" y="54" font-weight="bold">90%</text>
+    <text x="20" y="94" font-weight="bold">50%</text>
+    <text x="20" y="134" font-weight="bold">10%</text>
+    <text x="91" y="160" text-anchor="middle" font-weight="bold" fill="#dc2626">2</text>
+    <text x="115" y="160" text-anchor="middle" font-weight="bold" fill="#16a34a">5</text>
+    <text x="139" y="160" text-anchor="middle" font-weight="bold" fill="#dc2626">8</text>
+    <text x="281" y="160" text-anchor="middle" font-weight="bold">22</text>
+    <text x="305" y="160" text-anchor="middle" font-weight="bold" fill="#16a34a">25</text>
+  </g>
+</svg>`
 };
 
 function makeTruthTable(yVals) {
@@ -914,115 +1210,231 @@ function makeTruthTable(yVals) {
   return html + `</tbody></table>`;
 }
 
-// ========== 單元定義與 80 題完整題庫 ==========
+// ========== 題目類別、單元定義與 180 題完整題庫 ==========
+const CATEGORIES = [
+  { id: "base", name: "📘 原題庫：基礎綜合練習 (1-80)" },
+  { id: "c1", name: "📗 附加類別：數位邏輯 C1 第1章 (81-180)" }
+];
+
 const UNITS = [
-  { id: "all", name: "全部題庫" },
-  { id: "u1", name: "單元一：數位系統與基本邏輯閘 (1-18)" },
-  { id: "u2", name: "單元二：數字系統與補數編碼 (19-41)" },
-  { id: "u3", name: "單元三：邏輯族與進階邏輯電路 (42-63)" },
-  { id: "u4", name: "單元四：進制運算綜合練習 (64-80)" },
-  { id: "wrong", name: "⭐ 錯題本練習" }
+  { id: "u1", cat: "base", name: "單元一：數位系統與基本邏輯閘 (1-18)" },
+  { id: "u2", cat: "base", name: "單元二：數字系統與補數編碼 (19-41)" },
+  { id: "u3", cat: "base", name: "單元三：邏輯族與進階邏輯電路 (42-63)" },
+  { id: "u4", cat: "base", name: "單元四：進制運算綜合練習 (64-80)" },
+  { id: "c1_1", cat: "c1", name: "1-1 數量的表示法 (81-92)" },
+  { id: "c1_2", cat: "c1", name: "1-2 數位與類比系統及混合系統 (93-108)" },
+  { id: "c1_3", cat: "c1", name: "1-3 邏輯準位、脈波與二進位 (109-136)" },
+  { id: "c1_4", cat: "c1", name: "1-4 數位 IC 與可程式邏輯 PLD (137-164)" },
+  { id: "c1_5", cat: "c1", name: "1-5 C1 習作、圖表與統測綜合 (165-180)" }
 ];
 
 const QUESTIONS = [
+
   // ===== 單元一 (1-18) =====
-  { id: 1, unit: "u1", stem: "大自然亮度的變化是屬於（　）信號。", options: ["數位", "類比", "正弦波", "方波"], ans: 1 },
-  { id: 2, unit: "u1", stem: "下列分類中，邏輯閘數目最少的積體電路為？", options: ["LSI", "MSI", "SSI", "VLSI"], ans: 2 },
-  { id: 3, unit: "u1", stem: "某一週期性正向脈波，其頻率為 100Hz，脈波寬度（高電位時間）為 5ms，則下列敘述何者正確？", options: ["此脈波的工作週期為 5%", "此脈波的週期為 100ms", "此脈波為方波", "此脈波的上升時間為 10ms"], ans: 2 },
-  { id: 4, unit: "u1", stem: "二進制數值 1001.01 等於下列哪一個十進制數值？", options: ["9.25", "9.75", "13.25", "13.75"], ans: 0 },
-  { id: 5, unit: "u1", stem: "有一脈波的頻率為 25kHz，脈波寬度為 0.025ms，脈波週期時間及工作週期各為多少？", options: ["0.04ms 及 75%", "0.04ms 及 62.5%", "0.05ms 及 50%", "0.05ms 及 37.5%"], ans: 1 },
-  { id: 6, unit: "u1", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
-  { id: 7, unit: "u1", stem: "小宇同學在做邏輯電路實習時，取得了如下電氣規格的邏輯 IC，V<sub>OH(min)</sub> = 5V，V<sub>OL(max)</sub> = 0V，V<sub>IH(min)</sub> = 3.5V，V<sub>IL(max)</sub> = 1.5V，請問小宇同學在做實習時，要留意其訊號的雜訊最大不可超過多少 V，否則邏輯實驗將有可能產生錯誤的邏輯結果？", options: ["1V", "1.5V", "2V", "3.5V"], ans: 1 },
-  { id: 8, unit: "u1", stem: "以示波器觀測某一週期性脈波，當時基開關（TIME/DIV）置於 5μs 時，其波形低態時間佔用水平 2 格，高態時間佔用水平 3 格，則此波形", options: ["工作週期（duty cycle）為 75%", "為窄幅波", "週期為 20μs", "頻率為 40kHz"], ans: 3 },
-  { id: 9, unit: "u1", stem: "或（OR）閘的輸出要得到 0，其輸入必須", options: ["全部為 0", "全部為 1", "其中一個為 0", "其中一個為 1"], ans: 0 },
-  { id: 10, unit: "u1", stem: "三輸入的或閘若只用到二輸入時，不用的輸入腳要", options: ["接 1", "接 0", "剪掉", "接至輸出"], ans: 1 },
-  { id: 11, unit: "u1", stem: "如圖所示之邏輯電路，其輸出 Y 可用（　）表示。", fig: SVGS.q11, options: ["A + B", "A ⊕ B", 'A<span class="overbar">B</span>', '<span class="overbar">A</span>B'], ans: 1 },
-  { id: 12, unit: "u1", stem: "要設計一偶同位元產生器應使用下列何種元件最適合？", options: ["7486", "7432", "7420", "74138"], ans: 0 },
-  { id: 13, unit: "u1", stem: "若在互斥或閘（XOR）兩輸入端分別加上二列 4 bit 信號 0100 與 1010，則輸出信號為", options: ["0000", "0011", "1110", "1111"], ans: 2 },
-  { id: 14, unit: "u1", stem: "一個具有三個輸入及一個輸出的 XOR 閘，可以令輸出為 1 的輸入組合有幾種？", options: ["2", "4", "6", "8"], ans: 1 },
-  { id: 15, unit: "u1", stem: "如圖所示電路，若要使 LED 發亮，則 A、B 之輸入值為何？", fig: SVGS.q15, options: ["A=0、B=0", "A=0、B=1", "A=1、B=0", "A=1、B=1"], ans: 3 },
-  { id: 16, unit: "u1", stem: "在圖之時序圖中 ABC 為輸入邏輯信號，X 為經一邏輯閘運算後的輸出，則該邏輯閘應為下列何者？", fig: SVGS.q16_stem, gridOpts: true, options: [SVGS.gate3_nor, SVGS.gate3_nand, SVGS.gate3_or, SVGS.gate3_and], ans: 0 },
-  { id: 17, unit: "u1", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
-  { id: 18, unit: "u1", stem: "如圖的邏輯電路，其等效電路為", fig: SVGS.q18_stem, gridOpts: true, options: [SVGS.q18_a, SVGS.q18_b, SVGS.q18_c, SVGS.q18_d], ans: 0 },
+  { id: 1, cat: "base", unit: "u1", stem: "大自然亮度的變化是屬於（　）信號。", options: ["數位", "類比", "正弦波", "方波"], ans: 1 },
+  { id: 2, cat: "base", unit: "u1", stem: "下列分類中，邏輯閘數目最少的積體電路為？", options: ["LSI", "MSI", "SSI", "VLSI"], ans: 2 },
+  { id: 3, cat: "base", unit: "u1", stem: "某一週期性正向脈波，其頻率為 100Hz，脈波寬度（高電位時間）為 5ms，則下列敘述何者正確？", options: ["此脈波的工作週期為 5%", "此脈波的週期為 100ms", "此脈波為方波", "此脈波的上升時間為 10ms"], ans: 2 },
+  { id: 4, cat: "base", unit: "u1", stem: "二進制數值 1001.01 等於下列哪一個十進制數值？", options: ["9.25", "9.75", "13.25", "13.75"], ans: 0 },
+  { id: 5, cat: "base", unit: "u1", stem: "有一脈波的頻率為 25kHz，脈波寬度為 0.025ms，脈波週期時間及工作週期各為多少？", options: ["0.04ms 及 75%", "0.04ms 及 62.5%", "0.05ms 及 50%", "0.05ms 及 37.5%"], ans: 1 },
+  { id: 6, cat: "base", unit: "u1", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
+  { id: 7, cat: "base", unit: "u1", stem: "小宇同學在做邏輯電路實習時，取得了如下電氣規格的邏輯 IC，V<sub>OH(min)</sub> = 5V，V<sub>OL(max)</sub> = 0V，V<sub>IH(min)</sub> = 3.5V，V<sub>IL(max)</sub> = 1.5V，請問小宇同學在做實習時，要留意其訊號的雜訊最大不可超過多少 V，否則邏輯實驗將有可能產生錯誤的邏輯結果？", options: ["1V", "1.5V", "2V", "3.5V"], ans: 1 },
+  { id: 8, cat: "base", unit: "u1", stem: "以示波器觀測某一週期性脈波，當時基開關（TIME/DIV）置於 5μs 時，其波形低態時間佔用水平 2 格，高態時間佔用水平 3 格，則此波形", options: ["工作週期（duty cycle）為 75%", "為窄幅波", "週期為 20μs", "頻率為 40kHz"], ans: 3 },
+  { id: 9, cat: "base", unit: "u1", stem: "或（OR）閘的輸出要得到 0，其輸入必須", options: ["全部為 0", "全部為 1", "其中一個為 0", "其中一個為 1"], ans: 0 },
+  { id: 10, cat: "base", unit: "u1", stem: "三輸入的或閘若只用到二輸入時，不用的輸入腳要", options: ["接 1", "接 0", "剪掉", "接至輸出"], ans: 1 },
+  { id: 11, cat: "base", unit: "u1", stem: "如圖所示之邏輯電路，其輸出 Y 可用（　）表示。", fig: SVGS.q11, options: ["A + B", "A ⊕ B", 'A<span class="overbar">B</span>', '<span class="overbar">A</span>B'], ans: 1 },
+  { id: 12, cat: "base", unit: "u1", stem: "要設計一偶同位元產生器應使用下列何種元件最適合？", options: ["7486", "7432", "7420", "74138"], ans: 0 },
+  { id: 13, cat: "base", unit: "u1", stem: "若在互斥或閘（XOR）兩輸入端分別加上二列 4 bit 信號 0100 與 1010，則輸出信號為", options: ["0000", "0011", "1110", "1111"], ans: 2 },
+  { id: 14, cat: "base", unit: "u1", stem: "一個具有三個輸入及一個輸出的 XOR 閘，可以令輸出為 1 的輸入組合有幾種？", options: ["2", "4", "6", "8"], ans: 1 },
+  { id: 15, cat: "base", unit: "u1", stem: "如圖所示電路，若要使 LED 發亮，則 A、B 之輸入值為何？", fig: SVGS.q15, options: ["A=0、B=0", "A=0、B=1", "A=1、B=0", "A=1、B=1"], ans: 3 },
+  { id: 16, cat: "base", unit: "u1", stem: "在圖之時序圖中 ABC 為輸入邏輯信號，X 為經一邏輯閘運算後的輸出，則該邏輯閘應為下列何者？", fig: SVGS.q16_stem, gridOpts: true, options: [SVGS.gate3_nor, SVGS.gate3_nand, SVGS.gate3_or, SVGS.gate3_and], ans: 0 },
+  { id: 17, cat: "base", unit: "u1", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
+  { id: 18, cat: "base", unit: "u1", stem: "如圖的邏輯電路，其等效電路為", fig: SVGS.q18_stem, gridOpts: true, options: [SVGS.q18_a, SVGS.q18_b, SVGS.q18_c, SVGS.q18_d], ans: 0 },
 
   // ===== 單元二 (19-41) =====
-  { id: 19, unit: "u2", stem: "2 的補數表示法 11101010 代表的十進制數量大小為", options: ["+20", "+21", "-21", "-22"], ans: 3 },
-  { id: 20, unit: "u2", stem: "又稱為最小變化碼的為", options: ["BCD 碼", "格雷碼", "加三碼", "二進碼"], ans: 1 },
-  { id: 21, unit: "u2", stem: "十進位數值 -113 轉換為 8 bit 的 2 的補數表示法為", options: ["01110001<sub>(2)</sub>", "01110010<sub>(2)</sub>", "10001111<sub>(2)</sub>", "10001110<sub>(2)</sub>"], ans: 2 },
-  { id: 22, unit: "u2", stem: "十進位 218.4125<sub>(10)</sub> 換算為八進位近似值是", options: ["332.323<sub>(8)</sub>", "233.323<sub>(8)</sub>", "233.232<sub>(8)</sub>", "233.332<sub>(8)</sub>"], ans: 0 },
-  { id: 23, unit: "u2", stem: "4 bit 二進位數 0011<sub>(2)</sub> - 0101<sub>(2)</sub> 用 2 的補數減法所得結果為", options: ["0010<sub>(2)</sub>", "1110<sub>(2)</sub>", "1101<sub>(2)</sub>", "10010<sub>(2)</sub>"], ans: 1 },
-  { id: 24, unit: "u2", stem: "下列何者為非加權碼？", options: ["5043210 雙五碼", "BCD 碼", "格雷碼", "8421 碼"], ans: 2 },
-  { id: 25, unit: "u2", stem: "將超三碼 10110110<sub>(excess-3)</sub> 換算成十進位為", options: ["90<sub>(10)</sub>", "232<sub>(10)</sub>", "67<sub>(10)</sub>", "83<sub>(10)</sub>"], ans: 3 },
-  { id: 26, unit: "u2", stem: "有正負號的 2 的補數 11111111<sub>(2)</sub> 是代表十進位的", options: ["0", "-1", "+1", "-127"], ans: 1 },
-  { id: 27, unit: "u2", stem: "試求十進位數 49 的格雷碼為何？", options: ["100101", "101001", "110001", "100011"], ans: 1 },
-  { id: 28, unit: "u2", stem: "八進制 356<sub>(8)</sub> 與 147<sub>(8)</sub> 相加結果為", options: ["525<sub>(8)</sub>", "505<sub>(8)</sub>", "503<sub>(8)</sub>", "515<sub>(8)</sub>"], ans: 0 },
-  { id: 29, unit: "u2", stem: "兩個二進位正數 00101101<sub>(2)</sub> 與 10010100<sub>(2)</sub> 相加，其十六進制值為", options: ["C1<sub>(16)</sub>", "A1<sub>(16)</sub>", "3D<sub>(16)</sub>", "95<sub>(16)</sub>"], ans: 0 },
-  { id: 30, unit: "u2", stem: "二進制資料 \"01001100\" 若採奇同位偵測器，則其同位元為", options: ["1", "0", "4CH", "76<sub>(10)</sub>"], ans: 1 },
-  { id: 31, unit: "u2", stem: "把十進制數 99 換算為十六進制應為", options: ["36H", "39H", "63H", "96H"], ans: 2 },
-  { id: 32, unit: "u2", stem: "試求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
-  { id: 33, unit: "u2", stem: "與二進位碼 00010010<sub>(2)</sub> 相對應的 BCD 碼為何？", options: ["00011000<sub>(BCD)</sub>", "01001000<sub>(BCD)</sub>", "01010110<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>"], ans: 0 },
-  { id: 34, unit: "u2", stem: "有關不同進制之間的轉換運算，下列何者正確？", options: ["ABC<sub>(16)</sub> = 5274<sub>(8)</sub>", "200<sub>(10)</sub> = 400<sub>(5)</sub>", "3C7<sub>(16)</sub> = 977<sub>(10)</sub>", "229<sub>(10)</sub> = E7<sub>(16)</sub>"], ans: 0 },
-  { id: 35, unit: "u2", stem: "十進位數 46 之格雷碼（Gray Code）為何？", options: ["100011<sub>(Gray)</sub>", "101110<sub>(Gray)</sub>", "111001<sub>(Gray)</sub>", "111110<sub>(Gray)</sub>"], ans: 2 },
-  { id: 36, unit: "u2", stem: "下列何者為二進制數值 10101010 的格雷碼（Gray Code）？", options: ["10101010", "01010101", "01111111", "11111111"], ans: 3 },
-  { id: 37, unit: "u2", stem: "十進位數 -55 以 2'S 補數可表示為：", options: ["10110111<sub>(2)</sub>", "11010110<sub>(2)</sub>", "11001001<sub>(2)</sub>", "11001011<sub>(2)</sub>"], ans: 2 },
-  { id: 38, unit: "u2", stem: "十進制數字 254 轉換為二進制數字，下列何者正確？", options: ["11111110", "10000001", "01111111", "01111110"], ans: 0 },
-  { id: 39, unit: "u2", stem: "一個 8 位元二進制數字系統採用 2 的補數來表示負數，若將 16 - 32 十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
-  { id: 40, unit: "u2", stem: "有關格雷碼（Gray Code），下列敘述何者正確？", options: ["二進制碼轉換為格雷碼是由最低位元開始轉換", "格雷碼是由最右邊的位元開始轉換二進制碼", "格雷碼轉換二進制碼是由中間位元開始轉換", "不是加權碼"], ans: 3 },
-  { id: 41, unit: "u2", stem: "以 2 的補數所代表的二進位數字 00011001 加 01100111 的結果，進位和溢位分別為", options: ["無進位、無溢位", "無進位、有溢位", "有進位、無溢位", "有進位、有溢位"], ans: 1 },
+  { id: 19, cat: "base", unit: "u2", stem: "2 的補數表示法 11101010 代表的十進制數量大小為", options: ["+20", "+21", "-21", "-22"], ans: 3 },
+  { id: 20, cat: "base", unit: "u2", stem: "又稱為最小變化碼的為", options: ["BCD 碼", "格雷碼", "加三碼", "二進碼"], ans: 1 },
+  { id: 21, cat: "base", unit: "u2", stem: "十進位數值 -113 轉換為 8 bit 的 2 的補數表示法為", options: ["01110001<sub>(2)</sub>", "01110010<sub>(2)</sub>", "10001111<sub>(2)</sub>", "10001110<sub>(2)</sub>"], ans: 2 },
+  { id: 22, cat: "base", unit: "u2", stem: "十進位 218.4125<sub>(10)</sub> 換算為八進位近似值是", options: ["332.323<sub>(8)</sub>", "233.323<sub>(8)</sub>", "233.232<sub>(8)</sub>", "233.332<sub>(8)</sub>"], ans: 0 },
+  { id: 23, cat: "base", unit: "u2", stem: "4 bit 二進位數 0011<sub>(2)</sub> - 0101<sub>(2)</sub> 用 2 的補數減法所得結果為", options: ["0010<sub>(2)</sub>", "1110<sub>(2)</sub>", "1101<sub>(2)</sub>", "10010<sub>(2)</sub>"], ans: 1 },
+  { id: 24, cat: "base", unit: "u2", stem: "下列何者為非加權碼？", options: ["5043210 雙五碼", "BCD 碼", "格雷碼", "8421 碼"], ans: 2 },
+  { id: 25, cat: "base", unit: "u2", stem: "將超三碼 10110110<sub>(excess-3)</sub> 換算成十進位為", options: ["90<sub>(10)</sub>", "232<sub>(10)</sub>", "67<sub>(10)</sub>", "83<sub>(10)</sub>"], ans: 3 },
+  { id: 26, cat: "base", unit: "u2", stem: "有正負號的 2 的補數 11111111<sub>(2)</sub> 是代表十進位的", options: ["0", "-1", "+1", "-127"], ans: 1 },
+  { id: 27, cat: "base", unit: "u2", stem: "試求十進位數 49 的格雷碼為何？", options: ["100101", "101001", "110001", "100011"], ans: 1 },
+  { id: 28, cat: "base", unit: "u2", stem: "八進制 356<sub>(8)</sub> 與 147<sub>(8)</sub> 相加結果為", options: ["525<sub>(8)</sub>", "505<sub>(8)</sub>", "503<sub>(8)</sub>", "515<sub>(8)</sub>"], ans: 0 },
+  { id: 29, cat: "base", unit: "u2", stem: "兩個二進位正數 00101101<sub>(2)</sub> 與 10010100<sub>(2)</sub> 相加，其十六進制值為", options: ["C1<sub>(16)</sub>", "A1<sub>(16)</sub>", "3D<sub>(16)</sub>", "95<sub>(16)</sub>"], ans: 0 },
+  { id: 30, cat: "base", unit: "u2", stem: "二進制資料 \"01001100\" 若採奇同位偵測器，則其同位元為", options: ["1", "0", "4CH", "76<sub>(10)</sub>"], ans: 1 },
+  { id: 31, cat: "base", unit: "u2", stem: "把十進制數 99 換算為十六進制應為", options: ["36H", "39H", "63H", "96H"], ans: 2 },
+  { id: 32, cat: "base", unit: "u2", stem: "試求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
+  { id: 33, cat: "base", unit: "u2", stem: "與二進位碼 00010010<sub>(2)</sub> 相對應的 BCD 碼為何？", options: ["00011000<sub>(BCD)</sub>", "01001000<sub>(BCD)</sub>", "01010110<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>"], ans: 0 },
+  { id: 34, cat: "base", unit: "u2", stem: "有關不同進制之間的轉換運算，下列何者正確？", options: ["ABC<sub>(16)</sub> = 5274<sub>(8)</sub>", "200<sub>(10)</sub> = 400<sub>(5)</sub>", "3C7<sub>(16)</sub> = 977<sub>(10)</sub>", "229<sub>(10)</sub> = E7<sub>(16)</sub>"], ans: 0 },
+  { id: 35, cat: "base", unit: "u2", stem: "十進位數 46 之格雷碼（Gray Code）為何？", options: ["100011<sub>(Gray)</sub>", "101110<sub>(Gray)</sub>", "111001<sub>(Gray)</sub>", "111110<sub>(Gray)</sub>"], ans: 2 },
+  { id: 36, cat: "base", unit: "u2", stem: "下列何者為二進制數值 10101010 的格雷碼（Gray Code）？", options: ["10101010", "01010101", "01111111", "11111111"], ans: 3 },
+  { id: 37, cat: "base", unit: "u2", stem: "十進位數 -55 以 2'S 補數可表示為：", options: ["10110111<sub>(2)</sub>", "11010110<sub>(2)</sub>", "11001001<sub>(2)</sub>", "11001011<sub>(2)</sub>"], ans: 2 },
+  { id: 38, cat: "base", unit: "u2", stem: "十進制數字 254 轉換為二進制數字，下列何者正確？", options: ["11111110", "10000001", "01111111", "01111110"], ans: 0 },
+  { id: 39, cat: "base", unit: "u2", stem: "一個 8 位元二進制數字系統採用 2 的補數來表示負數，若將 16 - 32 十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
+  { id: 40, cat: "base", unit: "u2", stem: "有關格雷碼（Gray Code），下列敘述何者正確？", options: ["二進制碼轉換為格雷碼是由最低位元開始轉換", "格雷碼是由最右邊的位元開始轉換二進制碼", "格雷碼轉換二進制碼是由中間位元開始轉換", "不是加權碼"], ans: 3 },
+  { id: 41, cat: "base", unit: "u2", stem: "以 2 的補數所代表的二進位數字 00011001 加 01100111 的結果，進位和溢位分別為", options: ["無進位、無溢位", "無進位、有溢位", "有進位、無溢位", "有進位、有溢位"], ans: 1 },
 
   // ===== 單元三 (42-63) =====
-  { id: 42, unit: "u3", stem: "若脈波的正負半週寬度相同，則其工作週期為", options: ["0", "50%", "100%", "無限大"], ans: 1 },
-  { id: 43, unit: "u3", stem: "邏輯族中編號 74HCXX 系列的邏輯閘表示", options: ["標準 TTL", "高速 TTL", "高速 CMOS 且接腳與 TTL 相容", "高速 CMOS 且邏輯準位與 TTL 相容"], ans: 2 },
-  { id: 44, unit: "u3", stem: "一個 TTL 的 NAND 閘，當所有的輸入端都不加任何信號時，其輸出為", options: ["Lo 電位", "Hi 電位", "高阻抗", "無法確定"], ans: 0 },
-  { id: 45, unit: "u3", stem: "TTL 邏輯電路中，高位準信號的雜訊免疫大小電壓為", options: ["0.4 Volt", "0.8 Volt", "2.0 Volt", "2.4 Volt"], ans: 0 },
-  { id: 46, unit: "u3", stem: "下列有關邏輯閘的敘述，何者錯誤？", options: ["TTL 邏輯族中，54XXX 為軍用產品，其工作溫度與電源供應的範圍，較 74XXX 工業用產品廣泛", "雜訊邊限是指輸出端所能容忍的最大雜訊電壓", "扇出數（Fan Out）是指邏輯閘所能推動的同型邏輯閘輸入端點數目", "TTL 邏輯閘對於多餘的輸入接腳可空接，且當作高電位的輸入"], ans: 1 },
-  { id: 47, unit: "u3", stem: "下列有關理想 CMOS IC 之敘述，何者正確？", options: ["工作電源電壓限制 5V±5%", "雜訊免疫力約電源電壓的 3%", "靜態下，幾乎不消耗功率", "扇出能力低於 10"], ans: 2 },
-  { id: 48, unit: "u3", stem: "下列有關數位積體電路的敘述，何者正確？", options: ["SSI 內含邏輯閘的數量比 VLSI 多", "使用電晶體-電晶體邏輯元件製作的 IC 簡稱為 CMOS IC", "標準 TTL IC 的工作電壓範圍較 CMOS IC 廣", "CMOS IC 的功率消耗比標準 TTL IC 較低"], ans: 3 },
-  { id: 49, unit: "u3", stem: "數位信號脈波上升緣中，從振幅的 10% 到振幅的 90% 時間，稱為", options: ["脈波寬度", "脈波週期", "設定時間", "上升時間"], ans: 3 },
-  { id: 50, unit: "u3", stem: "邏輯電路實驗有多顆 TTL IC 共同完成一些邏輯功能，若工作頻率及輸入信號有一定的要求下，通常會在每顆 IC 的 V<sub>CC</sub> 與 GND 之間連接一個 0.1μF 的電容，則它的作用下列何者錯誤？", options: ["穩定 V<sub>CC</sub> 的電壓", "降低電源雜訊", "反交連以減少電源雜訊", "提供電壓整流"], ans: 3 },
-  { id: 51, unit: "u3", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
-  { id: 52, unit: "u3", stem: "將數位信號轉換成類比信號的電路，稱為何者？", options: ["ADC", "DAC", "PID", "CTC"], ans: 1 },
-  { id: 53, unit: "u3", stem: "下列何者敘述正確？", options: ["PROM 的 AND-OR 陣列中，可規劃的是 AND 陣列", "PLA 的 AND-OR 陣列中，AND 及 OR 陣列皆可規劃", "PAL 的 AND-OR 陣列中，可規劃的是 OR 陣列", "PLA 的 AND-OR 陣列中，可規劃的是 AND 陣列"], ans: 1 },
-  { id: 54, unit: "u3", stem: "以二輸入端的 NOR 閘完成二輸入端之 XOR 閘功能，至少須使用幾個 NOR 閘？", options: ["2 個", "3 個", "4 個", "5 個"], ans: 3 },
-  { id: 55, unit: "u3", stem: "欲用 NAND 或 NOR 閘組成反相器（NOT Gate），下列何種接法錯誤？", gridOpts: true, options: [SVGS.q55_a, SVGS.q55_b, SVGS.q55_c, SVGS.q55_d], ans: 3 },
-  { id: 56, unit: "u3", stem: "有一 ABCD 四邏輯閘線路如圖所示，各個輸入邏輯狀態及量測所得的邏輯狀態分別標示於圖中，請問哪一個邏輯閘的功能不正確？", fig: SVGS.q56, options: ["A", "B", "C", "D"], ans: 2 },
-  { id: 57, unit: "u3", stem: "如圖所示之電路，LG 應為何種邏輯閘，方可得到如表之實驗結果？", fig: SVGS.q57, options: ["NAND", "NOR", "AND", "XOR"], ans: 0 },
-  { id: 58, unit: "u3", stem: "如圖之電路中 5V 電壓之 TTL NOR 閘欲推動 12V 電壓 CMOS NAND 閘，在電路中電阻 R 已適當選用下，此時兩邏輯閘之間的緩衝器 X 最合適採用哪一種類型？", fig: SVGS.q58, options: ["開基極緩衝器", "開集極緩衝器", "開源極緩衝器", "開閘極緩衝器"], ans: 1 },
-  { id: 59, unit: "u3", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
-  { id: 60, unit: "u3", stem: "下列邏輯閘何者不具結合性？", options: ["或（OR）閘", "及（AND）閘", "反或（NOR）閘", "互斥或（XOR）閘"], ans: 2 },
-  { id: 61, unit: "u3", stem: "小南有一顆 3 輸入 1 輸出的 IC，小南利用它的輸入腳 (A,B,C) 依序輸入測試波形，並得到輸出腳 Y 的波形如圖所示。則代表此 IC 內邏輯電路的真值表為下列哪一個？", fig: SVGS.q61_stem, gridOpts: true, options: [
+  { id: 42, cat: "base", unit: "u3", stem: "若脈波的正負半週寬度相同，則其工作週期為", options: ["0", "50%", "100%", "無限大"], ans: 1 },
+  { id: 43, cat: "base", unit: "u3", stem: "邏輯族中編號 74HCXX 系列的邏輯閘表示", options: ["標準 TTL", "高速 TTL", "高速 CMOS 且接腳與 TTL 相容", "高速 CMOS 且邏輯準位與 TTL 相容"], ans: 2 },
+  { id: 44, cat: "base", unit: "u3", stem: "一個 TTL 的 NAND 閘，當所有的輸入端都不加任何信號時，其輸出為", options: ["Lo 電位", "Hi 電位", "高阻抗", "無法確定"], ans: 0 },
+  { id: 45, cat: "base", unit: "u3", stem: "TTL 邏輯電路中，高位準信號的雜訊免疫大小電壓為", options: ["0.4 Volt", "0.8 Volt", "2.0 Volt", "2.4 Volt"], ans: 0 },
+  { id: 46, cat: "base", unit: "u3", stem: "下列有關邏輯閘的敘述，何者錯誤？", options: ["TTL 邏輯族中，54XXX 為軍用產品，其工作溫度與電源供應的範圍，較 74XXX 工業用產品廣泛", "雜訊邊限是指輸出端所能容忍的最大雜訊電壓", "扇出數（Fan Out）是指邏輯閘所能推動的同型邏輯閘輸入端點數目", "TTL 邏輯閘對於多餘的輸入接腳可空接，且當作高電位的輸入"], ans: 1 },
+  { id: 47, cat: "base", unit: "u3", stem: "下列有關理想 CMOS IC 之敘述，何者正確？", options: ["工作電源電壓限制 5V±5%", "雜訊免疫力約電源電壓的 3%", "靜態下，幾乎不消耗功率", "扇出能力低於 10"], ans: 2 },
+  { id: 48, cat: "base", unit: "u3", stem: "下列有關數位積體電路的敘述，何者正確？", options: ["SSI 內含邏輯閘的數量比 VLSI 多", "使用電晶體-電晶體邏輯元件製作的 IC 簡稱為 CMOS IC", "標準 TTL IC 的工作電壓範圍較 CMOS IC 廣", "CMOS IC 的功率消耗比標準 TTL IC 較低"], ans: 3 },
+  { id: 49, cat: "base", unit: "u3", stem: "數位信號脈波上升緣中，從振幅的 10% 到振幅的 90% 時間，稱為", options: ["脈波寬度", "脈波週期", "設定時間", "上升時間"], ans: 3 },
+  { id: 50, cat: "base", unit: "u3", stem: "邏輯電路實驗有多顆 TTL IC 共同完成一些邏輯功能，若工作頻率及輸入信號有一定的要求下，通常會在每顆 IC 的 V<sub>CC</sub> 與 GND 之間連接一個 0.1μF 的電容，則它的作用下列何者錯誤？", options: ["穩定 V<sub>CC</sub> 的電壓", "降低電源雜訊", "反交連以減少電源雜訊", "提供電壓整流"], ans: 3 },
+  { id: 51, cat: "base", unit: "u3", stem: "下列何種技術常用來實現超大型積體電路（VLSI），以達成較低功率消耗與較高之晶片的電晶體密度？", options: ["TTL", "ECL", "BJT", "CMOS"], ans: 3 },
+  { id: 52, cat: "base", unit: "u3", stem: "將數位信號轉換成類比信號的電路，稱為何者？", options: ["ADC", "DAC", "PID", "CTC"], ans: 1 },
+  { id: 53, cat: "base", unit: "u3", stem: "下列何者敘述正確？", options: ["PROM 的 AND-OR 陣列中，可規劃的是 AND 陣列", "PLA 的 AND-OR 陣列中，AND 及 OR 陣列皆可規劃", "PAL 的 AND-OR 陣列中，可規劃的是 OR 陣列", "PLA 的 AND-OR 陣列中，可規劃的是 AND 陣列"], ans: 1 },
+  { id: 54, cat: "base", unit: "u3", stem: "以二輸入端的 NOR 閘完成二輸入端之 XOR 閘功能，至少須使用幾個 NOR 閘？", options: ["2 個", "3 個", "4 個", "5 個"], ans: 3 },
+  { id: 55, cat: "base", unit: "u3", stem: "欲用 NAND 或 NOR 閘組成反相器（NOT Gate），下列何種接法錯誤？", gridOpts: true, options: [SVGS.q55_a, SVGS.q55_b, SVGS.q55_c, SVGS.q55_d], ans: 3 },
+  { id: 56, cat: "base", unit: "u3", stem: "有一 ABCD 四邏輯閘線路如圖所示，各個輸入邏輯狀態及量測所得的邏輯狀態分別標示於圖中，請問哪一個邏輯閘的功能不正確？", fig: SVGS.q56, options: ["A", "B", "C", "D"], ans: 2 },
+  { id: 57, cat: "base", unit: "u3", stem: "如圖所示之電路，LG 應為何種邏輯閘，方可得到如表之實驗結果？", fig: SVGS.q57, options: ["NAND", "NOR", "AND", "XOR"], ans: 0 },
+  { id: 58, cat: "base", unit: "u3", stem: "如圖之電路中 5V 電壓之 TTL NOR 閘欲推動 12V 電壓 CMOS NAND 閘，在電路中電阻 R 已適當選用下，此時兩邏輯閘之間的緩衝器 X 最合適採用哪一種類型？", fig: SVGS.q58, options: ["開基極緩衝器", "開集極緩衝器", "開源極緩衝器", "開閘極緩衝器"], ans: 1 },
+  { id: 59, cat: "base", unit: "u3", stem: "某邏輯實驗需將兩個 TTL IC 的輸出腳連接在一起成為一個輸出端，下列做法何者正確？", options: ["採用具開集極輸入端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸出端接提升電阻", "採用具開集極輸出端 IC，並在其輸入端接提升電阻", "採用具開集極輸入端 IC，並在其輸入端接提升電阻"], ans: 1 },
+  { id: 60, cat: "base", unit: "u3", stem: "下列邏輯閘何者不具結合性？", options: ["或（OR）閘", "及（AND）閘", "反或（NOR）閘", "互斥或（XOR）閘"], ans: 2 },
+  { id: 61, cat: "base", unit: "u3", stem: "小南有一顆 3 輸入 1 輸出的 IC，小南利用它的輸入腳 (A,B,C) 依序輸入測試波形，並得到輸出腳 Y 的波形如圖所示。則代表此 IC 內邏輯電路的真值表為下列哪一個？", fig: SVGS.q61_stem, gridOpts: true, options: [
     makeTruthTable([0,1,1,1,0,1,1,1]),
     makeTruthTable([0,1,1,0,1,0,0,1]),
     makeTruthTable([0,0,1,1,0,1,0,1]),
     makeTruthTable([1,0,0,1,0,1,1,0])
   ], ans: 1 },
-  { id: 62, unit: "u3", stem: "四輸入 NOR 閘輸出為 Hi 的情況有幾種？", options: ["1", "2", "4", "8", "15"], ans: 0 },
-  { id: 63, unit: "u3", stem: "將三個開路集 NAND 邏輯閘如圖連接，輸出函數 Y 為", fig: SVGS.q63, options: ["Y = 0", "Y = 1", 'Y = <span class="overbar">A + B + C</span>', 'Y = <span class="overbar">A</span> + <span class="overbar">B</span> + <span class="overbar">C</span>'], ans: 2 },
+  { id: 62, cat: "base", unit: "u3", stem: "四輸入 NOR 閘輸出為 Hi 的情況有幾種？", options: ["1", "2", "4", "8", "15"], ans: 0 },
+  { id: 63, cat: "base", unit: "u3", stem: "將三個開路集 NAND 邏輯閘如圖連接，輸出函數 Y 為", fig: SVGS.q63, options: ["Y = 0", "Y = 1", 'Y = <span class="overbar">A + B + C</span>', 'Y = <span class="overbar">A</span> + <span class="overbar">B</span> + <span class="overbar">C</span>'], ans: 2 },
 
   // ===== 單元四 (64-80) =====
-  { id: 64, unit: "u4", stem: "十進位的 31 在 8-4-2-1 的 BCD 碼中為", options: ["00010011", "00110001", "00011111", "00100011"], ans: 1 },
-  { id: 65, unit: "u4", stem: "若 8 位元之 2 的補數值為 10111001，則其十進制值為", options: ["-57", "-70", "-71", "-72"], ans: 2 },
-  { id: 66, unit: "u4", stem: "BCD 碼中的 110010010 代表十進位的", options: ["12", "25", "192", "402"], ans: 2 },
-  { id: 67, unit: "u4", stem: "(377)<sub>8</sub> - (F0)<sub>16</sub> =", options: ["(1101)<sub>2</sub>", "(10)<sub>16</sub>", "(12)<sub>16</sub>", "(17)<sub>8</sub>"], ans: 3 },
-  { id: 68, unit: "u4", stem: "有一運算式如下：(765)<sub>8</sub> - (654)<sub>8</sub> 在運算完之後的答案以 BCD 碼輸出表示應為下列何者？", options: ["000100010001", "01001001", "01110011", "0111"], ans: 2 },
-  { id: 69, unit: "u4", stem: "用二進數代表十進數時，下列哪一個十進數會有誤差？", options: ["13.75", "12.65", "11.5", "10.25"], ans: 1 },
-  { id: 70, unit: "u4", stem: "與二進位碼 00010010 相對應的 BCD 碼為何？", options: ["00010001<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>", "00010111<sub>(BCD)</sub>", "00011000<sub>(BCD)</sub>"], ans: 3 },
-  { id: 71, unit: "u4", stem: "不同進位制之間的計算：52<sub>(16)</sub> × 52<sub>(8)</sub> = ?", options: ["3444<sub>(12)</sub>", "3434<sub>(10)</sub>", "3444<sub>(8)</sub>", "311310<sub>(4)</sub>"], ans: 3 },
-  { id: 72, unit: "u4", stem: "以 10 位元 2's 補數表示法來表示二進制數值時，其所能表示的數字範圍為何？", options: ["-512～+511", "-512～+512", "-511～+512", "-511～+511"], ans: 0 },
-  { id: 73, unit: "u4", stem: "8 位元二進制數字系統採用 2 的補數表示負數，若將 16 - 32 的十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
-  { id: 74, unit: "u4", stem: "在 8 位元系統中，若最左邊位元為 MSB，最右邊位元為 LSB，以 2 補數（2's Complement）表示法做減法運算，下列何者為 11101011<sub>(2)</sub> - 10001001<sub>(2)</sub> 運算後之結果？", options: ["01100010<sub>(2)</sub>", "11100010<sub>(2)</sub>", "01110010<sub>(2)</sub>", "11100011<sub>(2)</sub>"], ans: 0 },
-  { id: 75, unit: "u4", stem: "十進制 38.5625 轉換為二進制為", options: ["100110.1001", "101111.0001", "100101.1101", "111001.1101"], ans: 0 },
-  { id: 76, unit: "u4", stem: "求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
-  { id: 77, unit: "u4", stem: "十進位數 231<sub>(10)</sub> 轉為五進位數，應為", options: ["1011<sub>(5)</sub>", "1111<sub>(5)</sub>", "1311<sub>(5)</sub>", "1411<sub>(5)</sub>"], ans: 3 },
-  { id: 78, unit: "u4", stem: "將十進制數字 679<sub>(10)</sub> 轉成 BCD 碼為", options: ["011001111001<sub>(BCD)</sub>", "001010100111<sub>(BCD)</sub>", "100110101100<sub>(BCD)</sub>", "001101111001<sub>(BCD)</sub>"], ans: 0 },
-  { id: 79, unit: "u4", stem: "下列敘述對格雷碼（Gray Code）而言，何者不為真？", options: ["適合用於算術運算", "適合用於 A/D 轉換", "適合用於輸入裝置", "適合用於輸出裝置"], ans: 0 },
-  { id: 80, unit: "u4", stem: "若以 ASCII 碼作為比較大小，下列何者正確？", options: ["A > b > 3", "N < d < 4", "5 < g < M", "a > Q > 8"], ans: 3 }
+  { id: 64, cat: "base", unit: "u4", stem: "十進位的 31 在 8-4-2-1 的 BCD 碼中為", options: ["00010011", "00110001", "00011111", "00100011"], ans: 1 },
+  { id: 65, cat: "base", unit: "u4", stem: "若 8 位元之 2 的補數值為 10111001，則其十進制值為", options: ["-57", "-70", "-71", "-72"], ans: 2 },
+  { id: 66, cat: "base", unit: "u4", stem: "BCD 碼中的 110010010 代表十進位的", options: ["12", "25", "192", "402"], ans: 2 },
+  { id: 67, cat: "base", unit: "u4", stem: "(377)<sub>8</sub> - (F0)<sub>16</sub> =", options: ["(1101)<sub>2</sub>", "(10)<sub>16</sub>", "(12)<sub>16</sub>", "(17)<sub>8</sub>"], ans: 3 },
+  { id: 68, cat: "base", unit: "u4", stem: "有一運算式如下：(765)<sub>8</sub> - (654)<sub>8</sub> 在運算完之後的答案以 BCD 碼輸出表示應為下列何者？", options: ["000100010001", "01001001", "01110011", "0111"], ans: 2 },
+  { id: 69, cat: "base", unit: "u4", stem: "用二進數代表十進數時，下列哪一個十進數會有誤差？", options: ["13.75", "12.65", "11.5", "10.25"], ans: 1 },
+  { id: 70, cat: "base", unit: "u4", stem: "與二進位碼 00010010 相對應的 BCD 碼為何？", options: ["00010001<sub>(BCD)</sub>", "00010011<sub>(BCD)</sub>", "00010111<sub>(BCD)</sub>", "00011000<sub>(BCD)</sub>"], ans: 3 },
+  { id: 71, cat: "base", unit: "u4", stem: "不同進位制之間的計算：52<sub>(16)</sub> × 52<sub>(8)</sub> = ?", options: ["3444<sub>(12)</sub>", "3434<sub>(10)</sub>", "3444<sub>(8)</sub>", "311310<sub>(4)</sub>"], ans: 3 },
+  { id: 72, cat: "base", unit: "u4", stem: "以 10 位元 2's 補數表示法來表示二進制數值時，其所能表示的數字範圍為何？", options: ["-512～+511", "-512～+512", "-511～+512", "-511～+511"], ans: 0 },
+  { id: 73, cat: "base", unit: "u4", stem: "8 位元二進制數字系統採用 2 的補數表示負數，若將 16 - 32 的十進制減法運算結果儲存至此系統，下列何者正確？", options: ["11110000", "00010000", "10010000", "11101111"], ans: 0 },
+  { id: 74, cat: "base", unit: "u4", stem: "在 8 位元系統中，若最左邊位元為 MSB，最右邊位元為 LSB，以 2 補數（2's Complement）表示法做減法運算，下列何者為 11101011<sub>(2)</sub> - 10001001<sub>(2)</sub> 運算後之結果？", options: ["01100010<sub>(2)</sub>", "11100010<sub>(2)</sub>", "01110010<sub>(2)</sub>", "11100011<sub>(2)</sub>"], ans: 0 },
+  { id: 75, cat: "base", unit: "u4", stem: "十進制 38.5625 轉換為二進制為", options: ["100110.1001", "101111.0001", "100101.1101", "111001.1101"], ans: 0 },
+  { id: 76, cat: "base", unit: "u4", stem: "求 110100101<sub>(2)</sub> =", options: ["1A4<sub>(16)</sub>", "1B5<sub>(16)</sub>", "422<sub>(10)</sub>", "645<sub>(8)</sub>"], ans: 3 },
+  { id: 77, cat: "base", unit: "u4", stem: "十進位數 231<sub>(10)</sub> 轉為五進位數，應為", options: ["1011<sub>(5)</sub>", "1111<sub>(5)</sub>", "1311<sub>(5)</sub>", "1411<sub>(5)</sub>"], ans: 3 },
+  { id: 78, cat: "base", unit: "u4", stem: "將十進制數字 679<sub>(10)</sub> 轉成 BCD 碼為", options: ["011001111001<sub>(BCD)</sub>", "001010100111<sub>(BCD)</sub>", "100110101100<sub>(BCD)</sub>", "001101111001<sub>(BCD)</sub>"], ans: 0 },
+  { id: 79, cat: "base", unit: "u4", stem: "下列敘述對格雷碼（Gray Code）而言，何者不為真？", options: ["適合用於算術運算", "適合用於 A/D 轉換", "適合用於輸入裝置", "適合用於輸出裝置"], ans: 0 },
+  { id: 80, cat: "base", unit: "u4", stem: "若以 ASCII 碼作為比較大小，下列何者正確？", options: ["A > b > 3", "N < d < 4", "5 < g < M", "a > Q > 8"], ans: 3 },
+
+  // ===== 附加題目類別：數位邏輯 C1 第 1 章（81-180，共 100 題） =====
+  // --- c1_1 ---
+  { id: 81, cat: "c1", unit: "c1_1", stem: "在工商業與科學研究領域中，要有效表示所測得的數量，基本上有哪兩種常用的表示方法？", options: ["類比表示法與數位表示法", "正邏輯表示法與負邏輯表示法", "高電位表示法與低電位表示法", "圖形表示法與硬體描述法"], ans: 0 },
+  { id: 82, cat: "c1", unit: "c1_1", stem: "用一個數量來表示另一個和它成正比數值，且具有連續性變化特性的表示方法，較精確的解釋稱為？", options: ["不連續變化的位階表示法", "可連續變化的表示法（類比表示法）", "階段性數字符號表示法", "階梯式離散表示法"], ans: 1 },
+  { id: 83, cat: "c1", unit: "c1_1", stem: "「數位表示法」所代表的數量特性，下列敘述何者最精確？", options: ["可隨著時間作無窮小的連續比例變化", "利用指針偏轉角度成正比顯示讀數", "由階段性數字符號表示，是一種不連續變化的位階表示法", "必須透過電流大小直接驅動喇叭發聲"], ans: 2 },
+  { id: 84, cat: "c1", unit: "c1_1", stem: "比較「類比」與「數位」兩種數量表示法的英文關鍵特性，下列配對何者正確？", options: ["類比：discrete（不連續）；數位：continuous（連續）", "類比：step by step（一階一階）；數位：proportional（正比）", "類比：binary（二進位）；數位：radix（基底）", "類比：continuous（連續的）；數位：discrete（不連續的，step by step）"], ans: 3 },
+  { id: 85, cat: "c1", unit: "c1_1", stem: "傳統汽車或機車儀表板上的指針式時速表，其指針偏移量與車子速度成正比變化，這屬於哪一種表示法？", options: ["類比表示法", "步階表示法", "離散表示法", "數位表示法"], ans: 0 },
+  { id: 86, cat: "c1", unit: "c1_1", stem: "數位式車速表通常以 79、80、81 km/hr 等整數跳動顯示，課本指出其顯示數值只是「近似實際車速值」的原因為何？", options: ["因為數位式車速表只能在靜止時測量", "因為實際車速是連續變化的，不會由 79 km/hr 馬上跳變成 80 km/hr", "因為數位系統無法使用二進位進行記錄", "因為傳統時速表指針會受雜訊干擾"], ans: 1 },
+  { id: 87, cat: "c1", unit: "c1_1", stem: "麥克風將聲音大小轉化為電壓高低輸出，以及喇叭將電流高低變成聲音大小變化，兩者共同具備何種表示法特性？", options: ["皆屬於不連續的位階表示法", "麥克風屬數位表示法，喇叭屬類比表示法", "皆屬於可連續變化的類比表示法", "麥克風屬類比表示法，喇叭屬數位表示法"], ans: 2 },
+  { id: 88, cat: "c1", unit: "c1_1", stem: "電腦或電視機的音量控制方式，常以步階方式一格一格階梯性地將音量調大或調小（例如由 60 調至 61），這屬於何種表示法？", options: ["類比表示法", "正比表示法", "連續表示法", "數位表示法"], ans: 3 },
+  { id: 89, cat: "c1", unit: "c1_1", stem: "一般常用的「指針式三用電表」，是以指針偏轉的角度大小來表示電壓或電流的大小，請問它應用了何種數量的表示法？", options: ["類比表示法", "數位表示法", "脈波寬度表示法", "補數表示法"], ans: 0 },
+  { id: 90, cat: "c1", unit: "c1_1", stem: "根據課本 1-1 隨堂練習的數量分類，下列哪一組項目「全部」皆屬於「類比量」？", options: ["數字溫度計、電子碼表、人數", "指針式電壓表、傳統汽車速度表、水銀溫度計、傳統音響音量控制", "日曆、數位車速表、電腦音量格數", "電子碼表、水銀溫度計、日曆、指針式電壓表"], ans: 1 },
+  { id: 91, cat: "c1", unit: "c1_1", stem: "根據課本 1-1 隨堂練習的數量分類，下列哪一組項目「全部」皆屬於「數位量」？", options: ["傳統音響音量控制、電子碼表、數字溫度計", "水銀溫度計、傳統汽車速度表、人數", "數字溫度計、電子碼表、人數、日曆", "指針式電壓表、水銀溫度計、日曆"], ans: 2 },
+  { id: 92, cat: "c1", unit: "c1_1", stem: "下列日常生活中常見的量測或數值，何者屬於「數位量」而非「類比量」？", options: ["水銀溫度計內水銀柱隨室溫升降的高度", "傳統汽車時速表的指針偏轉角度", "麥克風感測到的連續聲波強弱", "教室內的出席學生人數"], ans: 3 },
+  // --- c1_2 ---
+  { id: 93, cat: "c1", unit: "c1_2", stem: "在電子領域中，自然界一切呈連續變化的信號（例如聲音大小、光線強弱及溫度高低等），稱為什麼信號？", options: ["類比信號（analog signal）", "數位信號（digital signal）", "週期性方波信號", "負邏輯脈波信號"], ans: 0 },
+  { id: 94, cat: "c1", unit: "c1_2", stem: "關於「數位信號（digital signal）」的基本特徵，下列敘述何者正確？", options: ["信號波形一定呈現連續的正弦波變化", "代表不連續變化的信號，通常由高、低兩種不同的電壓範圍所組成", "必須從溫度感測器直接取得而無須轉換", "只能表示 0 與 1，無法透過電壓準位區分"], ans: 1 },
+  { id: 95, cat: "c1", unit: "c1_2", stem: "如圖所示為兩種常見的電子信號波形，請問波形 (一) 與波形 (二) 分別代表何種信號？", fig: SVGS.c1_fig1_3, options: ["波形 (一) 為數位信號、波形 (二) 為類比信號", "波形 (一) 與波形 (二) 皆為數位信號", "波形 (一) 為類比信號、波形 (二) 為數位信號", "波形 (一) 與波形 (二) 皆為類比信號"], ans: 2 },
+  { id: 96, cat: "c1", unit: "c1_2", stem: "傳統無線收音廣播系統或簡易對講系統多採類比信號傳送，其主要缺點「不包括」下列何者？", options: ["容易受到雜訊的干擾而造成信號失真", "不易儲存與還原", "不易進行程式化控制", "無法從自然界直接感測取得"], ans: 3 },
+  { id: 97, cat: "c1", unit: "c1_2", stem: "數位信號在傳送與處理的過程中，具有下列哪一項顯著優點？", options: ["可程式化控制、不易受雜訊干擾、容易儲存及還原", "波形變化絕對平滑且與自然界完全一致", "完全不需要經過任何轉換即可直接驅動馬達或壓縮機", "體積一定比傳統類比元件大"], ans: 0 },
+  { id: 98, cat: "c1", unit: "c1_2", stem: "目前無線電視廣播系統均已改為數位信號傳送，最主要的原因為何？", options: ["自然界取得的影像與聲音原本就是數位信號", "數位信號可避免類比信號易受雜訊干擾失真的問題，且易於儲存、還原與控制", "數位信號傳送時完全不需使用電壓範圍", "類比信號無法在空氣中傳播"], ans: 1 },
+  { id: 99, cat: "c1", unit: "c1_2", stem: "根據課本習題，下列何者「不是」數位信號的優點？", options: ["不易受雜訊干擾", "容易儲存及還原", "可精確表示原信號（完全無近似誤差）", "具備可程式化控制能力"], ans: 2 },
+  { id: 100, cat: "c1", unit: "c1_2", stem: "由電子元件或裝置組合而成、專門用來完成「數位信號」各種運算功能的系統，稱為什麼？", options: ["線性放大系統", "類比系統（analog system）", "感測轉換系統", "數位系統（digital system）"], ans: 3 },
+  { id: 101, cat: "c1", unit: "c1_2", stem: "在現代的許多控制系統中，大都採用「類比與數位系統混合」的方式，其最根本的原因為何？", options: ["從自然界取得的原始信號均為類比信號，而系統適合利用數位信號進行穩定處理與控制", "數位系統無法進行數值比較運算", "類比系統比數位系統更容易儲存資料", "為了增加雜訊對控制機構的干擾"], ans: 0 },
+  { id: 102, cat: "c1", unit: "c1_2", stem: "簡稱為 ADC 的轉換器，其英文全名與主要作用為何？", options: ["Analog to Digital Converter，將數位信號轉換成類比信號", "Analog to Digital Converter，將類比信號轉換成數位信號", "Automatic Data Controller，執行電源穩壓與濾波", "Array Device Circuit，控制可程式邏輯陣列"], ans: 1 },
+  { id: 103, cat: "c1", unit: "c1_2", stem: "在一般冷氣機的溫度控制系統中，溫度感測器取得室內溫度的類比信號後，必須先經過哪一種裝置轉換，控制處理單元才能將其與設定溫度值（如 25℃）做比較？", options: ["數位／類比轉換器（DAC）", "運算放大器（OPA）", "類比／數位轉換器（ADC）", "保安保險絲（Security Fuse）"], ans: 2 },
+  { id: 104, cat: "c1", unit: "c1_2", stem: "在冷氣機溫度控制系統中，控制處理單元完成溫度比較運算後會輸出另一組數位信號，此時須再經由哪一種裝置轉換後，才能告訴冷氣壓縮機持續或停止運轉？", options: ["類比／數位轉換器（ADC）", "雙極性接面電晶體（BJT）", "簡單型可程式邏輯裝置（SPLD）", "數位／類比轉換器（DAC）"], ans: 3 },
+  { id: 105, cat: "c1", unit: "c1_2", stem: "如圖所示為典型混合式控制系統方塊圖，圖中 [甲] 與 [乙] 兩個方塊應分別填入何種裝置？", fig: SVGS.c1_fig1_4, options: ["[甲] 為 ADC，[乙] 為 DAC", "[甲] 為 DAC，[乙] 為 ADC", "[甲] 為類比處理器，[乙] 為數位感測器", "[甲] 為 FPGA，[乙] 為 SPLD"], ans: 0 },
+  { id: 106, cat: "c1", unit: "c1_2", stem: "觀察典型混合式系統的訊號流向，位於系統中央的「控制處理單元」，其輸入端接收與輸出端送出的信號型態分別為何？", options: ["輸入為類比信號，輸出為數位信號", "輸入與輸出皆為數位信號", "輸入為數位信號，輸出為類比信號", "輸入與輸出皆為類比信號"], ans: 1 },
+  { id: 107, cat: "c1", unit: "c1_2", stem: "課本指出目前我們日常生活使用的方式仍以類比系統佔多數（例如傳統收音廣播、簡易對講機），這是因為何種緣故？", options: ["類比系統較容易用電腦程式進行控制", "類比系統永遠不會受到雜訊干擾", "從自然界中所獲得的原始信號均為類比信號", "數位系統無法處理溫度與聲音相關應用"], ans: 2 },
+  { id: 108, cat: "c1", unit: "c1_2", stem: "在一個典型的數位溫度控制混合系統中，從「溫度感測器」到「冷氣壓縮機（控制機構）」依序經歷的信號型態變化為？", options: ["數位信號 → 類比信號 → 數位信號", "數位信號 → 數位信號 → 類比信號", "類比信號 → 類比信號 → 數位信號", "類比信號 → 數位信號 → 類比信號"], ans: 3 },
+  // --- c1_3 ---
+  { id: 109, cat: "c1", unit: "c1_3", stem: "在數位電路中，被傳送或處理的數位信號通常以兩種電壓範圍（邏輯準位）區別，並常以哪兩組符號來表示高、低兩種狀態？", options: ["0 與 1 或 Lo（L）與 Hi（H）", "+ 與 - 或 X 與 Y", "A 與 B 或 On 與 Off", "10% 與 90% 或 tr 與 tf"], ans: 0 },
+  { id: 110, cat: "c1", unit: "c1_3", stem: "關於數位系統中「正邏輯（positive logic）」的定義，下列何者正確？", options: ["較高電壓準位的信號以邏輯 0 代表，較低電壓準位以邏輯 1 代表", "較高電壓準位的信號以邏輯 1 代表，較低電壓準位以邏輯 0 代表", "所有輸入電壓都必須為正值，不可接地", "僅能用來表示週期性方波"], ans: 1 },
+  { id: 111, cat: "c1", unit: "c1_3", stem: "關於數位系統中「負邏輯（negative logic）」的定義，下列何者正確？", options: ["較高電壓準位的信號以邏輯 1 代表，較低電壓準位以邏輯 0 代表", "邏輯準位必須為負電壓（如 -5V）才能運作", "較高電壓準位的信號以邏輯 0 代表，較低電壓準位以邏輯 1 代表", "信號下降時間大於上升時間的邏輯電路"], ans: 2 },
+  { id: 112, cat: "c1", unit: "c1_3", stem: "某數位電路規格定義：當接腳為 +5V（高電位）時代表邏輯 0，為 0V（低電位）時代表邏輯 1，則該系統是採用哪一種邏輯觀念？", options: ["正邏輯", "類比邏輯", "混合邏輯", "負邏輯"], ans: 3 },
+  { id: 113, cat: "c1", unit: "c1_3", stem: "在正邏輯與負邏輯兩種觀念中，一般數位邏輯教科書與實際電路設計最普遍採用哪一種作為標準？", options: ["正邏輯", "負邏輯", "兩者使用比例完全相同", "依工作週期是否為 50% 而定"], ans: 0 },
+  { id: 114, cat: "c1", unit: "c1_3", stem: "數位信號的邏輯準位對時間而言，在 0 與 1 之間往返變化會形成「脈波（pulse）」，依重複規律可分為哪兩類？", options: ["正弦波與餘弦波", "週期性脈波與非週期性脈波", "類比脈波與混合脈波", "單極性脈波與雙極性脈波"], ans: 1 },
+  { id: 115, cat: "c1", unit: "c1_3", stem: "如圖所示為兩種脈波波形，關於波形甲與波形乙的名稱及符號 T 的意義，下列何者正確？", fig: SVGS.c1_fig1_5, options: ["波形甲為非週期性脈波，T 為頻率", "波形乙為週期性脈波，t<sub>w</sub> 為下降時間", "波形甲為週期性脈波，T 為脈波週期（period）", "波形甲為週期性脈波，T 必等於 t<sub>w</sub>"], ans: 2 },
+  { id: 116, cat: "c1", unit: "c1_3", stem: "若週期性脈波的週期為 T（單位：秒 s），則脈波頻率 f（單位：赫芝 Hz）與週期 T 的關係式為何？", options: ["f = T", "f = 2T", "f = t<sub>w</sub> / T", "f = 1 / T"], ans: 3 },
+  { id: 117, cat: "c1", unit: "c1_3", stem: "脈波動作（active）的時間稱為脈波寬度（t<sub>w</sub>），它與脈波週期（T）的比值百分比 D% = (t<sub>w</sub> / T) × 100% 稱為什麼？", options: ["工作週期（duty cycle，亦稱責任週期）", "雜訊邊限（noise margin）", "扇出數（fan-out）", "上升時間（rise time）"], ans: 0 },
+  { id: 118, cat: "c1", unit: "c1_3", stem: "【課本範例】在工場實習時，測得某一週期性脈波寬度（t<sub>w</sub>）為 1μs，週期（T）為 5μs，則該脈波頻率（f）與工作週期（D%）各為多少？", options: ["f = 200kHz，D% = 25%", "f = 200kHz，D% = 20%", "f = 500kHz，D% = 20%", "f = 20kHz，D% = 50%"], ans: 1 },
+  { id: 119, cat: "c1", unit: "c1_3", stem: "若某一週期性脈波的頻率為 5kHz，且其脈波寬度（t<sub>w</sub>）為 0.05ms，則此脈波的週期與工作週期分別為何？", options: ["週期 0.5ms、工作週期 10%", "週期 0.2ms、工作週期 50%", "週期 0.2ms、工作週期 25%", "週期 5ms、工作週期 1%"], ans: 2 },
+  { id: 120, cat: "c1", unit: "c1_3", stem: "某一週期性脈波的脈波寬度（t<sub>w</sub>）為 0.5μs，週期（T）為 10μs，則該脈波頻率（f）與工作週期（D%）各為何？", options: ["10kHz、5%", "100kHz、50%", "1MHz、20%", "100kHz、5%"], ans: 3 },
+  { id: 121, cat: "c1", unit: "c1_3", stem: "某一週期性正向脈波，其頻率為 200Hz，脈波寬度（高電位時間）為 2ms，則下列敘述何者正確？", options: ["此脈波的工作週期為 40%", "此脈波的週期為 10ms", "此脈波為方波（square wave）", "此脈波的上升時間為 10ms"], ans: 0 },
+  { id: 122, cat: "c1", unit: "c1_3", stem: "當脈波工作週期 D% = 50% 時特稱為「方波（square wave）」。若某方波的頻率為 2kHz，則其高電位脈波寬度（t<sub>w</sub>）應為多少？", options: ["500μs", "250μs", "100μs", "125μs"], ans: 1 },
+  { id: 123, cat: "c1", unit: "c1_3", stem: "如圖所示為理想脈波波形，其中垂直上升的邊緣 [甲] 與垂直下降的邊緣 [乙] 分別稱為什麼？", fig: SVGS.c1_fig1_6, options: ["[甲] 為負緣（後緣），[乙] 為正緣（前緣）", "[甲] 為上升時間，[乙] 為下降時間", "[甲] 為正緣（前緣），[乙] 為負緣（後緣）", "[甲] 為週期，[乙] 為脈波寬度"], ans: 2 },
+  { id: 124, cat: "c1", unit: "c1_3", stem: "在實際的數位電路中，傳送的脈波波形無法像理想脈波那樣垂直升降，這主要是受到哪些因素的影響？", options: ["因為沒有接上類比／數位轉換器", "僅受到電池電壓高低的影響", "因為採用負邏輯所導致", "電路的雜散電容與脈波頻率等因素"], ans: 3 },
+  { id: 125, cat: "c1", unit: "c1_3", stem: "如圖所示為實際非理想脈波波形，圖中「脈波下降時間（t<sub>f</sub>）」是由脈波振幅的哪兩個百分比處所測得的時間？", fig: SVGS.c1_fig1_7, options: ["由 90% 下降至 10%", "由 100% 下降至 0%", "由 80% 下降至 20%", "由 50% 下降至 10%"], ans: 0 },
+  { id: 126, cat: "c1", unit: "c1_3", stem: "觀察實際非理想脈波波形圖（如圖 1-7），「脈波寬度（t<sub>w</sub>）」是在脈波振幅的多少百分比處測量前緣與後緣兩點間的時間差？", fig: SVGS.c1_fig1_7, options: ["10% 處", "50% 處", "90% 處", "100% 處"], ans: 1 },
+  { id: 127, cat: "c1", unit: "c1_3", stem: "如圖粗線所示之實際脈波波形，下列何者表示「脈波上升時間（t<sub>r</sub>）」？", fig: SVGS.c1_fig_p1_1, options: ["Ta", "Tb", "Tc", "Td"], ans: 1 },
+  { id: 128, cat: "c1", unit: "c1_3", stem: "【104 統測資電類題型】如圖粗線所示之實際脈波波形，下列何者表示「正向脈波寬度（t<sub>w</sub>）」？", fig: SVGS.c1_fig_p1_1, options: ["Ta", "Tb", "Tc", "Td"], ans: 3 },
+  { id: 129, cat: "c1", unit: "c1_3", stem: "早在十七世紀時，便曾提出「二進位數字系統」概念的德國數學家是誰？", options: ["萊布尼茲（Leibnitz）", "摩爾（Moore）", "笛摩根（De Morgan）", "布林（Boole）"], ans: 0 },
+  { id: 130, cat: "c1", unit: "c1_3", stem: "電腦之所以廣泛應用「二進位」的概念來設計與運算，最主要的硬體原因是什麼？", options: ["因為人類習慣用兩隻手數數", "因為電腦內部的電子元件只工作在導通（ON）與截止（OFF）兩種狀態，如同 1 與 0", "因為二進位可以完全無誤差表示所有十進位小數", "因為二進位的底數最大，書寫最短"], ans: 1 },
+  { id: 131, cat: "c1", unit: "c1_3", stem: "二進位數字系統中，「位元（bit）」一詞是哪兩個英文單字的縮寫？且其底數（radix）為何？", options: ["binary integer，底數為 10", "basic item，底數為 2", "binary digit，底數為 2", "byte unit，底數為 8"], ans: 2 },
+  { id: 132, cat: "c1", unit: "c1_3", stem: "在二進位數目中，關於「最高有效位元（MSB）」與「最低有效位元（LSB）」的敘述，何者正確？", options: ["MSB 位在最右邊、權值最低；LSB 位在最左邊、權值最高", "MSB 的權值永遠固定為 2<sup>0</sup> = 1", "只有純整數才具有 MSB，有小數點後才會有 LSB", "MSB 位在最左邊、權值最高；LSB 位在最右邊、權值最低"], ans: 3 },
+  { id: 133, cat: "c1", unit: "c1_3", stem: "在二進位數目 1011.11<sub>(2)</sub> 中，其最高有效位元（MSB）的權值與最低有效位元（LSB）的權值分別為多少？", options: ["MSB 權值為 2<sup>3</sup>（8），LSB 權值為 2<sup>-2</sup>（0.25）", "MSB 權值為 2<sup>4</sup>（16），LSB 權值為 2<sup>-1</sup>（0.5）", "MSB 權值為 2<sup>3</sup>（8），LSB 權值為 2<sup>0</sup>（1）", "MSB 權值為 2<sup>2</sup>（4），LSB 權值為 2<sup>-3</sup>（0.125）"], ans: 0 },
+  { id: 134, cat: "c1", unit: "c1_3", stem: "【課本範例】將二進位數 101100<sub>(2)</sub> 轉換為十進位數，結果應為多少？", options: ["36<sub>(10)</sub>", "44<sub>(10)</sub>", "42<sub>(10)</sub>", "52<sub>(10)</sub>"], ans: 1 },
+  { id: 135, cat: "c1", unit: "c1_3", stem: "將純小數二進位數 0.101<sub>(2)</sub> 轉換為十進位數，結果應為多少？", options: ["0.375<sub>(10)</sub>", "0.525<sub>(10)</sub>", "0.625<sub>(10)</sub>", "0.75<sub>(10)</sub>"], ans: 2 },
+  { id: 136, cat: "c1", unit: "c1_3", stem: "將含有小數的二進位數 1101.011<sub>(2)</sub> 轉換為十進位數，結果應為多少？", options: ["13.25<sub>(10)</sub>", "11.375<sub>(10)</sub>", "13.625<sub>(10)</sub>", "13.375<sub>(10)</sub>"], ans: 3 },
+  // --- c1_4 ---
+  { id: 137, cat: "c1", unit: "c1_4", stem: "電子元件製造技術隨科技不斷改良，其主要的發展演進順序為何？", options: ["真空管 → 電晶體 → 微電子積體電路（IC）", "積體電路（IC）→ 真空管 → 電晶體", "電晶體 → 真空管 → 積體電路（IC）", "真空管 → 積體電路（IC）→ 電晶體"], ans: 0 },
+  { id: 138, cat: "c1", unit: "c1_4", stem: "所謂的積體電路（IC，Integrated Circuit），主要是在很小的哪一種晶片上製造出電晶體、二極體、電阻及電容等元件並加以連接？", options: ["銅（Cu）晶片", "矽（Si）晶片", "鋁（Al）晶片", "碳（C）晶片"], ans: 1 },
+  { id: 139, cat: "c1", unit: "c1_4", stem: "相較於傳統分立電子元件所組成的電路，下列何者「不屬於」積體電路（IC）的優點？", options: ["體積小、耗電量低", "電路性能可靠，故障率低", "單顆微電子晶片即可直接輸出數千伏特超高壓與極大功率", "可高速工作且外部連接線少、應用電路簡單化"], ans: 2 },
+  { id: 140, cat: "c1", unit: "c1_4", stem: "積體電路（IC）大致可分為類比 IC、數位 IC 及混合 IC，其中以運算放大器（OPA）為代表、主要執行放大、濾波、解調變等工作的屬於哪一種？", options: ["數位 IC", "可程式邏輯裝置（PLD）", "混合 IC", "類比 IC"], ans: 3 },
+  { id: 141, cat: "c1", unit: "c1_4", stem: "將類比 IC 與數位 IC 製造在同一個晶片上，兼具類比與數位功能的「混合 IC」，下列何者為典型代表？", options: ["類比數位轉換器（ADC）與數位類比轉換器（DAC）", "運算放大器（OPA）", "AND 閘與 OR 閘", "保密保險絲（Security Fuse）"], ans: 0 },
+  { id: 142, cat: "c1", unit: "c1_4", stem: "下列各電子晶片中，何者屬於主要處理與運算各種數位信號的「數位 IC」？", options: ["僅包含傳統類比運算放大器（OPA）", "微處理器（Microprocessor）、數位訊號處理器（DSP）及微控制器", "水銀溫度計感測管", "高功率真空二極管"], ans: 1 },
+  { id: 143, cat: "c1", unit: "c1_4", stem: "課本介紹「數位積體電路（數位 IC）」時，大致可依其內部的哪兩項指標來進行分類？", options: ["「外觀顏色」與「接腳長度」", "「工作頻率」與「輸出功率」", "「容量大小」與「電晶體種類」", "「正邏輯」與「負邏輯」"], ans: 2 },
+  { id: 144, cat: "c1", unit: "c1_4", stem: "依數位 IC 容量大小分類，每片晶片內含元件數少於 100 個、或邏輯閘數不超過 12 個（如 AND 閘、OR 閘等基本邏輯閘 IC），屬於哪一級？", options: ["超大型積體電路（VLSI）", "中型積體電路（MSI）", "大型積體電路（LSI）", "小型積體電路（SSI）"], ans: 3 },
+  { id: 145, cat: "c1", unit: "c1_4", stem: "每片晶片內含元件數介於 100 至 1000 個之間、或邏輯閘數介於 12 個至 100 個之間，常應用於編碼器、解碼器、多工器及計數器等 IC 的是哪一類？", options: ["MSI（中型積體電路）", "SSI（小型積體電路）", "LSI（大型積體電路）", "ULSI（特大型積體電路）"], ans: 0 },
+  { id: 146, cat: "c1", unit: "c1_4", stem: "每片晶片內含元件數介於 1000 至 10000 個之間、或邏輯閘數介於 100 至 1000 個之間，通常為早期小容量記憶體 IC 及簡單型微處理器 IC 的是哪一類？", options: ["SSI", "LSI", "MSI", "VLSI"], ans: 1 },
+  { id: 147, cat: "c1", unit: "c1_4", stem: "目前常用的電腦主記憶體（DRAM、SRAM）及現代微處理器，因每片晶片元件數大於 10000 個以上、邏輯閘數大於 1000 個以上，主要是屬於哪一類數位 IC？", options: ["SSI（小型積體電路）", "MSI（中型積體電路）", "VLSI（超大型積體電路）", "LSI（大型積體電路）"], ans: 2 },
+  { id: 148, cat: "c1", unit: "c1_4", stem: "關於「特大型積體電路（ULSI）」的定義與習慣稱呼，下列敘述何者正確？", options: ["內含元件數介於 1000 至 10000 個之間", "邏輯閘數少於 12 個，主要用於單顆反相器", "因消耗功率過大，目前已全面由 TTL 取代", "內含元件數大於 1,000,000 個以上（邏輯閘數大於 100,000 個以上），因與 VLSI 分界不明確，甚多學者仍以 VLSI 稱之"], ans: 3 },
+  { id: 149, cat: "c1", unit: "c1_4", stem: "常用的數位 IC 若依電晶體種類分類，TTL（電晶體電晶體邏輯）是由何種電晶體所組成？又是由哪家公司於 1964 年發展出來？", options: ["雙極性接面電晶體（BJT）；美國德州儀器公司（TI）", "單極性 MOSFET；RCA 公司", "單極性 JFET；Xilinx 公司", "真空管與二極體；Lattice 公司"], ans: 0 },
+  { id: 150, cat: "c1", unit: "c1_4", stem: "CMOS（互補金屬氧化物半導體）數位 IC 是由單極性的哪種電晶體組成？又由美國無線電公司（RCA）於 1967 年發表何系列而廣泛應用？", options: ["BJT 電晶體；7400 系列", "MOSFET（金氧半場效電晶體）；CD 40 系列", "BJT 電晶體；5400 軍用系列", "MOSFET；PROM 80 系列"], ans: 1 },
+  { id: 151, cat: "c1", unit: "c1_4", stem: "關於半導體元件「雙極性（bipolar）」與「單極性（unipolar）」的差別，下列敘述何者正確？", options: ["TTL 屬於單極性元件；CMOS 屬於雙極性元件", "雙極性元件只用正電壓；單極性元件只用負電壓", "雙極性元件電流同時有電子與電洞兩種；單極性元件電流只有電子或電洞其中一種", "雙極性元件的靜態消耗功率遠低於單極性元件"], ans: 2 },
+  { id: 152, cat: "c1", unit: "c1_4", stem: "在製作超大型積體電路（VLSI）甚至特大型積體電路（ULSI）時，幾乎已唯一選擇使用 CMOS IC 的最主要原因為何？", options: ["CMOS 發展時間早於 TTL，包裝最早期", "CMOS 是由雙極性 BJT 組成，價格較低", "CMOS 只能承受固定 5V 電壓，設計單純", "CMOS 具有超低的消耗功率"], ans: 3 },
+  { id: 153, cat: "c1", unit: "c1_4", stem: "下列關於 CMOS 邏輯 IC 功率消耗特性的敘述，何者最符合課本說明？", options: ["在靜態（輸出處於穩定狀態）時幾乎不消耗功率（以 nW 為單位），在動態轉換狀態時才會消耗功率", "在靜態（輸出處於穩定狀態）時消耗功率極大，動態時反而幾乎不耗功", "不論靜態或動態，消耗功率皆大於標準 TTL IC", "只在電源電壓為 0V 時才消耗功率"], ans: 0 },
+  { id: 154, cat: "c1", unit: "c1_4", stem: "可程式邏輯裝置（PLD，Programmable Logic Device）之所以廣受數位系統設計者歡迎，其最核心的功能特性為何？", options: ["內部邏輯在出廠時即永久固定，完全無法進行任何規劃", "可讓使用者自由設計其邏輯功能的數位積體電路，猶如白紙或積木一般", "僅能執行類比信號放大與濾波功能", "必須使用真空管才能推動工作"], ans: 1 },
+  { id: 155, cat: "c1", unit: "c1_4", stem: "電路使用可程式邏輯裝置（PLD）可獲得多項優點，只要將元件內部的「保密保險絲（security fuse）」燒斷，即可達成何種優點？", options: ["縮短產品問世時間（time to market）", "降低印刷電路板面積（cost down）", "保密性，防止電路內容被他人拷貝模仿", "提高外部導線的分布電感"], ans: 2 },
+  { id: 156, cat: "c1", unit: "c1_4", stem: "電路採用 PLD 後，產品問世時間得以縮短（time to market），且因使用 IC 數變少使得印刷電路板（PCB）面積變小，分別對應 PLD 的哪兩項優點？", options: ["保密性與高耗電性", "不可重複驗證與不可修改性", "工作速度降低與佈線變長", "時效性與降低成本（cost down）"], ans: 3 },
+  { id: 157, cat: "c1", unit: "c1_4", stem: "採用可程式邏輯裝置（PLD）設計數位系統時，為何能同時「提高工作速度」並「增加整體可靠度」？", options: ["因為電路密集度高、雜散電容少，且 PCB 面積變小使佈線變少變短，分布電容與電感干擾減少", "因為元件面積變大、外部連接線大幅增加", "因為會自動將系統轉換成低速的類比訊號", "因為捨棄了所有矽晶片元件改用繼電器"], ans: 0 },
+  { id: 158, cat: "c1", unit: "c1_4", stem: "關於「線上系統規劃（ISP，In-System Programming）」的敘述，下列何者正確？", options: ["必須把晶片從電路板拆下放入專用燒錄器才能修改", "PLD 元件不須抽離原印刷電路板即可直接在電路上修正更新設計；1992 年由 Lattice 率先發表業界第一顆具 ISP 功能的 PLD", "由 Xilinx 公司於 1964 年最早提出並命名為 TTL", "僅簡單型 SPLD 具備此功能，CPLD 與 FPGA 皆不支援"], ans: 1 },
+  { id: 159, cat: "c1", unit: "c1_4", stem: "在 PLD 依內部結構分類的三大家族中，哪一類容量最小、問世最早且「不支援 ISP 功能」，若要重新規劃必須將 IC 取出並使用專用燒錄器燒錄？", options: ["現場可程式閘陣列（FPGA）", "複雜型 PLD（CPLD）", "簡單型 PLD（SPLD）", "超大型積體電路（VLSI）"], ans: 2 },
+  { id: 160, cat: "c1", unit: "c1_4", stem: "關於「複雜型 PLD（CPLD）」與「FPGA」的敘述，下列何者正確？", options: ["CPLD 與 FPGA 皆不支援線上系統規劃（ISP）功能", "CPLD 容量最高且最複雜；FPGA 內部只有一個邏輯閘", "FPGA 的發明者為德州儀器（TI）公司", "CPLD 由多個獨立邏輯區塊（logic block）組成；FPGA 容量最高且最複雜，發明者為 Xilinx 公司"], ans: 3 },
+  { id: 161, cat: "c1", unit: "c1_4", stem: "就 SPLD、CPLD、FPGA 三種可程式邏輯元件的內部容量多寡，由「大至小」排列的正確順序為何？", options: ["FPGA ＞ CPLD ＞ SPLD", "CPLD ＞ FPGA ＞ SPLD", "SPLD ＞ CPLD ＞ FPGA", "FPGA ＞ SPLD ＞ CPLD"], ans: 0 },
+  { id: 162, cat: "c1", unit: "c1_4", stem: "【104 統測資電類】下列對於可程式邏輯元件（PLD）內部陣列結構的敘述，何者正確？", options: ["PROM 與 PAL 都可重複規劃，PLA 只能規劃一次", "PROM 中的 AND 陣列與 OR 陣列均為可規劃的結構", "PLA 中的 AND 閘陣列為不可規劃的結構，OR 閘陣列為可規劃的結構", "PAL 中的 AND 閘陣列為可規劃的結構，OR 閘陣列為不可規劃的結構"], ans: 3 },
+  { id: 163, cat: "c1", unit: "c1_4", stem: "目前國際上由電機電子工程師協會（IEEE）認可的兩種主流硬體描述語言（HDL）為何？", options: ["C++ 與 Python", "HTML 與 JavaScript", "VHDL 與 Verilog HDL", "BASIC 與 Pascal"], ans: 2 },
+  { id: 164, cat: "c1", unit: "c1_4", stem: "關於晶片設計中的「IP（Intellectual Properties，智慧財產）」與「ROM／PROM」名詞說明，下列何者正確？", options: ["使用 IP 會大幅增加設計者的負擔並拉長產品上市時間", "IP 指實體的印刷電路板外殼；ROM 可以隨時無限次即時抹除重寫", "PROM 在晶片出廠時已永久燒死，使用者連一次規劃都不行", "IP 指將常用複雜功能模組（如 FIR 濾波器、SDRAM 控制器）設計成可修改參數之模組以縮短設計時間；PROM 僅能規劃內部資料一次"], ans: 3 },
+  // --- c1_5 ---
+  { id: 165, cat: "c1", unit: "c1_5", stem: "觀察課本 VHDL 程式片段：<code>entity NOR_2 is port (A, B : in std_logic; Y : out std_logic); end NOR_2; architecture Arch of NOR_2 is begin Y &lt;= not(A or B); end Arch;</code>，此程式描述的是哪種邏輯閘？", options: ["兩輸入反或閘（NOR）", "兩輸入或閘（OR）", "兩輸入及閘（AND）", "兩輸入互斥或閘（XOR）"], ans: 0 },
+  { id: 166, cat: "c1", unit: "c1_5", stem: "觀察課本 Verilog HDL 程式片段：<code>module NOR_2 (A, B, Y); input A, B; output Y; assign Y = ~(A | B); endmodule</code>，其主要功能與課本所列出的數位設計趨勢為何？", options: ["實現兩輸入 NAND 閘；傳統手工電路圖才是未來唯一趨勢", "實現兩輸入 NOR 閘；唯有硬體描述語言（HDL）才是應付日漸複雜電路的未來趨勢", "實現兩輸入 XOR 閘；HDL 僅適合用於類比濾波器設計", "實現三輸入 AND 閘；Verilog 尚未被 IEEE 認可"], ans: 1 },
+  { id: 167, cat: "c1", unit: "c1_5", stem: "積體電路中，依邏輯閘數目之多寡分類，且由「多到少」排序，下列哪一個選項的順序正確？", options: ["SSI ＞ MSI ＞ LSI ＞ VLSI", "VLSI ＞ ULSI ＞ LSI ＞ MSI", "ULSI ＞ LSI ＞ MSI ＞ SSI", "ULSI ＞ VLSI ＞ MSI ＞ LSI"], ans: 2 },
+  { id: 168, cat: "c1", unit: "c1_5", stem: "下列各可程式邏輯裝置（PLD）的組合中，哪一組元件皆具備支援「線上系統規劃（ISP）」的功能？", options: ["SPLD、FPGA", "CPLD、SPLD", "僅有傳統 PROM", "FPGA、CPLD"], ans: 3 },
+  { id: 169, cat: "c1", unit: "c1_5", stem: "在課本介紹三種可程式邏輯元件設計方式（電路圖、VHDL、Verilog HDL）時，最常用於現代複雜數位邏輯開發且涵蓋支援標準 HDL 開發的主流高容量 PLD 為？", options: ["FPGA、CPLD", "SPLD、PROM", "TTL、ECL", "ADC、DAC"], ans: 0 },
+  { id: 170, cat: "c1", unit: "c1_5", stem: "【習作精華題】將二進位數 101110<sub>(2)</sub> 轉換為十進位數，其值應為多少？", options: ["44<sub>(10)</sub>", "46<sub>(10)</sub>", "47<sub>(10)</sub>", "54<sub>(10)</sub>"], ans: 1 },
+  { id: 171, cat: "c1", unit: "c1_5", stem: "【習作精選題】二進位的 1110.11<sub>(2)</sub> 等於十進位的多少？", options: ["10.75", "13.25", "14.75", "13.75"], ans: 2 },
+  { id: 172, cat: "c1", unit: "c1_5", stem: "十進位數 10.25<sub>(10)</sub> 轉換為二進位表示法，下列何者正確？", options: ["1001.11<sub>(2)</sub>", "1010.10<sub>(2)</sub>", "1100.01<sub>(2)</sub>", "1010.01<sub>(2)</sub>"], ans: 3 },
+  { id: 173, cat: "c1", unit: "c1_5", stem: "將二進位數 10101.101<sub>(2)</sub> 轉換成十進位數，其結果為何？", options: ["21.625<sub>(10)</sub>", "21.375<sub>(10)</sub>", "22.625<sub>(10)</sub>", "23.125<sub>(10)</sub>"], ans: 0 },
+  { id: 174, cat: "c1", unit: "c1_5", stem: "如圖所示之週期性脈波波形，測得其週期 T = 20μs、高電位脈波寬度 t<sub>w</sub> = 5μs，則此脈波的頻率 f 與工作週期 D% 各為多少？", fig: SVGS.c1_fig_wave_duty, options: ["f = 50kHz，D% = 20%", "f = 50kHz，D% = 25%", "f = 40kHz，D% = 25%", "f = 25kHz，D% = 50%"], ans: 1 },
+  { id: 175, cat: "c1", unit: "c1_5", stem: "已知某一週期性正向脈波之頻率為 40kHz，工作週期為 30%，則該脈波的週期（T）與高電位脈波寬度（t<sub>w</sub>）各為多少？", options: ["T = 20μs，t<sub>w</sub> = 6μs", "T = 25μs，t<sub>w</sub> = 12.5μs", "T = 25μs，t<sub>w</sub> = 7.5μs", "T = 40μs，t<sub>w</sub> = 12μs"], ans: 2 },
+  { id: 176, cat: "c1", unit: "c1_5", stem: "測得某實際脈波波形與時間刻度如圖所示（上升緣 10%、50%、90% 分別落於 2ns、5ns、8ns；下降緣 90%、50% 分別落於 22ns、25ns），則此脈波的「上升時間 t<sub>r</sub>」與「脈波寬度 t<sub>w</sub>」分別為多少？", fig: SVGS.c1_fig_actual, options: ["t<sub>r</sub> = 3ns，t<sub>w</sub> = 14ns", "t<sub>r</sub> = 6ns，t<sub>w</sub> = 17ns", "t<sub>r</sub> = 8ns，t<sub>w</sub> = 25ns", "t<sub>r</sub> = 6ns，t<sub>w</sub> = 20ns"], ans: 3 },
+  { id: 177, cat: "c1", unit: "c1_5", stem: "設某一線性對稱梯形脈波（上升緣與下降緣斜率相等），其上升時間 t<sub>r</sub>（10% 至 90%）為 4ns，90% 振幅平頂寬度為 12ns，則在振幅 50% 處所測得的脈波寬度 t<sub>w</sub> 應為多少？", options: ["16ns", "14ns", "18ns", "20ns"], ans: 0 },
+  { id: 178, cat: "c1", unit: "c1_5", stem: "下列關於數位系統、轉換器與邏輯準位的綜合敘述，何者正確？", options: ["自然界直接測得的原始信號大多為數位信號", "在正邏輯系統中，以較高電壓準位代表邏輯 1、較低電壓準位代表邏輯 0", "ADC 是用來將數位信號轉換回類比信號的裝置", "負邏輯在數位電路上的使用比正邏輯更為普遍"], ans: 1 },
+  { id: 179, cat: "c1", unit: "c1_5", stem: "下列關於 TTL 與 CMOS 數位積體電路的比較敘述，何者「錯誤」？", options: ["TTL 是由雙極性接面電晶體（BJT）所組成", "CMOS 是由單極性的金氧半場效電晶體（MOSFET）所組成", "CMOS IC 是由美國德州儀器公司（TI）於 1964 年最早發表", "CMOS IC 在靜態（輸出處於穩定狀態）時幾乎不消耗功率"], ans: 2 },
+  { id: 180, cat: "c1", unit: "c1_5", stem: "下列關於可程式邏輯裝置（PLD）縮寫與特性的配對敘述，何者「錯誤」？", options: ["SPLD：簡單型 PLD，容量最小且不支援 ISP 功能", "CPLD：複雜型 PLD，由多個獨立邏輯區塊組成並支援 ISP", "FPGA：現場可程式閘陣列，由 Xilinx 發明，容量最高且最複雜", "HDL：高密度邏輯閘，僅能以手繪電路圖進行模擬且無法以文字描述"], ans: 3 }
 ];
 
 // ========== 狀態管理 ==========
 const STORAGE_KEY = "dl_115_wrong_set_v1";
 let wrongSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
-let currentUnit = "all";
+let currentScope = "all"; // "all" | "wrong" | catId ("base" | "c1") | unitId ("u1".."c1_5")
 let currentMode = "quiz"; // quiz | crazy | study | overview
 let shuffleQ = false;
 let shuffleOpt = false;
@@ -1038,11 +1450,13 @@ let activeTimer = null;
 let activeInterval = null;
 
 const qById = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+const unitById = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const LABELS = ["A", "B", "C", "D", "E"];
 
 function saveWrongSet() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet]));
-  renderUnitButtons();
+  renderScopeButtons();
   updateStats();
 }
 
@@ -1061,10 +1475,25 @@ function shuffleArray(arr) {
   return copy;
 }
 
-function getUnitQuestions(unitId) {
-  if (unitId === "all") return QUESTIONS;
-  if (unitId === "wrong") return QUESTIONS.filter(q => wrongSet.has(q.id));
-  return QUESTIONS.filter(q => q.unit === unitId);
+function getScopeQuestions(scope = currentScope) {
+  if (scope === "all") return QUESTIONS;
+  if (scope === "wrong") return QUESTIONS.filter(q => wrongSet.has(q.id));
+  if (catById[scope]) return QUESTIONS.filter(q => q.cat === scope);
+  return QUESTIONS.filter(q => q.unit === scope);
+}
+
+function getActiveCategory(scope = currentScope) {
+  if (catById[scope]) return scope;
+  if (unitById[scope]) return unitById[scope].cat;
+  return null;
+}
+
+function getScopeLabel(scope = currentScope) {
+  if (scope === "all") return `全部題庫（${QUESTIONS.length} 題）`;
+  if (scope === "wrong") return `錯題本練習（${wrongSet.size} 題）`;
+  if (catById[scope]) return `${catById[scope].name}（${getScopeQuestions(scope).length} 題）`;
+  const u = unitById[scope];
+  return u ? `${u.name}（${getScopeQuestions(scope).length} 題）` : "";
 }
 
 function makeQueueItem(q, isReview = false) {
@@ -1078,7 +1507,7 @@ function makeQueueItem(q, isReview = false) {
 
 function initRound() {
   clearTimers();
-  let list = getUnitQuestions(currentUnit);
+  let list = getScopeQuestions(currentScope);
   if (shuffleQ) list = shuffleArray(list);
   queue = list.map(q => makeQueueItem(q, false));
   currentIdx = 0;
@@ -1090,27 +1519,74 @@ function initRound() {
 }
 
 // ========== UI 渲染 ==========
-function renderUnitButtons() {
-  const wrap = document.getElementById("unitButtons");
-  wrap.innerHTML = "";
-  UNITS.forEach(u => {
-    const cnt = getUnitQuestions(u.id).length;
+function renderScopeButtons() {
+  const catWrap = document.getElementById("catButtons");
+  const subWrap = document.getElementById("subUnitButtons");
+  const activeCat = getActiveCategory();
+  catWrap.innerHTML = "";
+
+  const majorDefs = [
+    { id: "all", name: "🌐 全部題庫", cls: "" },
+    ...CATEGORIES.map(c => ({ id: c.id, name: c.name, cls: c.id === "c1" ? "c1-cat-btn" : "" })),
+    { id: "wrong", name: "⭐ 錯題本練習", cls: "danger-btn" }
+  ];
+
+  majorDefs.forEach(d => {
+    const cnt = getScopeQuestions(d.id).length;
     const btn = document.createElement("button");
-    btn.textContent = `${u.name}（${cnt}）`;
-    if (u.id === currentUnit) btn.classList.add("active");
+    btn.className = d.cls;
+    btn.textContent = `${d.name}（${cnt}）`;
+    if (currentScope === d.id || (activeCat && activeCat === d.id)) btn.classList.add("active");
     btn.onclick = () => {
-      currentUnit = u.id;
-      renderUnitButtons();
+      currentScope = d.id;
+      renderScopeButtons();
       initRound();
     };
-    wrap.appendChild(btn);
+    catWrap.appendChild(btn);
   });
+
+  if (activeCat) {
+    subWrap.classList.add("show");
+    subWrap.innerHTML = "";
+
+    const allCatBtn = document.createElement("button");
+    allCatBtn.className = "sub-btn" + (currentScope === activeCat ? " active" : "");
+    allCatBtn.textContent = `全部本類別（${getScopeQuestions(activeCat).length}）`;
+    allCatBtn.onclick = () => {
+      currentScope = activeCat;
+      renderScopeButtons();
+      initRound();
+    };
+    subWrap.appendChild(allCatBtn);
+
+    UNITS.filter(u => u.cat === activeCat).forEach(u => {
+      const cnt = getScopeQuestions(u.id).length;
+      const btn = document.createElement("button");
+      btn.className = "sub-btn" + (currentScope === u.id ? " active" : "");
+      btn.textContent = `${u.name}（${cnt}）`;
+      btn.onclick = () => {
+        currentScope = u.id;
+        renderScopeButtons();
+        initRound();
+      };
+      subWrap.appendChild(btn);
+    });
+  } else {
+    subWrap.classList.remove("show");
+    subWrap.innerHTML = "";
+  }
+
+  document.getElementById("scopeSummary").textContent = `目前範圍：${getScopeLabel()}`;
 }
 
 function renderModeButtons() {
   document.querySelectorAll("#modeButtons button").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.mode === currentMode);
   });
+}
+
+function totalCrazyRemain() {
+  return Object.values(crazyRemainMap).reduce((sum, n) => sum + n, 0);
 }
 
 function updateStats() {
@@ -1124,6 +1600,14 @@ function updateStats() {
   document.getElementById("statAcc").textContent = `${acc}%`;
   document.getElementById("statWrongBook").textContent = wrongSet.size;
 
+  const crazyBox = document.getElementById("statCrazyBox");
+  if (currentMode === "crazy") {
+    crazyBox.style.display = "block";
+    document.getElementById("statCrazyRemain").textContent = totalCrazyRemain();
+  } else {
+    crazyBox.style.display = "none";
+  }
+
   const fill = document.getElementById("progressFill");
   fill.style.width = total === 0 ? "0%" : `${Math.round((pos / total) * 100)}%`;
   fill.classList.toggle("crazy", currentMode === "crazy");
@@ -1132,11 +1616,13 @@ function updateStats() {
 function renderNavGrid() {
   const navPanel = document.getElementById("navPanel");
   const grid = document.getElementById("navGrid");
+  const info = document.getElementById("navQueueInfo");
   if (currentMode === "overview" || queue.length === 0) {
     navPanel.style.display = "none";
     return;
   }
   navPanel.style.display = "block";
+  info.textContent = `共 ${queue.length} 題次`;
   grid.innerHTML = "";
   queue.forEach((item, idx) => {
     const cell = document.createElement("button");
@@ -1147,7 +1633,9 @@ function renderNavGrid() {
       cell.classList.add(answersState[idx].correct ? "answered-ok" : "answered-err");
     }
     if (wrongSet.has(item.qid)) cell.classList.add("in-wrong");
+    cell.disabled = crazyLocked;
     cell.onclick = () => {
+      if (crazyLocked) return;
       clearTimers();
       currentIdx = idx;
       renderStage();
@@ -1177,7 +1665,7 @@ function renderStage() {
   if (queue.length === 0) {
     stage.innerHTML = `<div class="quiz-card empty-state">
       <h3>目前範圍沒有題目</h3>
-      <p>${currentUnit === "wrong" ? "你的錯題本目前是空的！作答答錯或手動加入題目後即可在此反覆練習。" : "請選擇其他單元。"}</p>
+      <p>${currentScope === "wrong" ? "你的錯題本目前是空的！作答答錯或手動加入題目後即可在此反覆練習。" : "請選擇其他題目類別或單元。"}</p>
     </div>`;
     return;
   }
@@ -1195,12 +1683,14 @@ function renderStage() {
 
   const item = queue[currentIdx];
   const q = qById[item.qid];
-  const unitName = (UNITS.find(u => u.id === q.unit) || {}).name || "";
+  const catName = (catById[q.cat] || {}).name || "";
+  const unitName = (unitById[q.unit] || {}).name || "";
   const inWrong = wrongSet.has(q.id);
   const state = answersState[currentIdx];
   const remainReview = crazyRemainMap[q.id] || 0;
 
   let badgesHtml = `<span class="badge badge-num">第 ${q.id} 題</span>
+    <span class="badge badge-cat ${q.cat === "c1" ? "c1" : ""}">${q.cat === "c1" ? "數位邏輯 C1 附加" : "原基礎題庫"}</span>
     <span class="badge badge-unit">${unitName}</span>`;
   if (inWrong) badgesHtml += `<span class="badge badge-wrong">📌 錯題本</span>`;
   if (currentMode === "crazy" && (item.isReview || remainReview > 0)) {
@@ -1262,8 +1752,8 @@ function renderStage() {
     <div class="${fbClass}" id="feedbackBanner">${fbText}</div>
     <div class="q-footer">
       <div class="btn-group" style="margin:0;">
-        <button id="prevBtn" ${currentIdx === 0 ? "disabled" : ""}>← 上一題</button>
-        <button id="nextBtn">${currentIdx === queue.length - 1 ? "完成本輪 ✓" : "下一題 →"}</button>
+        <button id="prevBtn" ${currentIdx === 0 || crazyLocked ? "disabled" : ""}>← 上一題</button>
+        <button id="nextBtn" ${crazyLocked ? "disabled" : ""}>${currentIdx === queue.length - 1 ? "完成本輪 ✓" : "下一題 →"}</button>
       </div>
       <div class="btn-group" style="margin:0;">
         ${currentMode === "quiz" ? `<button id="retryOneBtn">🔁 單題重作</button>` : ""}
@@ -1279,7 +1769,7 @@ function renderStage() {
     if (wrongSet.has(q.id)) {
       wrongSet.delete(q.id);
       saveWrongSet();
-      if (currentUnit === "wrong") {
+      if (currentScope === "wrong") {
         queue = queue.filter(it => it.qid !== q.id);
         if (currentIdx >= queue.length) currentIdx = Math.max(0, queue.length - 1);
       }
@@ -1293,15 +1783,15 @@ function renderStage() {
   };
 
   document.getElementById("prevBtn").onclick = () => {
-    if (currentIdx > 0) {
-      clearTimers();
-      currentIdx--;
-      renderStage();
-      renderNavGrid();
-      updateStats();
-    }
+    if (crazyLocked || currentIdx <= 0) return;
+    clearTimers();
+    currentIdx--;
+    renderStage();
+    renderNavGrid();
+    updateStats();
   };
   document.getElementById("nextBtn").onclick = () => {
+    if (crazyLocked) return;
     clearTimers();
     currentIdx++;
     renderStage();
@@ -1403,10 +1893,17 @@ function handleAnswer(dispIdx) {
   }
 }
 
+function escapeHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 function renderOverview(stage) {
-  const list = getUnitQuestions(currentUnit);
+  const list = getScopeQuestions(currentScope);
   stage.innerHTML = `<div class="panel">
-    <input type="text" id="overviewSearch" class="overview-search" placeholder="🔎 輸入題號或關鍵字快速搜尋（例如：CMOS、格雷碼、補數、NOR）...">
+    <div class="overview-toolbar">
+      <input type="text" id="overviewSearch" class="overview-search" placeholder="🔎 輸入題號或關鍵字快速搜尋（例如：CMOS、ADC、脈波、PLD、FPGA、工作週期）...">
+      <span class="overview-count" id="overviewCount"></span>
+    </div>
     <div id="overviewList"></div>
   </div>`;
 
@@ -1414,16 +1911,19 @@ function renderOverview(stage) {
     const k = kw.trim().toLowerCase();
     const filtered = list.filter(q => {
       if (!k) return true;
-      const rawText = `${q.id} ${q.stem} ${q.options.join(" ")}`.replace(/<[^>]+>/g, "").toLowerCase();
+      const unitText = (unitById[q.unit] || {}).name || "";
+      const rawText = `${q.id} ${unitText} ${q.stem} ${q.options.join(" ")}`.replace(/<[^>]+>/g, "").toLowerCase();
       return rawText.includes(k);
     });
+    document.getElementById("overviewCount").textContent = `顯示 ${filtered.length} / ${list.length} 題`;
     const box = document.getElementById("overviewList");
     if (filtered.length === 0) {
-      box.innerHTML = `<div class="empty-state">找不到符合「${kw}」的題目。</div>`;
+      box.innerHTML = `<div class="empty-state">找不到符合「${escapeHtml(kw)}」的題目。</div>`;
       return;
     }
     box.innerHTML = filtered.map(q => {
       const inWrong = wrongSet.has(q.id);
+      const unitName = (unitById[q.unit] || {}).name || "";
       const opts = q.options.map((opt, idx) => {
         const isAns = idx === q.ans;
         return `<div class="option-btn ${isAns ? "correct" : ""}" style="cursor:default;margin-bottom:6px;">
@@ -1435,6 +1935,8 @@ function renderOverview(stage) {
         <div class="q-header">
           <div class="badges">
             <span class="badge badge-num">第 ${q.id} 題</span>
+            <span class="badge badge-cat ${q.cat === "c1" ? "c1" : ""}">${q.cat === "c1" ? "數位邏輯 C1 附加" : "原基礎題庫"}</span>
+            <span class="badge badge-unit">${unitName}</span>
             ${inWrong ? `<span class="badge badge-wrong">📌 錯題本</span>` : ""}
           </div>
           <button class="${inWrong ? "danger-btn" : ""}" onclick="toggleWrongOverview(${q.id})">
@@ -1463,7 +1965,7 @@ window.toggleWrongOverview = function(qid) {
 };
 
 function renderAll() {
-  renderUnitButtons();
+  renderScopeButtons();
   renderModeButtons();
   renderStage();
   renderNavGrid();
@@ -1517,7 +2019,7 @@ document.getElementById("clearWrongBtn").onclick = () => {
   if (confirm(`確定要手動清空錯題本中的全部 ${wrongSet.size} 題嗎？`)) {
     wrongSet.clear();
     saveWrongSet();
-    if (currentUnit === "wrong") initRound();
+    if (currentScope === "wrong") initRound();
     else renderAll();
   }
 };
@@ -1529,7 +2031,7 @@ document.addEventListener("keydown", e => {
     document.getElementById("crazyModal").classList.remove("open");
     return;
   }
-  if (currentMode === "overview" || queue.length === 0 || currentIdx >= queue.length) return;
+  if (crazyLocked || currentMode === "overview" || queue.length === 0 || currentIdx >= queue.length) return;
   if (["1", "2", "3", "4", "5"].includes(e.key)) {
     const idx = Number(e.key) - 1;
     const item = queue[currentIdx];
