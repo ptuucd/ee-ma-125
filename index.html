@@ -603,6 +603,7 @@
   </div>
 </div>
 
+<script src="/create-by-hyj/hyj-sync.js"></script>
 <script>
 // ========== 向量 SVG 圖庫與真值表 ==========
 const SVGS = {
@@ -1404,7 +1405,15 @@ const QUESTIONS = [
 
 // ========== 狀態管理 ==========
 const STORAGE_KEY = "dl_115_wrong_set_v1";
+const QUIZ_SYNC_ID = "ee-ma-125";
 let wrongSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+let doneSet = (() => {
+  try {
+    const all = JSON.parse(localStorage.getItem("hyj_local_done_v1") || "{}");
+    return new Set(Array.isArray(all[QUIZ_SYNC_ID]) ? all[QUIZ_SYNC_ID] : []);
+  } catch (e) { return new Set(); }
+})();
+let roundLogged = false;
 let currentScope = "all"; // "all" | "wrong" | catId ("base" | "c1") | unitId ("u1".."c1_5")
 let currentMode = "quiz"; // quiz | crazy | study | overview
 let shuffleQ = false;
@@ -1425,8 +1434,20 @@ const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 const unitById = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const LABELS = ["A", "B", "C", "D", "E"];
 
+function syncDlProgressToCloud(immediate = false) {
+  if (!window.HYJ_SYNC) return;
+  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+    wrongIds: [...wrongSet].sort((a, b) => a - b),
+    doneIds: [...doneSet].sort((a, b) => a - b),
+    totalQuestions: QUESTIONS.length,
+    attemptCount: doneSet.size,
+    lastScope: currentScope
+  }, immediate);
+}
+
 function saveWrongSet() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet]));
+  syncDlProgressToCloud(false);
   renderScopeButtons();
   updateStats();
 }
@@ -1485,6 +1506,7 @@ function initRound() {
   answersState = {};
   roundCorrect = 0;
   roundWrong = 0;
+  roundLogged = false;
   crazyRemainMap = {};
   renderAll();
 }
@@ -1642,6 +1664,19 @@ function renderStage() {
   }
 
   if (currentIdx >= queue.length) {
+    if (!roundLogged) {
+      roundLogged = true;
+      syncDlProgressToCloud(true);
+      if (window.HYJ_SYNC) {
+        window.HYJ_SYNC.logPractice({
+          quizId: QUIZ_SYNC_ID,
+          mode: currentMode,
+          scope: currentScope,
+          correct: roundCorrect,
+          wrong: roundWrong
+        });
+      }
+    }
     stage.innerHTML = `<div class="quiz-card empty-state">
       <h2>🎉 本輪練習完成！</h2>
       <p>答對 <strong>${roundCorrect}</strong> 題｜答錯 <strong>${roundWrong}</strong> 題｜錯題本目前共 <strong>${wrongSet.size}</strong> 題</p>
@@ -1792,6 +1827,8 @@ function handleAnswer(dispIdx) {
   const q = qById[item.qid];
   const origIdx = item.optOrder[dispIdx];
   const isCorrect = origIdx === q.ans;
+  doneSet.add(q.id);
+  syncDlProgressToCloud(false);
 
   if (isCorrect) {
     roundCorrect++;
@@ -2023,6 +2060,28 @@ document.addEventListener("keydown", e => {
 });
 
 initRound();
+if (window.HYJ_SYNC) {
+  window.HYJ_SYNC.attachQuiz({
+    quizId: QUIZ_SYNC_ID,
+    getSnapshot: () => ({
+      wrongIds: [...wrongSet].sort((a, b) => a - b),
+      doneIds: [...doneSet].sort((a, b) => a - b),
+      totalQuestions: QUESTIONS.length,
+      attemptCount: doneSet.size,
+      lastScope: currentScope
+    }),
+    onCloudUpdate: (entry) => {
+      if (Array.isArray(entry.wrongIds)) {
+        wrongSet = new Set(entry.wrongIds.filter(id => qById[id]));
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
+      }
+      if (Array.isArray(entry.doneIds)) {
+        doneSet = new Set(entry.doneIds.filter(id => qById[id]));
+      }
+      renderAll();
+    }
+  });
+}
 </script>
 </body>
 </html>
