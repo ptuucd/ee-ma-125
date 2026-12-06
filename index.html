@@ -603,7 +603,7 @@
   </div>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
 <script>
 // ========== 向量 SVG 圖庫與真值表 ==========
 const SVGS = {
@@ -1434,20 +1434,53 @@ const catById = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 const unitById = Object.fromEntries(UNITS.map(u => [u.id, u]));
 const LABELS = ["A", "B", "C", "D", "E"];
 
-function syncDlProgressToCloud(immediate = false) {
-  if (!window.HYJ_SYNC) return;
-  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, {
+function getDlCursor() {
+  const item = queue[currentIdx];
+  return {
+    scope: currentScope || "all",
+    mode: currentMode || "quiz",
+    idx: Math.max(0, Number(currentIdx || 0)),
+    qid: item ? item.qid : "",
+    deckLen: queue.length || QUESTIONS.length
+  };
+}
+
+function buildDlSnapshot(userInteracted = false) {
+  return {
     wrongIds: [...wrongSet].sort((a, b) => a - b),
     doneIds: [...doneSet].sort((a, b) => a - b),
     totalQuestions: QUESTIONS.length,
     attemptCount: doneSet.size,
-    lastScope: currentScope
-  }, immediate);
+    cursor: getDlCursor(),
+    userInteracted: !!userInteracted
+  };
+}
+
+function syncDlProgressToCloud(immediate = false, userInteracted = false) {
+  if (!window.HYJ_SYNC) return;
+  window.HYJ_SYNC.pushQuizProgress(QUIZ_SYNC_ID, buildDlSnapshot(userInteracted), immediate);
+}
+
+function selectDlScope(scope) {
+  currentScope = scope;
+  renderScopeButtons();
+  initRound();
+  syncDlProgressToCloud(false, true);
+}
+
+function jumpDlIndex(nextIdx) {
+  if (crazyLocked || nextIdx < 0 || nextIdx > queue.length) return;
+  clearTimers();
+  currentIdx = nextIdx;
+  renderStage();
+  renderNavGrid();
+  updateStats();
+  syncDlProgressToCloud(false, true);
 }
 
 function saveWrongSet() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet]));
-  syncDlProgressToCloud(false);
+  syncDlProgressToCloud(false, true);
   renderScopeButtons();
   updateStats();
 }
@@ -1530,11 +1563,7 @@ function renderScopeButtons() {
     btn.className = d.cls;
     btn.textContent = `${d.name}（${cnt}）`;
     if (currentScope === d.id || (activeCat && activeCat === d.id)) btn.classList.add("active");
-    btn.onclick = () => {
-      currentScope = d.id;
-      renderScopeButtons();
-      initRound();
-    };
+    btn.onclick = () => selectDlScope(d.id);
     catWrap.appendChild(btn);
   });
 
@@ -1545,11 +1574,7 @@ function renderScopeButtons() {
     const allCatBtn = document.createElement("button");
     allCatBtn.className = "sub-btn" + (currentScope === activeCat ? " active" : "");
     allCatBtn.textContent = `全部本類別（${getScopeQuestions(activeCat).length}）`;
-    allCatBtn.onclick = () => {
-      currentScope = activeCat;
-      renderScopeButtons();
-      initRound();
-    };
+    allCatBtn.onclick = () => selectDlScope(activeCat);
     subWrap.appendChild(allCatBtn);
 
     UNITS.filter(u => u.cat === activeCat).forEach(u => {
@@ -1557,11 +1582,7 @@ function renderScopeButtons() {
       const btn = document.createElement("button");
       btn.className = "sub-btn" + (currentScope === u.id ? " active" : "");
       btn.textContent = `${u.name}（${cnt}）`;
-      btn.onclick = () => {
-        currentScope = u.id;
-        renderScopeButtons();
-        initRound();
-      };
+      btn.onclick = () => selectDlScope(u.id);
       subWrap.appendChild(btn);
     });
   } else {
@@ -1627,14 +1648,7 @@ function renderNavGrid() {
     }
     if (wrongSet.has(item.qid)) cell.classList.add("in-wrong");
     cell.disabled = crazyLocked;
-    cell.onclick = () => {
-      if (crazyLocked) return;
-      clearTimers();
-      currentIdx = idx;
-      renderStage();
-      renderNavGrid();
-      updateStats();
-    };
+    cell.onclick = () => jumpDlIndex(idx);
     grid.appendChild(cell);
   });
 }
@@ -1789,20 +1803,10 @@ function renderStage() {
   };
 
   document.getElementById("prevBtn").onclick = () => {
-    if (crazyLocked || currentIdx <= 0) return;
-    clearTimers();
-    currentIdx--;
-    renderStage();
-    renderNavGrid();
-    updateStats();
+    if (currentIdx > 0) jumpDlIndex(currentIdx - 1);
   };
   document.getElementById("nextBtn").onclick = () => {
-    if (crazyLocked) return;
-    clearTimers();
-    currentIdx++;
-    renderStage();
-    renderNavGrid();
-    updateStats();
+    jumpDlIndex(currentIdx + 1);
   };
 
   const retryOneBtn = document.getElementById("retryOneBtn");
@@ -1828,7 +1832,7 @@ function handleAnswer(dispIdx) {
   const origIdx = item.optOrder[dispIdx];
   const isCorrect = origIdx === q.ans;
   doneSet.add(q.id);
-  syncDlProgressToCloud(false);
+  syncDlProgressToCloud(false, true);
 
   if (isCorrect) {
     roundCorrect++;
@@ -1852,6 +1856,7 @@ function handleAnswer(dispIdx) {
         renderStage();
         renderNavGrid();
         updateStats();
+        syncDlProgressToCloud(false, true);
       }, 650);
     } else {
       renderStage();
@@ -1992,6 +1997,7 @@ document.querySelectorAll("#modeButtons button").forEach(btn => {
     currentMode = targetMode;
     renderModeButtons();
     initRound();
+    syncDlProgressToCloud(false, true);
   };
 });
 
@@ -2004,6 +2010,7 @@ document.getElementById("crazyStartBtn").onclick = () => {
   currentMode = "crazy";
   renderModeButtons();
   initRound();
+  syncDlProgressToCloud(false, true);
 };
 
 document.getElementById("lightboxCloseBtn").onclick = () => {
@@ -2045,17 +2052,9 @@ document.addEventListener("keydown", e => {
     const item = queue[currentIdx];
     if (idx < item.optOrder.length) handleAnswer(idx);
   } else if (e.key === "ArrowLeft" && currentIdx > 0) {
-    clearTimers();
-    currentIdx--;
-    renderStage();
-    renderNavGrid();
-    updateStats();
+    jumpDlIndex(currentIdx - 1);
   } else if (e.key === "ArrowRight") {
-    clearTimers();
-    currentIdx++;
-    renderStage();
-    renderNavGrid();
-    updateStats();
+    jumpDlIndex(currentIdx + 1);
   }
 });
 
@@ -2063,20 +2062,37 @@ initRound();
 if (window.HYJ_SYNC) {
   window.HYJ_SYNC.attachQuiz({
     quizId: QUIZ_SYNC_ID,
-    getSnapshot: () => ({
-      wrongIds: [...wrongSet].sort((a, b) => a - b),
-      doneIds: [...doneSet].sort((a, b) => a - b),
-      totalQuestions: QUESTIONS.length,
-      attemptCount: doneSet.size,
-      lastScope: currentScope
-    }),
-    onCloudUpdate: (entry) => {
+    getSnapshot: () => buildDlSnapshot(false),
+    onCloudUpdate: (entry, meta) => {
       if (Array.isArray(entry.wrongIds)) {
         wrongSet = new Set(entry.wrongIds.filter(id => qById[id]));
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...wrongSet])); } catch (e) {}
       }
       if (Array.isArray(entry.doneIds)) {
         doneSet = new Set(entry.doneIds.filter(id => qById[id]));
+      }
+      if (meta && meta.allowCursorRestore && meta.cursor) {
+        const cur = meta.cursor;
+        const validScope = cur.scope && (cur.scope === "all" || cur.scope === "wrong" || catById[cur.scope] || unitById[cur.scope]);
+        const validMode = cur.mode && ["quiz", "study", "crazy", "overview"].includes(cur.mode);
+        const curItem = queue[currentIdx];
+        const curQid = curItem ? String(curItem.qid) : "";
+        const targetQid = cur.qid ? String(cur.qid) : "";
+        const diffScope = validScope && cur.scope !== currentScope;
+        const diffMode = validMode && cur.mode !== currentMode;
+        const diffPos = (cur.idx > 0 && cur.idx !== currentIdx) || (targetQid && targetQid !== curQid);
+        if (diffScope || diffMode || diffPos) {
+          if (validScope) currentScope = cur.scope;
+          if (validMode) currentMode = cur.mode;
+          initRound();
+          if (queue.length > 0) {
+            let targetIdx = targetQid ? queue.findIndex(it => String(it.qid) === targetQid) : -1;
+            if (targetIdx < 0 && Number.isFinite(cur.idx)) {
+              targetIdx = Math.max(0, Math.min(queue.length - 1, cur.idx));
+            }
+            if (targetIdx >= 0) currentIdx = targetIdx;
+          }
+        }
       }
       renderAll();
     }
