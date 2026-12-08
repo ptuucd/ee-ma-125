@@ -603,7 +603,7 @@
   </div>
 </div>
 
-<script src="/create-by-hyj/hyj-sync.js?v=3"></script>
+<script src="/create-by-hyj/hyj-sync.js?v=5"></script>
 <script>
 // ========== 向量 SVG 圖庫與真值表 ==========
 const SVGS = {
@@ -1833,6 +1833,9 @@ function handleAnswer(dispIdx) {
   const isCorrect = origIdx === q.ans;
   doneSet.add(q.id);
   syncDlProgressToCloud(false, true);
+  if (window.HYJ_SYNC && window.HYJ_SYNC.recordAnswer) {
+    window.HYJ_SYNC.recordAnswer({ quizId: QUIZ_SYNC_ID, qid: q.id, isCorrect, scope: currentScope, mode: currentMode });
+  }
 
   if (isCorrect) {
     roundCorrect++;
